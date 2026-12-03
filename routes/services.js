@@ -86,7 +86,7 @@ export async function handleServicesRoute(path, request, env) {
   // GET /api/admin/services — Tüm hizmetleri listele (admin, pasif dahil)
   if (path === "/api/admin/services" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         "SELECT * FROM services ORDER BY sort_order ASC, id ASC"
       ).all();
@@ -103,7 +103,7 @@ export async function handleServicesRoute(path, request, env) {
   // POST /api/admin/services — Yeni hizmet ekle (admin)
   if (path === "/api/admin/services" && request.method === "POST") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const body = await request.json();
       const validation = validateBody(serviceCreateSchema, body);
       if (!validation.success) return validation.response;
@@ -133,7 +133,7 @@ export async function handleServicesRoute(path, request, env) {
   const updateMatch = path.match(/^\/api\/admin\/services\/(\d+)$/);
   if (updateMatch && request.method === "PUT") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const id = updateMatch[1];
       const body = await request.json();
       const validation = validateBody(serviceUpdateSchema, body);
@@ -180,7 +180,7 @@ export async function handleServicesRoute(path, request, env) {
   const deleteMatch = path.match(/^\/api\/admin\/services\/(\d+)$/);
   if (deleteMatch && request.method === "DELETE") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const id = deleteMatch[1];
       await env.DB.prepare("DELETE FROM services WHERE id = ?").bind(id).run();
       return jsonResponse({ success: true, message: "Hizmet silindi", id: Number(id) });

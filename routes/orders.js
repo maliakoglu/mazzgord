@@ -14,7 +14,7 @@ export async function handleOrdersRoute(path, request, env) {
   // GET /api/orders — Admin: tüm siparişleri listele
   if (path === "/api/orders" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         "SELECT * FROM orders ORDER BY created_at DESC LIMIT 100"
       ).all();
@@ -137,7 +137,7 @@ export async function handleOrdersRoute(path, request, env) {
   const deliverMatch = path.match(/^\/api\/orders\/([a-f0-9]+)\/deliver$/);
   if (deliverMatch && request.method === "PUT") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
 
       const linkId = deliverMatch[1];
 

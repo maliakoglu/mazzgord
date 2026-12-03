@@ -31,7 +31,7 @@ export async function handleMessagesRoute(path, request, env) {
       }
 
       // Admin de görebilir
-      const isAdmin = checkAdminAuth(request, env);
+      const isAdmin = await checkAdminAuth(request, env);
       if (!isOwner && !isAdmin) return unauthorizedCustomerResponse();
 
       const messages = await env.DB.prepare(
@@ -62,7 +62,7 @@ export async function handleMessagesRoute(path, request, env) {
         if (quote) isOwner = true;
       }
 
-      const isAdmin = checkAdminAuth(request, env);
+      const isAdmin = await checkAdminAuth(request, env);
       if (isAdmin) sender = "admin";
 
       if (!isOwner && !isAdmin) return unauthorizedCustomerResponse();

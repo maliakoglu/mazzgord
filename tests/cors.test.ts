@@ -16,26 +16,26 @@ describe("corsHeaders", () => {
 });
 
 describe("checkAdminAuth", () => {
-  it("should return true with correct token", () => {
+  it("should return true with correct token", async () => {
     const request = new Request("https://mazzgord.com/api/messages", {
       headers: { Authorization: "Bearer test-token" },
     });
     const env = { ADMIN_TOKEN: "test-token" };
-    expect(checkAdminAuth(request, env)).toBe(true);
+    expect(await checkAdminAuth(request, env)).toBe(true);
   });
 
-  it("should return false with wrong token", () => {
+  it("should return false with wrong token", async () => {
     const request = new Request("https://mazzgord.com/api/messages", {
       headers: { Authorization: "Bearer wrong-token" },
     });
     const env = { ADMIN_TOKEN: "test-token" };
-    expect(checkAdminAuth(request, env)).toBe(false);
+    expect(await checkAdminAuth(request, env)).toBe(false);
   });
 
-  it("should return false with no auth header", () => {
+  it("should return false with no auth header", async () => {
     const request = new Request("https://mazzgord.com/api/messages");
     const env = { ADMIN_TOKEN: "test-token" };
-    expect(checkAdminAuth(request, env)).toBe(false);
+    expect(await checkAdminAuth(request, env)).toBe(false);
   });
 });
 

@@ -102,7 +102,7 @@ export async function handlePaymentRoute(path, request, env) {
   // POST /api/payment/create — admin creates payment link
   if (path === "/api/payment/create" && request.method === "POST") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const body = await request.json();
       const { quote_id, amount, description, customer_name, customer_email, customer_phone } = body;
 
@@ -358,7 +358,7 @@ export async function handlePaymentRoute(path, request, env) {
   // POST /api/payment/refund — admin refunds payment
   if (path === "/api/payment/refund" && request.method === "POST") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const body = await request.json();
       const { payment_link_id } = body;
 
@@ -436,7 +436,7 @@ export async function handlePaymentRoute(path, request, env) {
   // GET /api/payments — list all payments (admin)
   if (path === "/api/payments" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         "SELECT * FROM payments ORDER BY created_at DESC LIMIT 100"
       ).all();

@@ -1,5 +1,6 @@
 // Admin API endpoints — extracted from worker.js
-import { corsHeaders, checkAdminAuth, unauthorizedResponse } from "../lib/cors.js";
+import { corsHeaders, checkAdminAuth, unauthorizedResponse, timingSafeEqual } from "../lib/cors.js";
+import { createAdminSession } from "../lib/adminSession.js";
 import { sendStatusNotification } from "../lib/notifications.js";
 import { escapeHtml } from "../lib/escapeHtml.js";
 
@@ -7,7 +8,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/messages — Admin: mesajları listele
   if (path === "/api/messages" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         "SELECT * FROM messages ORDER BY created_at DESC LIMIT 100"
       ).all();
@@ -26,7 +27,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/customers/unmatched — Admin: customers ile eşleşmeyen mesajlar
   if (path === "/api/customers/unmatched" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         `SELECT m.id, m.name, m.email, m.subject, m.created_at
          FROM messages m
@@ -46,7 +47,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/customers — Admin: müşteri listesi (customers tablosu + quotes birleşik)
   if (path === "/api/customers" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
 
       const quotesResult = await env.DB.prepare(
         `SELECT q.email, q.name, q.phone,
@@ -117,7 +118,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/customer-detail?email=<encoded> — Admin: müşteri detayı (email query param)
   if (path === "/api/customer-detail" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const url = new URL(request.url);
       const customerEmail = url.searchParams.get("email");
       if (!customerEmail) {
@@ -206,7 +207,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/dashboard — Admin: dashboard istatistikleri
   if (path === "/api/dashboard" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
 
       const today = new Date().toISOString().split("T")[0];
       const monthStart = today.substring(0, 7) + "-01";
@@ -250,7 +251,7 @@ export async function handleAdminRoute(path, request, env) {
   const detailMatch = path.match(/^\/api\/quote\/(\d+)\/detail$/);
   if (detailMatch && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const quoteId = detailMatch[1];
       const quote = await env.DB.prepare(
         "SELECT * FROM quotes WHERE id = ?"
@@ -283,7 +284,7 @@ export async function handleAdminRoute(path, request, env) {
   // PUT /api/quote/:id/status — Admin: sipariş durumu güncelle
   if (path.startsWith("/api/quote/") && path.endsWith("/status") && request.method === "PUT") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const quoteId = path.replace("/api/quote/", "").replace("/status", "");
       const body = await request.json();
       const { status, estimated_price, translator, delivery_date, offer_status, offer_note } = body;
@@ -326,7 +327,7 @@ export async function handleAdminRoute(path, request, env) {
   // PUT /api/quote/:id/deliver — Admin: teklif siparişini teslim et (dosya yükleme + durum)
   if (path.startsWith("/api/quote/") && path.endsWith("/deliver") && request.method === "PUT") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const quoteId = path.replace("/api/quote/", "").replace("/deliver", "");
 
       // Hem multipart (dosya+yük) hem JSON (sadece durum) destekle
@@ -442,7 +443,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/quotes — Admin: teklifleri listele
   if (path === "/api/quotes" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         "SELECT * FROM quotes ORDER BY created_at DESC LIMIT 100"
       ).all();
@@ -460,7 +461,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/files/:key — Admin: R2'den dosya indir
   if (path.startsWith("/api/files/") && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const fileKey = path.replace("/api/files/", "");
       const obj = await env.DOCS.get(`uploads/${fileKey}`);
       if (!obj) {
@@ -489,7 +490,7 @@ export async function handleAdminRoute(path, request, env) {
   // GET /api/admin/reviews — Tum degerlendirmeler
   if (path === "/api/admin/reviews" && request.method === "GET") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
         `SELECT r.id, r.quote_id, r.rating, r.comment, r.created_at,
          q.name as customer_name, q.email as customer_email,
@@ -512,7 +513,7 @@ export async function handleAdminRoute(path, request, env) {
   const approveMatch = path.match(/^\/api\/admin\/reviews\/(\d+)\/approve$/);
   if (approveMatch && request.method === "PUT") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       await env.DB.prepare(
         "UPDATE reviews SET approved = 1 WHERE id = ?"
       ).bind(parseInt(approveMatch[1])).run();
@@ -530,7 +531,7 @@ export async function handleAdminRoute(path, request, env) {
   const rejectMatch = path.match(/^\/api\/admin\/reviews\/(\d+)\/reject$/);
   if (rejectMatch && request.method === "PUT") {
     try {
-      if (!checkAdminAuth(request, env)) return unauthorizedResponse();
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       await env.DB.prepare(
         "UPDATE reviews SET approved = -1 WHERE id = ?"
       ).bind(parseInt(rejectMatch[1])).run();
@@ -544,16 +545,32 @@ export async function handleAdminRoute(path, request, env) {
     }
   }
 
-  // POST /api/admin/login — Admin login (şifre doğrulama, token döndür)
+  // POST /api/admin/login — Admin login (timing-safe karsilastirma + IP rate limit)
   if (path === "/api/admin/login" && request.method === "POST") {
     try {
-      const body = await request.json();
-      const password = body.password || "";
-      if (password && password === env.ADMIN_TOKEN) {
-        return new Response(JSON.stringify({ success: true, token: env.ADMIN_TOKEN }), {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const rlKey = `adminlogin:${ip}`;
+      const attempts = parseInt((await env.RATE_LIMIT.get(rlKey)) || "0", 10);
+
+      if (attempts >= 5) {
+        return new Response(JSON.stringify({ success: false, error: "Cok fazla deneme. 15 dakika sonra tekrar deneyin." }), {
+          status: 429,
           headers: { "Content-Type": "application/json", ...corsHeaders },
         });
       }
+
+      const body = await request.json();
+      const password = body.password || "";
+
+      if (password && env.ADMIN_TOKEN && timingSafeEqual(password, env.ADMIN_TOKEN)) {
+        await env.RATE_LIMIT.delete(rlKey);
+        const session = await createAdminSession(env);
+        return new Response(JSON.stringify({ success: true, token: session }), {
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        });
+      }
+
+      await env.RATE_LIMIT.put(rlKey, String(attempts + 1), { expirationTtl: 900 });
       return new Response(JSON.stringify({ success: false, error: "Hatali sifre" }), {
         status: 401,
         headers: { "Content-Type": "application/json", ...corsHeaders },
