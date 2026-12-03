@@ -40,6 +40,8 @@ const ApostilTercume = lazy(() => import("@/pages/ApostilTercume"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 import { Route, Switch, useParams, useLocation } from "wouter";
+import Landing from "@/pages/Landing";
+import { LanguageProvider } from "@/lib/i18n";
 import MobileStickyCTA from "@/components/home/MobileStickyCTA";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -56,13 +58,15 @@ function BlogRoute() {
 function Router() {
   usePageAnalytics();
   return (
+    <LanguageProvider>
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>}>
     <Switch>
       <Route path={"/admin"} component={Admin} />
       <Route path={"/odeme"} component={Odeme} />
       <Route path={"/odeme/sonuc"} component={Odeme} />
       <Route path={"/teklif"} component={TeklifFormu} />
-      <Route path={"/"} component={Home} />
+      <Route path={"/en"} component={Landing} />
+      <Route path={"/"} component={Landing} />
       <Route path={"/gizlilik"} component={Privacy} />
       <Route path={"/kullanim-kosullari"} component={Terms} />
       <Route path={"/hakkimizda"} component={About} />
@@ -99,6 +103,7 @@ function Router() {
       <Route component={NotFound} />
     </Switch>
     </Suspense>
+    </LanguageProvider>
   );
 }
 
