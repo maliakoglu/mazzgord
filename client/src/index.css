@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./styles/fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -9,36 +10,41 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
 
+  /* === Typography === */
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
   /* === Canvas & Surfaces === */
-  --color-canvas-cream: #F8F7F2;
-  --color-paper-white: #ffffff;
-  --color-soft-sand: #f5f3e9;
-  --color-sandstone: #e5e2d0;
+  --color-canvas-cream: #f9f3eb;
+  --color-paper-white: #fdf9f4;
+  --color-soft-sand: #f3e9dc;
+  --color-sandstone: #e4d4c0;
 
   /* === Ink & Text === */
-  --color-ink-black: #17212B;
-  --color-charcoal: #4c4c4a;
-  --color-slate-black: #333231;
-  --color-warm-gray: #6b6a67;
-  --color-mid-stone: #3F4548;
+  --color-ink-black: #261b15;
+  --color-charcoal: #57483f;
+  --color-slate-black: #3a2c23;
+  --color-warm-gray: #9e8a78;
+  --color-mid-stone: #57483f;
 
   /* === Shadows & Borders === */
-  --color-khaki-shadow: #edeadd;
-  --color-lavender-mist: #e2e0e4;
+  --color-khaki-shadow: #ede0d0;
+  --color-lavender-mist: #dfd0be;
 
   /* === Accent Colors === */
-  --color-editorial-teal: #10756a;
-  --color-ai-violet: #6938ef;
-  --color-deep-violet: #6a27d9;
-  --color-stamp-red: #f42c2b;
+  --color-editorial-teal: #1d6356;
+  --color-ai-violet: #8f6524;
+  --color-deep-violet: #9c4909;
+  --color-stamp-red: #b82929;
 
   /* === Mazzgord Brand Palette === */
-  --color-heading: #17212B;
-  --color-heading-accent: #123F46;
-  --color-sage: #39756D;
-  --color-button: #111827;
-  --color-button-hover: #123F46;
-  --color-gold-detail: #A7834B;
+  --color-heading: #261b15;
+  --color-heading-accent: #7d2e12;
+  --color-sage: #1d6356;
+  --color-button: #b84a24;
+  --color-button-hover: #993918;
+  --color-gold-detail: #d49b35;
 
   /* === Tailwind CSS Variable Mapping === */
   --color-background: var(--color-canvas-cream);
@@ -47,7 +53,8 @@
   --color-card-foreground: var(--color-ink-black);
   --color-popover: var(--color-paper-white);
   --color-popover-foreground: var(--color-ink-black);
-  --color-primary: var(--color-ink-black);
+  --color-terracotta: #b84a24;
+  --color-primary: var(--color-terracotta);
   --color-primary-foreground: var(--color-paper-white);
   --color-secondary: var(--color-soft-sand);
   --color-secondary-foreground: var(--color-slate-black);
@@ -79,7 +86,7 @@
   body {
     background-color: var(--color-canvas-cream);
     color: var(--color-body, var(--color-mid-stone));
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 1.63;
@@ -87,7 +94,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Libre Baskerville", "Georgia", serif;
+    font-family: "Cormorant Garamond", "Georgia", serif;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.31;
@@ -173,7 +180,7 @@
     gap: 8px;
     background-color: var(--color-button);
     color: var(--color-paper-white);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-weight: 600;
     font-size: 16px;
     padding: 8px 20px;
@@ -198,7 +205,7 @@
     gap: 8px;
     background: transparent;
     color: var(--color-heading);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-weight: 600;
     font-size: 16px;
     padding: 8px 20px;
@@ -216,7 +223,7 @@
 
   /* Section label — small uppercase tag */
   .section-label {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-weight: 600;
     font-size: 12px;
     letter-spacing: 0.12em;
@@ -241,7 +248,7 @@
     align-items: center;
     background-color: var(--color-button);
     color: var(--color-paper-white);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-weight: 500;
     font-size: 16px;
     padding: 8px 16px;
@@ -277,7 +284,7 @@
   .tag {
     display: inline-flex;
     align-items: center;
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-weight: 600;
     font-size: 12px;
     padding: 4px 12px;
@@ -301,7 +308,7 @@
     border: 1px solid var(--color-lavender-mist);
     border-radius: 8px;
     padding: 10px 14px;
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: 14px;
     color: var(--color-ink-black);
     transition: border-color 0.2s;
@@ -325,30 +332,30 @@
 
 /* === Dark Mode === */
 .dark {
-  --color-canvas-cream: #1a1a18;
-  --color-paper-white: #242421;
-  --color-soft-sand: #2e2e2a;
-  --color-sandstone: #3a3a35;
+  --color-canvas-cream: #1a1512;
+  --color-paper-white: #241d18;
+  --color-soft-sand: #2e241d;
+  --color-sandstone: #3a2e25;
 
-  --color-ink-black: #f0efe8;
-  --color-heading: #f0efe8;
-  --color-charcoal: #c8c7c0;
-  --color-slate-black: #e0dfd8;
-  --color-warm-gray: #a09e98;
-  --color-mid-stone: #b0aea8;
+  --color-ink-black: #f7efe6;
+  --color-heading: #f7efe6;
+  --color-charcoal: #d8cabb;
+  --color-slate-black: #e8dccd;
+  --color-warm-gray: #a39384;
+  --color-mid-stone: #c0b2a3;
 
-  --color-khaki-shadow: #2e2e2a;
-  --color-lavender-mist: #3a3a35;
+  --color-khaki-shadow: #2e241d;
+  --color-lavender-mist: #3a2e25;
 
-  --color-editorial-teal: #3ec4b5;
-  --color-ai-violet: #9b7ff5;
-  --color-deep-violet: #8b5ff0;
-  --color-stamp-red: #ff5454;
-  --color-heading-accent: #3ec4b5;
-  --color-sage: #5cb3a8;
-  --color-button: #A7834B;
-  --color-button-hover: #c9a86a;
-  --color-gold-detail: #c9a86a;
+  --color-editorial-teal: #4fb8a5;
+  --color-ai-violet: #c9a86a;
+  --color-deep-violet: #d97724;
+  --color-stamp-red: #e05a4a;
+  --color-heading-accent: #e8a07a;
+  --color-sage: #4fb8a5;
+  --color-button: #d97724;
+  --color-button-hover: #e8934a;
+  --color-gold-detail: #d49b35;
 
   --color-background: var(--color-canvas-cream);
   --color-foreground: var(--color-ink-black);
@@ -356,7 +363,8 @@
   --color-card-foreground: var(--color-ink-black);
   --color-popover: var(--color-paper-white);
   --color-popover-foreground: var(--color-ink-black);
-  --color-primary: var(--color-ink-black);
+  --color-terracotta: #d97724;
+  --color-primary: var(--color-terracotta);
   --color-primary-foreground: var(--color-canvas-cream);
   --color-secondary: var(--color-soft-sand);
   --color-secondary-foreground: var(--color-slate-black);
