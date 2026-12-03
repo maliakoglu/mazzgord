@@ -3,7 +3,7 @@ import { useLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
 
 type PriceItem = {
-  id: number; document_name: string;
+  id: number; document_name: string; document_name_en?: string | null;
   yeminli_price: number; noter_price: number; apostil_price: number;
   has_apostil_variant: number; category: string;
   noter_masraf: number; noter_takip: number; apostil_takip: number;
@@ -97,6 +97,7 @@ export default function Estimator() {
   }, [docs]);
 
   const doc = docs.find((d) => d.id === docId) ?? null;
+  const docName = (d: PriceItem) => (lang === "en" ? d.document_name_en || d.document_name : d.document_name);
 
   const price = doc
     ? attestation === "yeminli" ? doc.yeminli_price
@@ -124,7 +125,7 @@ export default function Estimator() {
       ? [
           "Merhaba Mehmet Bey, Mazzgord.com üzerinden teklif almak istiyorum.",
           "",
-          `Belge: ${doc.document_name}`,
+          `Belge: ${docName(doc)}`,
           `Dil yönü: ${DIRECTIONS.tr.find((d) => d.value === direction)?.label}`,
           `Sayfa adedi: ${pages}`,
           `Onay: ${ATTEST.tr.find((a) => a.value === attestation)?.label}`,
@@ -138,7 +139,7 @@ export default function Estimator() {
       : [
           "Hello Mehmet, I would like a quote via Mazzgord.com.",
           "",
-          `Document: ${doc.document_name}`,
+          `Document: ${docName(doc)}`,
           `Direction: ${DIRECTIONS.en.find((d) => d.value === direction)?.label}`,
           `Pages: ${pages}`,
           `Certification: ${ATTEST.en.find((a) => a.value === attestation)?.label}`,
@@ -167,7 +168,7 @@ export default function Estimator() {
               {Object.entries(grouped).map(([cat, list]) => (
                 <optgroup key={cat} label={(CAT_LABEL[lang] as Record<string, string>)[cat] ?? cat}>
                   {list.map((d) => (
-                    <option key={d.id} value={d.id}>{d.document_name}</option>
+                    <option key={d.id} value={d.id}>{docName(d)}</option>
                   ))}
                 </optgroup>
               ))}
