@@ -5,6 +5,7 @@ const fs = require('fs');
 
 const ROUTES = [
   "/",
+  "/en",
   "/hakkimizda",
   "/yeminli-tercume",
   "/ingilizce-turkce-ceviri",

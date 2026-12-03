@@ -580,10 +580,10 @@ export default {
     }
 
     if (path === "/sitemap-pages.xml") {
-      const pages = ["/", "/hakkimizda", "/yeminli-tercume", "/teknik-ceviri", "/akademik-ceviri", "/vize-ceviri", "/ingilizce-turkce-ceviri", "/pasaport-ceviri", "/diploma-ceviri", "/fiyatlar", "/blog", "/sss", "/teklif", "/noter-onayli-tercume", "/denizli-yeminli-tercume", "/apostil-tercume", "/transkript-ceviri", "/adli-sicil-cevirisi", "/nufus-kayit-ornegi-cevirisi", "/acil-tercume", "/denizli-noter-onayli-tercume", "/denizli-pasaport-tercumesi", "/denizli-diploma-tercumesi", "/denizli-vize-tercumesi", "/denizli-apostil-tercume", "/iletisim", "/gizlilik"];
+      const pages = ["/", "/en", "/hakkimizda", "/yeminli-tercume", "/teknik-ceviri", "/akademik-ceviri", "/vize-ceviri", "/ingilizce-turkce-ceviri", "/pasaport-ceviri", "/diploma-ceviri", "/fiyatlar", "/blog", "/sss", "/teklif", "/noter-onayli-tercume", "/denizli-yeminli-tercume", "/apostil-tercume", "/transkript-ceviri", "/adli-sicil-cevirisi", "/nufus-kayit-ornegi-cevirisi", "/acil-tercume", "/denizli-noter-onayli-tercume", "/denizli-pasaport-tercumesi", "/denizli-diploma-tercumesi", "/denizli-vize-tercumesi", "/denizli-apostil-tercume", "/iletisim", "/gizlilik"];
       const today = new Date().toISOString().split("T")[0];
       const urls = pages.map(p =>
-        "  <url>\n    <loc>https://mazzgord.com" + p + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>" + (p === "/" ? "1.0" : "0.9") + "</priority>\n  </url>"
+        "  <url>\n    <loc>https://mazzgord.com" + p + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>" + (p === "/" || p === "/en" ? "1.0" : "0.9") + "</priority>\n  </url>"
       ).join("\n");
       return new Response(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>",
