@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Yeminli Tercüman Mehmet Akoğlu | Mazzgord — İngilizce–Türkçe Çeviri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta core surfaces & warm plaster ramp */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fdf9f4;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-warm-accent: #c98a6b;
+      --outline-emerald: #b5d6c9;
+      --outline-btn-sec: #c4b29e;
+
+      /* Primary, Warm Amber, Crimson & Courtyard Emerald accents */
+      --primary: #b84a24;
+      --primary-hover: #993918;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+
+      --secondary: #8f6524;
+      --amber-text: #9c4909;
+      --amber-glow: #d97724;
+      --amber-container: #faebd7;
+      --gold-bright: #d49b35;
+      --crimson-accent: #a62c24;
+      --crimson-container: #fbe8e6;
+
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+
+      /* Hero atmospheric warm architectural palette */
+      --hero-bg-deep: #2e1810;
+      --hero-bg-mid: #572716;
+      --hero-bg-glow: #9e411c;
+      --hero-bg-amber: #c96818;
+      --hero-ink: #fdf6ec;
+      --hero-ink-muted: #ead9c7;
+      --hero-panel-glass: rgb(46 24 16 / 0.72);
+      --hero-border-gold: rgb(212 155 53 / 0.42);
+
+      --error: #b82929;
+      --on-error: #ffffff;
+      --positive: #1d6356;
+      --warning: #9c4909;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #c96818;
+      --data-3: #b5893e;
+      --data-4: #1d6356;
+      --data-context: #a39384;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.1vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.55rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1.125rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 10px 30px rgb(38 27 21 / 0.1);
+      --warm-glow-shadow: 0 12px 32px rgb(184 74 36 / 0.18);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --amber-sheen: linear-gradient(135deg, var(--primary), var(--amber-glow));
+      --hero-gradient: linear-gradient(155deg, var(--hero-bg-deep) 0%, var(--hero-bg-mid) 52%, var(--hero-bg-glow) 100%);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 460ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus { left: var(--space-md); }
+
+    /* Page grid — overflow-x: clip preserves sticky scroller */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Masthead */
+    .masthead {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--rounded-full);
+      background: var(--amber-sheen);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--soft-shadow);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .nav-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .nav-link {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0 var(--space-md);
+      min-height: 38px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .lang-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded-full);
+      padding: 0.75rem 1.5rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--warm-glow-shadow);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline-btn-sec);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-hero-secondary {
+      background: var(--hero-panel-glass);
+      color: var(--hero-ink);
+      border-color: var(--hero-border-gold);
+    }
+    .btn-hero-secondary:hover {
+      background: var(--hero-bg-mid);
+      border-color: var(--gold-bright);
+    }
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.84rem;
+      min-height: 44px;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-xl);
+    }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Zellige Emerald & Warm Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-container);
+      color: var(--amber-text);
+      border: 1px solid var(--outline-warm-accent);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* HERO PARALLAX STAGE */
+    .hero-stage {
+      position: relative;
+      border-radius: var(--rounded-xl);
+      background: var(--hero-gradient);
+      color: var(--hero-ink);
+      overflow: hidden;
+      padding: clamp(2rem, 4vw, 3.75rem);
+      box-shadow: var(--soft-shadow-raised);
+      border: 1px solid var(--hero-border-gold);
+    }
+    .parallax-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .parallax-layer {
+      position: absolute;
+      inset: -8% -4%;
+      width: 108%;
+      height: 116%;
+      will-change: transform;
+      transition: transform 80ms linear;
+    }
+    .hero-content-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin: 0 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--hero-ink);
+      margin: 0 0 var(--space-md);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+    .hero-copy {
+      font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+      color: var(--hero-ink-muted);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--hero-ink-muted);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--hero-border-gold);
+    }
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero B2C Document Illustration Card */
+    .hero-dossier-card {
+      background: var(--hero-panel-glass);
+      border: 1px solid var(--hero-border-gold);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .hero-dossier-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold-bright);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--hero-border-gold);
+    }
+
+    /* Riad Arch Metric Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: 24px 18px 20px;
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-warm-accent);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      font-variant-numeric: lining-nums;
+    }
+    .arch-card.is-featured .arch-figure {
+      color: var(--primary);
+    }
+    .arch-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    /* Salesforce-style Value Comparison & Executive Scorecard */
+    .tonal-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-xl);
+      padding: clamp(1.5rem, 3.2vw, 2.75rem);
+    }
+    .band-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .pill-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 4px;
+      border-radius: var(--rounded-full);
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      min-height: 38px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .scorecard-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .report-panel {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .bar-row {
+      margin-bottom: var(--space-lg);
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .bar-value-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .bar-fill-direct {
+      height: 100%;
+      background: var(--amber-sheen);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-track-agency {
+      height: 8px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill-agency {
+      height: 100%;
+      background: var(--data-context);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      margin-right: 6px;
+    }
+
+    .persuasion-cards {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .info-card.is-emerald { border-left-color: var(--tertiary); }
+    .info-card.is-amber { border-left-color: var(--amber-glow); }
+    .info-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--on-surface);
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* STICKY SCROLLYTELLING + MIND-MAP PROCESS FLOW */
+    .scrolly-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .steps-column {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      text-align: left;
+      width: 100%;
+    }
+    .step-card:hover {
+      border-color: var(--outline-warm-accent);
+    }
+    .step-card.is-active {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateX(4px);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-card.is-active .step-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .step-desc {
+      margin: 0 0 var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .step-sla {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Sticky Figure — no overflow ancestor! */
+    .sticky-figure {
+      position: sticky;
+      top: 1.5rem;
+      margin: 0;
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-warm-accent);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .mindmap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .mindmap-stage {
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .mindmap-readout {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--warm-hairline);
+    }
+    .mindmap-node { cursor: pointer; }
+
+    /* SLIDE-STYLE SERVICE HIGHLIGHTS */
+    .slide-deck {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      box-shadow: var(--soft-shadow);
+      margin-bottom: var(--space-xl);
+    }
+    .slide-viewport {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .slide-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .slide-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .slide-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slide-dot.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .slide-visual-well {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-warm-accent);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .service-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .service-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .service-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .service-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* INTERACTIVE QUOTE & TIMELINE ESTIMATOR */
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-panel {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .field-group {
+      display: grid;
+      gap: 6px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .field-select,
+    .field-input {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.65rem 2.2rem 0.65rem 0.9rem;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      min-height: 44px;
+      width: 100%;
+    }
+    .field-select:focus,
+    .field-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .dual-sync-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 44px;
+      cursor: pointer;
+    }
+    .quote-output-card {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-warm-accent);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .quote-price-display {
+      font-family: var(--font-headline);
+      font-size: clamp(2.2rem, 1.7rem + 1.5vw, 3.1rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.05;
+      margin: var(--space-xs) 0;
+    }
+    .quote-breakdown {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quote-breakdown li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+    }
+    .quote-preview-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      white-space: pre-wrap;
+      margin-bottom: var(--space-md);
+    }
+    .copy-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      min-height: 1.3em;
+      margin-top: var(--space-xs);
+    }
+
+    /* PORTFOLIO CASE STUDIES */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .case-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-specimen-thumb {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .case-specimen-thumb:hover { border-color: var(--primary); }
+    .case-meta-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      font-size: 0.85rem;
+    }
+    .case-expanded {
+      margin-top: var(--space-lg);
+      background: var(--surface-elevated);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .case-expanded[hidden] { display: none; }
+    .specimen-zoom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    /* TESTIMONIALS & DENIZLI REACH */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .review-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .review-quote {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.38;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .stars-row {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--amber-glow);
+    }
+
+    /* DENIZLI & GLOBAL REACH */
+    .reach-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .reach-map-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* BLOG GUIDES & FAQ */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .guide-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .guide-full {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .guide-full[hidden] { display: none; }
+
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .faq-trigger:hover { background: var(--surface-container-low); }
+    .faq-answer {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .faq-answer[hidden] { display: none; }
+
+    /* CONTACT & FOOTER */
+    .contact-banner {
+      background: var(--hero-gradient);
+      color: var(--hero-ink);
+      border-radius: var(--rounded-xl);
+      padding: clamp(1.75rem, 3.5vw, 3rem);
+      border: 1px solid var(--hero-border-gold);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .contact-methods {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .contact-tile {
+      background: var(--hero-panel-glass);
+      border: 1px solid var(--hero-border-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .site-footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* One-shot scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .hero-content-grid,
+      .scorecard-layout,
+      .scrolly-grid,
+      .slide-viewport,
+      .estimator-grid,
+      .specimen-zoom-grid,
+      .reach-grid,
+      .contact-banner {
+        grid-template-columns: 1fr;
+      }
+      .sticky-figure { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .masthead { padding: var(--space-md); }
+      .nav-links { display: none; }
+      .dual-sync-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .parallax-layer { transform: none !important; }
+      .reveal-section { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link-text">Ana içeriğe geç</a>
+
+  <!-- Top Masthead -->
+  <header class="masthead">
+    <div class="brand-lockup">
+      <div class="brand-seal" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2Z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="brand-name">Mazzgord</p>
+        <p class="brand-sub" data-i18n="brand_sub">Yeminli Tercüman Mehmet Akoğlu</p>
+      </div>
+    </div>
+
+    <div class="nav-cluster">
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#sec-process" class="nav-link" data-i18n="nav_process">Nasıl Çalışırım?</a>
+        <a href="#sec-services" class="nav-link" data-i18n="nav_services">Hizmetler</a>
+        <a href="#sec-estimator" class="nav-link" data-i18n="nav_quote">Fiyat &amp; Teklif</a>
+        <a href="#sec-portfolio" class="nav-link" data-i18n="nav_portfolio">Örnek Projeler</a>
+        <a href="#sec-guides" class="nav-link" data-i18n="nav_guides">Rehber &amp; SSS</a>
+        <a href="#sec-contact" class="nav-link" data-i18n="nav_contact">İletişim</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Dil Seçimi">
+        <button type="button" class="lang-btn is-active" id="btn-lang-tr" onclick="setLanguage('tr')">TR</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-grid">
+
+    <!-- 1. HERO PARALLAX STAGE + TRUST ARCHES -->
+    <section aria-labelledby="hero-heading">
+      <div class="hero-stage">
+        <!-- Multi-layered Atmospheric Parallax SVG Backdrop -->
+        <div class="parallax-backdrop" aria-hidden="true">
+          <!-- Far Layer: Sunlit Pamukkale Travertine & Horizon Glow -->
+          <svg class="parallax-layer" data-parallax-speed="0.08" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="sunGlow" cx="78%" cy="22%" r="48%">
+                <stop offset="0%" stop-color="var(--gold-bright)" stop-opacity="0.34"/>
+                <stop offset="55%" stop-color="var(--hero-bg-amber)" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="var(--hero-bg-deep)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1200" height="600" fill="url(#sunGlow)"/>
+            <path d="M0 440 Q220 385 450 420 T920 390 T1200 415 L1200 600 L0 600 Z" fill="var(--hero-bg-mid)" opacity="0.5"/>
+            <path d="M0 490 Q310 445 640 478 T1200 455 L1200 600 L0 600 Z" fill="var(--hero-bg-deep)" opacity="0.65"/>
+          </svg>
+          <!-- Mid Layer: Courtyard Architectural Arches & Brass Filigree -->
+          <svg class="parallax-layer" data-parallax-speed="0.16" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+            <path d="M840 600 L840 210 A110 110 0 0 1 1060 210 L1060 600" fill="none" stroke="var(--gold-bright)" stroke-opacity="0.22" stroke-width="2"/>
+            <path d="M875 600 L875 225 A75 75 0 0 1 1025 225 L1025 600" fill="none" stroke="var(--gold-bright)" stroke-opacity="0.16" stroke-width="1.5"/>
+            <circle cx="950" cy="145" r="145" fill="none" stroke="var(--amber-glow)" stroke-opacity="0.15" stroke-dasharray="6 10" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="hero-content-grid">
+          <div>
+            <p class="hero-kicker" data-i18n="hero_kicker">DENİZLİ 2. NOTERLİĞİ YEMİN ZAPTINA SAHİP · İNGİLİZCE–TÜRKÇE</p>
+            <h1 class="hero-title" id="hero-heading" data-i18n-html="hero_title">Resmî belgelerinizi <em>güvenle</em> çevirtin.</h1>
+            <p class="hero-copy" data-i18n="hero_copy">Belgenizi inceleyip size uygun hizmeti, net fiyatı ve teslim süresini mesai içinde aynı gün açıkça paylaşırım. Noter onayı ve apostil takibini sizin yerinize bizzat ben yapıyorum.</p>
+            <div class="hero-actions">
+              <a href="#sec-estimator" class="btn btn-primary" data-i18n="hero_cta_quote">Belgeniz İçin Teklif Hesapla</a>
+              <a href="#sec-contact" class="btn btn-hero-secondary" data-i18n="hero_cta_wa">WhatsApp (+90 538 629 50 40)</a>
+            </div>
+            <div class="hero-trust-strip">
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n="trust_sworn">Noter huzurunda yeminli</span>
+              </span>
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span data-i18n="trust_direct">İşinizi bizzat ben yaparım</span>
+              </span>
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span data-i18n="trust_online">Denizli ve tüm Türkiye online hizmet</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- B2C Sworn Document & Seal Visual Card -->
+          <div class="hero-dossier-card">
+            <div class="hero-dossier-meta">
+              <span>YEMİN ZAPTI: DENİZLİ 2. NOTERLİĞİ</span>
+              <span>TR ↔ EN</span>
+            </div>
+            <svg viewBox="0 0 360 235" width="100%" aria-hidden="true">
+              <!-- Warm Document Sheet -->
+              <rect x="24" y="14" width="248" height="205" rx="10" fill="var(--surface-elevated)" stroke="var(--gold-bright)" stroke-width="1.5"/>
+              <rect x="44" y="34" width="120" height="10" rx="4" fill="var(--primary)"/>
+              <rect x="44" y="54" width="195" height="7" rx="3" fill="var(--outline-variant)"/>
+              <rect x="44" y="69" width="180" height="7" rx="3" fill="var(--outline-variant)"/>
+              <rect x="44" y="84" width="150" height="7" rx="3" fill="var(--outline-variant)"/>
+              <line x1="44" y1="106" x2="252" y2="106" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Bilingual Translation Flow Arrows -->
+              <rect x="44" y="120" width="90" height="24" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"/>
+              <text x="89" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--primary)">TÜRKÇE</text>
+              <path d="M142 132 L166 132" stroke="var(--amber-glow)" stroke-width="2" stroke-linecap="round"/>
+              <rect x="174" y="120" width="82" height="24" rx="12" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1"/>
+              <text x="215" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--tertiary)">ENGLISH</text>
+              <!-- Official Wax & Brass Notary Seal -->
+              <circle cx="280" cy="158" r="46" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="2.5"/>
+              <circle cx="280" cy="158" r="36" fill="none" stroke="var(--hero-ink)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="280" y="153" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" font-weight="700" fill="var(--hero-ink)">YEMİNLİ</text>
+              <text x="280" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--gold-bright)">İMZA &amp; KAŞE</text>
+              <!-- Verification Ribbon -->
+              <rect x="44" y="165" width="160" height="32" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <circle cx="62" cy="181" r="7" fill="var(--tertiary)"/>
+              <path d="M58.5 181 L61 183.5 L65.5 178.5" fill="none" stroke="var(--on-primary)" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="77" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">2× İsim &amp; Tarih Kontrolü</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Riad Arch Key Metrics -->
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <p class="arch-label" data-i18n="arch_1_label">Başlangıç Fiyatı</p>
+          <p class="arch-figure">450 TL+</p>
+          <p class="arch-caption" data-i18n="arch_1_cap">Sürprizsiz net teklif</p>
+        </article>
+        <article class="arch-card">
+          <p class="arch-label" data-i18n="arch_2_label">Doğrudan Hizmet</p>
+          <p class="arch-figure">%100</p>
+          <p class="arch-caption" data-i18n="arch_2_cap">Bizzat Mehmet Akoğlu</p>
+        </article>
+        <article class="arch-card">
+          <p class="arch-label" data-i18n="arch_3_label">Kalite Denetimi</p>
+          <p class="arch-figure">2× Teyit</p>
+          <p class="arch-caption" data-i18n="arch_3_cap">İsim, tarih, sayı &amp; kurum</p>
+        </article>
+        <article class="arch-card">
+          <p class="arch-label" data-i18n="arch_4_label">Veri Güvenliği</p>
+          <p class="arch-figure" data-i18n="arch_4_fig">90 Gün</p>
+          <p class="arch-caption" data-i18n="arch_4_cap">Saklama sonrası otomatik imha</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ &nbsp; MAZZGORD YEMİNLİ TERCÜME RAPORU &nbsp; ◆</div>
+
+    <!-- 2. SALESFORCE-STYLE VALUE COMPARISON & REPORT SUMMARY -->
+    <section class="tonal-band reveal-section" aria-labelledby="scorecard-heading">
+      <div class="band-header-row">
+        <div>
+          <p class="kicker" data-i18n="scorecard_kicker">KARŞILAŞTIRMALI GÜVEN ANALİZİ</p>
+          <h2 class="section-title" id="scorecard-heading" data-i18n-html="scorecard_title">Aracı değil, <em>bizzat yeminli tercümanla</em> çalışmanın farkı.</h2>
+        </div>
+        <div class="pill-switch" role="group" aria-label="Senaryo Seçimi">
+          <button type="button" class="pill-btn is-active" id="btn-sc-visa" onclick="setScorecardMode('visa')" data-i18n="sc_btn_visa">Vize &amp; Bireysel Evrak</button>
+          <button type="button" class="pill-btn" id="btn-sc-corp" onclick="setScorecardMode('corp')" data-i18n="sc_btn_corp">Teknik &amp; İhracat Dosyası</button>
+        </div>
+      </div>
+
+      <div class="scorecard-layout">
+        <div class="report-panel">
+          <div id="scorecard-bars"></div>
+          <div class="bar-legend">
+            <span><span class="legend-dot" style="background: var(--primary);"></span><strong data-i18n="legend_mazzgord">Mazzgord (Bizzat Yeminli Tercüman)</strong></span>
+            <span><span class="legend-dot" style="background: var(--data-context);"></span><span data-i18n="legend_agency">Klasik Aracı Büro / Platform</span></span>
+          </div>
+        </div>
+
+        <div class="persuasion-cards">
+          <div class="info-card">
+            <h3 class="info-card-title" data-i18n="persuade_1_title">İşi Başkasına Devretmeden Tek Elden Teslim</h3>
+            <p data-i18n="persuade_1_desc">Belgeleriniz anonim alt taşeronlara dağıtılmaz. İlk WhatsApp mesajından noter tasdikine kadar tüm süreci bizzat ben yürütürüm.</p>
+          </div>
+          <div class="info-card is-amber">
+            <h3 class="info-card-title" data-i18n="persuade_2_title">Gerçek Noter Bedeli &amp; Şeffaf Fiyat Politikası</h3>
+            <p data-i18n="persuade_2_desc">Noter onayı gerektiğinde gerçek noter harcı işlem öncesi teyit edilir; apostil takibinde ayrıca devlet apostil bedeli yansıtılmaz.</p>
+          </div>
+          <div class="info-card is-emerald">
+            <h3 class="info-card-title" data-i18n="persuade_3_title">90 Gün Güvenli Saklama ve Otomatik Silme</h3>
+            <p data-i18n="persuade_3_desc">Pasaport, banka özeti ve adli sicil gibi hassas belgeleriniz gizlilik esasıyla 90 gün saklanır, ardından otomatik olarak silinir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STICKY SCROLLYTELLING + MIND-MAP PROCESS FLOW -->
+    <section id="sec-process" aria-labelledby="process-heading">
+      <p class="kicker" data-i18n="process_kicker">5 ADIMDA SÜREÇ MİMARİSİ</p>
+      <h2 class="section-title" id="process-heading" data-i18n-html="process_title">Belgenizi göndermekten teslim almaya kadar <em>beş net adım</em>.</h2>
+      <p class="section-lede" data-i18n="process_lede">Aşağıdaki adımları kaydırarak veya sağdaki zihin haritası düğümlerine tıklayarak her aşamadaki kontrol ve teslim güvencesini inceleyebilirsiniz.</p>
+
+      <div class="scrolly-grid">
+        <div class="steps-column" id="process-steps-list">
+          <button type="button" class="step-card step is-active" data-step="0" onclick="activateProcessStep(0)">
+            <div class="step-head">
+              <span class="step-num">01</span>
+              <h3 class="step-title" data-i18n="step_0_title">Belgenizi Gönderin</h3>
+            </div>
+            <p class="step-desc" data-i18n="step_0_desc">Belgenizin net fotoğrafını veya taranmış PDF halini WhatsApp (+90 538 629 50 40) ya da teklif formu üzerinden iletin.</p>
+            <span class="step-sla" data-i18n="step_0_sla">Kanallar: WhatsApp · E-posta · Yüz Yüze (Denizli)</span>
+          </button>
+
+          <button type="button" class="step-card step" data-step="1" onclick="activateProcessStep(1)">
+            <div class="step-head">
+              <span class="step-num">02</span>
+              <h3 class="step-title" data-i18n="step_1_title">İnceleme ve Net Teklif</h3>
+            </div>
+            <p class="step-desc" data-i18n="step_1_desc">Belge türünü, dil yönünü, noter ve apostil ihtiyacını inceliyorum; mesai içinde aynı gün net fiyat ve teslim süresi veriyorum.</p>
+            <span class="step-sla" data-i18n="step_1_sla">Süre: Mesai içinde aynı gün kesin teklif</span>
+          </button>
+
+          <button type="button" class="step-card step" data-step="2" onclick="activateProcessStep(2)">
+            <div class="step-head">
+              <span class="step-num">03</span>
+              <h3 class="step-title" data-i18n="step_2_title">Onay ve Ödeme</h3>
+            </div>
+            <p class="step-desc" data-i18n="step_2_desc">Teklifi onayladığınızda ödeme bilgileri gönderilir. Online ödeme veya banka havalesi seçeneğiyle işlem hemen başlatılır.</p>
+            <span class="step-sla" data-i18n="step_2_sla">Ödeme: Online · Havale / EFT</span>
+          </button>
+
+          <button type="button" class="step-card step" data-step="3" onclick="activateProcessStep(3)">
+            <div class="step-head">
+              <span class="step-num">04</span>
+              <h3 class="step-title" data-i18n="step_3_title">Çeviri ve 2× Kontrol</h3>
+            </div>
+            <p class="step-desc" data-i18n="step_3_desc">Çeviriyi hazırlayıp isim, tarih, sayı ve kurum adlarını ikinci kez kontrol ediyorum; imzalı ve kaşeli resmi nüsha düzenlenir.</p>
+            <span class="step-sla" data-i18n="step_3_sla">Güvence: Terminoloji &amp; Format Teyidi</span>
+          </button>
+
+          <button type="button" class="step-card step" data-step="4" onclick="activateProcessStep(4)">
+            <div class="step-head">
+              <span class="step-num">05</span>
+              <h3 class="step-title" data-i18n="step_4_title">Dijital veya Kargo Teslim</h3>
+            </div>
+            <p class="step-desc" data-i18n="step_4_desc">Noter onayı ve apostil takibi tamamlanan çeviri, tercihinize göre dijital (PDF/WhatsApp/E-posta) veya kargo ile adresinize teslim edilir.</p>
+            <span class="step-sla" data-i18n="step_4_sla">Teslim: Dijital PDF · Denizli Elden · Türkiye Geneli Kargo</span>
+          </button>
+        </div>
+
+        <!-- Sticky Mind-Map Infographic Figure -->
+        <figure class="sticky-figure">
+          <div class="mindmap-header">
+            <span class="badge-amber" id="mindmap-step-badge">ADIM 01 / 05</span>
+            <span class="badge-emerald" data-i18n="mindmap_seal">Denizli 2. Noterliği Yeminli</span>
+          </div>
+          <div class="mindmap-stage">
+            <svg viewBox="0 0 440 310" width="100%" aria-labelledby="mindmap-svg-title">
+              <title id="mindmap-svg-title">Mazzgord 5 Adımlı Zihin Haritası Süreci</title>
+              <!-- Radial Connections from Core -->
+              <path id="mm-link-0" d="M220 155 Q125 110 76 64" fill="none" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <path id="mm-link-1" d="M220 155 Q310 110 364 64" fill="none" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <path id="mm-link-2" d="M220 155 L376 168" fill="none" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <path id="mm-link-3" d="M220 155 Q300 220 340 256" fill="none" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <path id="mm-link-4" d="M220 155 Q130 220 96 256" fill="none" stroke="var(--outline-variant)" stroke-width="2.5"/>
+
+              <!-- Sequential Progress Arc -->
+              <path d="M76 64 Q220 20 364 64 Q405 115 376 168 Q365 220 340 256 Q220 292 96 256" fill="none" stroke="var(--secondary)" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+              <!-- Center Core Hub -->
+              <circle cx="220" cy="155" r="52" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="3"/>
+              <circle cx="220" cy="155" r="44" fill="none" stroke="var(--on-primary)" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+              <text x="220" y="149" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="var(--on-primary)">MAZZGORD</text>
+              <text x="220" y="167" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="var(--primary-container)">Bizzat Çeviri</text>
+
+              <!-- Interactive Nodes 0..4 -->
+              <g class="mindmap-node" id="mm-node-0" onclick="activateProcessStep(0)">
+                <circle cx="76" cy="64" r="30" fill="var(--surface-elevated)" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="76" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--primary)">01</text>
+                <text x="76" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)" id="mm-lbl-0">Gönder</text>
+              </g>
+
+              <g class="mindmap-node" id="mm-node-1" onclick="activateProcessStep(1)">
+                <circle cx="364" cy="64" r="30" fill="var(--surface-elevated)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="364" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">02</text>
+                <text x="364" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)" id="mm-lbl-1">Teklif</text>
+              </g>
+
+              <g class="mindmap-node" id="mm-node-2" onclick="activateProcessStep(2)">
+                <circle cx="376" cy="168" r="30" fill="var(--surface-elevated)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="376" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">03</text>
+                <text x="376" y="179" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)" id="mm-lbl-2">Onay</text>
+              </g>
+
+              <g class="mindmap-node" id="mm-node-3" onclick="activateProcessStep(3)">
+                <circle cx="340" cy="256" r="30" fill="var(--surface-elevated)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="340" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">04</text>
+                <text x="340" y="267" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)" id="mm-lbl-3">Kontrol</text>
+              </g>
+
+              <g class="mindmap-node" id="mm-node-4" onclick="activateProcessStep(4)">
+                <circle cx="96" cy="256" r="30" fill="var(--surface-elevated)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="96" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">05</text>
+                <text x="96" y="267" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)" id="mm-lbl-4">Teslim</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="mindmap-readout">
+            <p class="kicker" id="mindmap-readout-kicker" style="margin-bottom: 4px;">AKTİF AŞAMA · 01</p>
+            <h4 style="font-family: var(--font-headline); font-size: 1.35rem; margin: 0 0 6px;" id="mindmap-readout-title">Belgenizi Gönderin</h4>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);" id="mindmap-readout-body">Belgenizin net fotoğrafını veya taranmış halini WhatsApp veya teklif formu üzerinden iletin.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES SLIDE HIGHLIGHTS + FULL SERVICE MATRIX -->
+    <section id="sec-services" class="reveal-section" aria-labelledby="services-heading">
+      <p class="kicker" data-i18n="services_kicker">RESMÎ VE UZMANLIK HİZMETLERİ</p>
+      <h2 class="section-title" id="services-heading" data-i18n-html="services_title">Her belge türüne uygun <em>yeminli ve tasdikli</em> çözümler.</h2>
+      <p class="section-lede" data-i18n="services_lede">Slayt vurgularında öne çıkan hizmetleri gezebilir veya aşağıdaki kartlardan belgenize uygun uzmanlık alanını seçerek doğrudan teklif hesaplayıcıya aktarabilirsiniz.</p>
+
+      <!-- Interactive Slide-Style Highlight Deck -->
+      <div class="slide-deck">
+        <div class="slide-viewport">
+          <div>
+            <span class="badge-emerald" id="slide-category-badge">RESMÎ BELGE</span>
+            <h3 style="font-family: var(--font-headline); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); margin: var(--space-sm) 0;" id="slide-title">Yeminli Tercüme</h3>
+            <p style="color: var(--on-surface-variant); margin: 0 0 var(--space-md);" id="slide-desc">Resmi belgelerinizin yeminli tercümesi. Noter onayı ve apostil süreci takibi dahil, imzalı ve kaşeli yasal geçerlilik.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+              <span class="badge-amber" id="slide-price-tag">450 TL'den başlayan</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="applyServiceToEstimator()" data-i18n="btn_use_in_calc">Bu Hizmeti Hesapla</button>
+            </div>
+          </div>
+          <div class="slide-visual-well" id="slide-illustration-box" aria-hidden="true"></div>
+        </div>
+        <div class="slide-controls">
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepSlide(-1)" data-i18n="btn_prev">← Önceki</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepSlide(1)" data-i18n="btn_next">Sonraki →</button>
+          </div>
+          <div class="slide-dots" id="slide-dots-container" role="tablist" aria-label="Hizmet Slaytları"></div>
+        </div>
+      </div>
+
+      <!-- Scannable 8-Service Grid -->
+      <div class="service-grid" id="services-grid"></div>
+    </section>
+
+    <!-- 5. INTERACTIVE QUOTE & TIMELINE ESTIMATOR -->
+    <section id="sec-estimator" class="tonal-band reveal-section" aria-labelledby="estimator-heading">
+      <p class="kicker" data-i18n="est_kicker">ŞEFFAF BAŞLANGIÇ HESAPLAYICI</p>
+      <h2 class="section-title" id="estimator-heading" data-i18n-html="est_title">Belgeniz için <em>tahmini aralık ve teslim süresi</em> planlayın.</h2>
+      <p class="section-lede" data-i18n="est_lede">Belge görülmeden kesin fiyat verilmez; bu araç Mazzgord.com başlangıç aralıklarını temel alarak tahmini bütçe, işlem süresi ve hazır WhatsApp teklif metni üretir.</p>
+
+      <div class="estimator-grid">
+        <div class="form-panel">
+          <div class="field-group">
+            <label class="field-label" for="est-doc-type" data-i18n="lbl_doc_type">Belge Türü</label>
+            <select id="est-doc-type" class="field-select" onchange="updateEstimator()">
+              <option value="passport">Pasaport, Kimlik veya Adli Sicil</option>
+              <option value="diploma">Diploma, Transkript ve Öğrenci Belgesi</option>
+              <option value="visa">Vize Dosyası ve Banka Hesap Özeti</option>
+              <option value="civil">Nüfus Kayıt Örneği / Evlilik Cüzdanı</option>
+              <option value="tech">Teknik Kılavuz, Akademik veya Hukuki Metin</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="est-direction" data-i18n="lbl_direction">Çeviri Dil Yönü</label>
+            <select id="est-direction" class="field-select" onchange="updateEstimator()">
+              <option value="tr-en">Türkçe → İngilizce (Yurt Dışı / Konsolosluk)</option>
+              <option value="en-tr">İngilizce → Türkçe (Resmî Kurum / Denklik)</option>
+              <option value="both">Çift Yönlü Paket</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="est-pages-num" data-i18n="lbl_pages">Tahmini Belge / Sayfa Adedi</label>
+            <div class="dual-sync-row">
+              <input type="range" id="est-pages-slider" class="range-slider" min="1" max="20" value="2" oninput="syncPagesFromSlider(this.value)" aria-label="Sayfa adedi kaydırıcı">
+              <input type="number" id="est-pages-num" class="field-input" min="1" max="50" value="2" oninput="syncPagesFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="est-attestation" data-i18n="lbl_attestation">Onay ve Tasdik Gereksinimi</label>
+            <select id="est-attestation" class="field-select" onchange="updateEstimator()">
+              <option value="sworn">Yeminli Tercüme (İmza &amp; Kaşe — Vize/Online için)</option>
+              <option value="notary">Noter Onaylı Tercüme (Denizli 2. Noterliği tasdiki)</option>
+              <option value="apostille">Noter Onayı + Apostil Takibi (Lahey Sözleşmesi)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="est-urgency" data-i18n="lbl_urgency">Teslim Hızı</label>
+            <select id="est-urgency" class="field-select" onchange="updateEstimator()">
+              <option value="standard">Standart İş Günü Teslimi</option>
+              <option value="urgent">Acil Teslim (Aynı gün, kapasiteye bağlı +%30–%50)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Summary -->
+        <div class="quote-output-card">
+          <span class="badge-emerald" id="est-badge-status">REFERANS TAHMİNİ</span>
+          <p style="margin: var(--space-sm) 0 0; font-size: 0.85rem; color: var(--on-surface-variant);" data-i18n="est_out_caption">Tahmini Başlangıç Tutarı</p>
+          <p class="quote-price-display" id="est-price-result">900 TL+</p>
+          <p style="margin: 0; font-weight: 600; color: var(--tertiary);" id="est-timeline-result">Tahmini Süre: 1 İş Günü</p>
+
+          <ul class="quote-breakdown" id="est-breakdown-list"></ul>
+
+          <label class="field-label" for="est-msg-preview" style="display: block; margin-bottom: 6px;" data-i18n="lbl_wa_msg">Hazır WhatsApp / E-posta Teklif Mesajınız</label>
+          <div class="quote-preview-box" id="est-msg-preview" tabindex="0"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="copyQuoteMessage()" data-i18n="btn_copy_quote">Teklif Mesajını Kopyala</button>
+            <button type="button" class="btn btn-secondary" onclick="resetEstimator(this)" data-i18n="btn_reset_calc">Sıfırla</button>
+          </div>
+          <p class="copy-feedback" id="est-copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PORTFOLIO CASE STUDIES (TAMAMLANAN ÇEVİRİLER) -->
+    <section id="sec-portfolio" class="reveal-section" aria-labelledby="portfolio-heading">
+      <p class="kicker" data-i18n="port_kicker">GERÇEKLEŞTİRİLEN ÖRNEK PROJELER</p>
+      <h2 class="section-title" id="portfolio-heading" data-i18n-html="port_title">Tamamlanan çevirilerden <em>seçili portfolyo örnekleri</em>.</h2>
+      <p class="section-lede" data-i18n="port_lede">Belge türüne, kurum ihtiyacına ve teslim süresine göre gerçekleştirilen örnek çalışmalar. Örneği büyütmek için belge önizlemesine tıklayın.</p>
+
+      <div class="filter-row" role="group" aria-label="Kategori Filtresi">
+        <button type="button" class="pill-btn is-active" id="flt-all" onclick="filterCases('all')" data-i18n="flt_all">Tümü (4)</button>
+        <button type="button" class="pill-btn" id="flt-visa" onclick="filterCases('visa')" data-i18n="flt_visa">Vize</button>
+        <button type="button" class="pill-btn" id="flt-immigration" onclick="filterCases('immigration')" data-i18n="flt_imm">Göçmenlik</button>
+        <button type="button" class="pill-btn" id="flt-academic" onclick="filterCases('academic')" data-i18n="flt_acad">Akademik &amp; Apostil</button>
+        <button type="button" class="pill-btn" id="flt-technical" onclick="filterCases('technical')" data-i18n="flt_tech">Teknik &amp; Ticari</button>
+      </div>
+
+      <div class="cases-grid" id="cases-grid"></div>
+
+      <!-- Inline Expandable Specimen Inspector (no modal popups) -->
+      <div class="case-expanded" id="case-expanded-panel" hidden>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="badge-amber" id="exp-case-tag">VİZE ÖRNEĞİ</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeExpandedCase()" data-i18n="btn_close_specimen">Önizlemeyi Kapat ×</button>
+        </div>
+        <div class="specimen-zoom-grid">
+          <div>
+            <h3 style="font-family: var(--font-headline); font-size: 1.75rem; margin: 0 0 var(--space-sm);" id="exp-case-title"></h3>
+            <p style="margin: 0 0 var(--space-sm);"><strong data-i18n="lbl_need">İhtiyaç:</strong> <span id="exp-case-need"></span></p>
+            <p style="margin: 0 0 var(--space-md);"><strong data-i18n="lbl_action">Yapılan İşlem:</strong> <span id="exp-case-action"></span></p>
+            <div class="case-meta-table">
+              <div><strong data-i18n="lbl_duration">Süre:</strong> <span id="exp-case-duration"></span></div>
+              <div><strong data-i18n="lbl_delivery">Teslim:</strong> <span id="exp-case-delivery"></span></div>
+            </div>
+          </div>
+          <div class="slide-visual-well" id="exp-specimen-svg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VERIFIED CUSTOMER REVIEWS + DENIZLI & GLOBAL NETWORK -->
+    <section class="reveal-section" aria-labelledby="reviews-heading">
+      <p class="kicker" data-i18n="rev_kicker">DOĞRULANMIŞ MÜŞTERİ DENEYİMLERİ</p>
+      <h2 class="section-title" id="reviews-heading" data-i18n-html="rev_title">Google ve Bionluk üzerinden <em>gerçek müşteri yorumları</em>.</h2>
+
+      <div class="reviews-grid" id="reviews-grid" style="margin-bottom: var(--space-2xl);"></div>
+
+      <div class="tonal-band reach-grid">
+        <div>
+          <p class="kicker" data-i18n="reach_kicker">DENİZLİ MERKEZ VE ONLINE HİZMET AĞI</p>
+          <h3 class="section-title" style="font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);" data-i18n-html="reach_title">Denizli'den <em>tüm Türkiye'ye ve yurt dışına</em> yeminli tercüme.</h3>
+          <p style="color: var(--on-surface-variant);" data-i18n="reach_copy">Denizli merkezli bağımsız yeminli tercüman olarak Pamukkale/Merkez bölgesinde yüz yüze belge teslimi kabul ediyorum; şehir dışındaki ve yurt dışındaki müşterilerime ise aynı gün online teklif ve dijital/kargo teslim sunuyorum.</p>
+          <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-md);">
+            <div class="info-card">
+              <h4 class="info-card-title" data-i18n="reach_1_title">Denizli Merkez — Yüz Yüze</h4>
+              <p data-i18n="reach_1_desc">Pamukkale, Denizli. Randevu ile elden belge teslimi ve Denizli 2. Noterliği tasdik takibi.</p>
+            </div>
+            <div class="info-card is-emerald">
+              <h4 class="info-card-title" data-i18n="reach_2_title">Online &amp; Kargo — 81 İl ve Yurt Dışı</h4>
+              <p data-i18n="reach_2_desc">WhatsApp veya e-posta ile gönderilen belgelere aynı gün net teklif; PDF veya kargo ile teslim.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reach-map-panel">
+          <svg viewBox="0 0 420 260" width="100%" aria-labelledby="reach-map-title">
+            <title id="reach-map-title">Denizli merkezli ulusal ve uluslararası teslimat ağı</title>
+            <rect width="420" height="260" rx="12" fill="var(--surface-container-low)"/>
+            <!-- Stylized Geographic Coordinate Grid -->
+            <line x1="0" y1="65" x2="420" y2="65" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="130" x2="420" y2="130" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="195" x2="420" y2="195" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="140" y1="0" x2="140" y2="260" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="280" y1="0" x2="280" y2="260" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <!-- Delivery Arcs from Denizli -->
+            <path d="M165 162 Q210 105 255 100" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M165 162 Q130 98 115 62" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M165 162 Q105 168 62 150" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M165 162 Q265 52 340 44" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <path d="M165 162 Q280 185 362 198" fill="none" stroke="var(--amber-glow)" stroke-width="2"/>
+
+            <!-- Hub: Denizli -->
+            <circle cx="165" cy="162" r="14" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="2.5"/>
+            <text x="165" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">DENİZLİ (MERKEZ)</text>
+
+            <!-- Domestic & Global Destinations -->
+            <circle cx="115" cy="62" r="6" fill="var(--on-surface)"/>
+            <text x="115" y="49" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">İstanbul</text>
+
+            <circle cx="255" cy="100" r="6" fill="var(--on-surface)"/>
+            <text x="255" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Ankara</text>
+
+            <circle cx="62" cy="150" r="6" fill="var(--on-surface)"/>
+            <text x="62" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">İzmir</text>
+
+            <circle cx="340" cy="44" r="7" fill="var(--tertiary)"/>
+            <text x="340" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--tertiary)">UK / Avrupa Vize</text>
+
+            <circle cx="362" cy="198" r="7" fill="var(--amber-text)"/>
+            <text x="346" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--amber-text)">ABD Göçmenlik</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MAZZGORD GUIDES (BLOG) & FAQ -->
+    <section id="sec-guides" class="reveal-section" aria-labelledby="guides-heading">
+      <p class="kicker" data-i18n="guides_kicker">MAZZGORD REHBER VE BİLGİ BANKASI</p>
+      <h2 class="section-title" id="guides-heading" data-i18n-html="guides_title">Başvuru öncesi bilmeniz gereken <em>resmî onay rehberleri</em>.</h2>
+      <p class="section-lede" data-i18n="guides_lede">Mazzgord.com rehber içeriklerinden derlenen pratik bilgiler: noter tasdiki, apostil şerhi ve vize çevirisi kuralları.</p>
+
+      <div class="guides-grid" id="guides-grid" style="margin-bottom: var(--space-2xl);"></div>
+
+      <h3 class="section-title" style="font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);" data-i18n="faq_heading">Sıkça Sorulan Sorular</h3>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- 9. CONTACT & CONVERSION CTA -->
+    <section id="sec-contact" class="reveal-section" aria-labelledby="contact-heading">
+      <div class="contact-banner">
+        <div>
+          <p class="hero-kicker" data-i18n="contact_kicker">BELGENİZ HAZIR MI?</p>
+          <h2 class="hero-title" style="font-size: clamp(2rem, 1.5rem + 2vw, 3rem);" id="contact-heading" data-i18n-html="contact_title">Aynı gün net fiyat ve <em>teslim süresi</em> alın.</h2>
+          <p class="hero-copy" style="margin-bottom: var(--space-md);" data-i18n="contact_copy">Belgenizin fotoğrafını veya PDF halini WhatsApp ya da e-posta ile iletin. Noter onayı ve apostil takibi dahil kapsamı inceleyip net teklif sunayım.</p>
+          <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--gold-bright); margin: 0;" data-i18n="contact_hours">Çalışma Saatleri: Pzt–Cmt 09:00–18:00 · Pamukkale, Denizli</p>
+        </div>
+
+        <div class="contact-methods">
+          <div class="contact-tile">
+            <div>
+              <span style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-bright); font-weight: 700;" data-i18n="lbl_phone_wa">Telefon &amp; WhatsApp</span>
+              <strong style="font-family: var(--font-mono); font-size: 1.05rem;">+90 538 629 50 40</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyTextValue('+90 538 629 50 40', 'copy-fb-phone')" data-i18n="btn_copy">Kopyala</button>
+          </div>
+          <div class="contact-tile">
+            <div>
+              <span style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-bright); font-weight: 700;" data-i18n="lbl_email">E-posta</span>
+              <strong style="font-family: var(--font-mono); font-size: 1.05rem;">info@mazzgord.com</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyTextValue('info@mazzgord.com', 'copy-fb-email')" data-i18n="btn_copy">Kopyala</button>
+          </div>
+          <div class="contact-tile">
+            <div>
+              <span style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-bright); font-weight: 700;" data-i18n="lbl_web_social">Web &amp; Sosyal Medya</span>
+              <strong style="font-size: 0.95rem;">mazzgord.com · @mazzgord (Instagram / LinkedIn)</strong>
+            </div>
+            <span class="badge-emerald" data-i18n="badge_active_now">Aktif</span>
+          </div>
+          <p class="copy-feedback" id="copy-fb-phone" style="color: var(--gold-bright); margin: 0;" role="status" aria-live="polite"></p>
+          <p class="copy-feedback" id="copy-fb-email" style="color: var(--gold-bright); margin: 0;" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong style="color: var(--on-surface);">Mazzgord · Yeminli Tercüman Mehmet Akoğlu</strong><br>
+      <span data-i18n="footer_sub">Denizli 2. Noterliği Yeminli İngilizce–Türkçe Tercüme ve Resmî Belge Çevirisi</span>
+    </div>
+    <div>
+      <span data-i18n="footer_privacy">Gizlilik: Belgeleriniz 90 gün güvenle saklanır, ardından otomatik silinir.</span><br>
+      <span>© 2026 Mazzgord · mazzgord.com</span>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    let currentLang = 'tr';
+    let currentScorecardMode = 'visa';
+    let currentProcessStep = 0;
+    let currentSlideIdx = 0;
+    let currentCaseFilter = 'all';
+    let expandedCaseId = null;
+
+    const I18N = {
+      tr: {
+        skip: `Ana içeriğe geç`,
+        brand_sub: `Yeminli Tercüman Mehmet Akoğlu`,
+        nav_process: `Nasıl Çalışırım?`,
+        nav_services: `Hizmetler`,
+        nav_quote: `Fiyat & Teklif`,
+        nav_portfolio: `Örnek Projeler`,
+        nav_guides: `Rehber & SSS`,
+        nav_contact: `İletişim`,
+        hero_kicker: `DENİZLİ 2. NOTERLİĞİ YEMİN ZAPTINA SAHİP · İNGİLİZCE–TÜRKÇE`,
+        hero_title: `Resmî belgelerinizi <em>güvenle</em> çevirtin.`,
+        hero_copy: `Belgenizi inceleyip size uygun hizmeti, net fiyatı ve teslim süresini mesai içinde aynı gün açıkça paylaşırım. Noter onayı ve apostil takibini sizin yerinize bizzat ben yapıyorum.`,
+        hero_cta_quote: `Belgeniz İçin Teklif Hesapla`,
+        hero_cta_wa: `WhatsApp (+90 538 629 50 40)`,
+        trust_sworn: `Noter huzurunda yeminli`,
+        trust_direct: `İşinizi bizzat ben yaparım`,
+        trust_online: `Denizli ve tüm Türkiye online hizmet`,
+        arch_1_label: `Başlangıç Fiyatı`,
+        arch_1_cap: `Sürprizsiz net teklif`,
+        arch_2_label: `Doğrudan Hizmet`,
+        arch_2_cap: `Bizzat Mehmet Akoğlu`,
+        arch_3_label: `Kalite Denetimi`,
+        arch_3_cap: `İsim, tarih, sayı & kurum`,
+        arch_4_label: `Veri Güvenliği`,
+        arch_4_fig: `90 Gün`,
+        arch_4_cap: `Saklama sonrası otomatik imha`,
+        scorecard_kicker: `KARŞILAŞTIRMALI GÜVEN ANALİZİ`,
+        scorecard_title: `Aracı değil, <em>bizzat yeminli tercümanla</em> çalışmanın farkı.`,
+        sc_btn_visa: `Vize & Bireysel Evrak`,
+        sc_btn_corp: `Teknik & İhracat Dosyası`,
+        legend_mazzgord: `Mazzgord (Bizzat Yeminli Tercüman)`,
+        legend_agency: `Klasik Aracı Büro / Platform`,
+        persuade_1_title: `İşi Başkasına Devretmeden Tek Elden Teslim`,
+        persuade_1_desc: `Belgeleriniz anonim alt taşeronlara dağıtılmaz. İlk WhatsApp mesajından noter tasdikine kadar tüm süreci bizzat ben yürütürüm.`,
+        persuade_2_title: `Gerçek Noter Bedeli & Şeffaf Fiyat Politikası`,
+        persuade_2_desc: `Noter onayı gerektiğinde gerçek noter harcı işlem öncesi teyit edilir; apostil takibinde ayrıca devlet apostil bedeli yansıtılmaz.`,
+        persuade_3_title: `90 Gün Güvenli Saklama ve Otomatik Silme`,
+        persuade_3_desc: `Pasaport, banka özeti ve adli sicil gibi hassas belgeleriniz gizlilik esasıyla 90 gün saklanır, ardından otomatik olarak silinir.`,
+        process_kicker: `5 ADIMDA SÜREÇ MİMARİSİ`,
+        process_title: `Belgenizi göndermekten teslim almaya kadar <em>beş net adım</em>.`,
+        process_lede: `Aşağıdaki adımları kaydırarak veya sağdaki zihin haritası düğümlerine tıklayarak her aşamadaki kontrol ve teslim güvencesini inceleyebilirsiniz.`,
+        mindmap_seal: `Denizli 2. Noterliği Yeminli`,
+        step_0_title: `Belgenizi Gönderin`,
+        step_0_desc: `Belgenizin net fotoğrafını veya taranmış PDF halini WhatsApp (+90 538 629 50 40) ya da teklif formu üzerinden iletin.`,
+        step_0_sla: `Kanallar: WhatsApp · E-posta · Yüz Yüze (Denizli)`,
+        step_1_title: `İnceleme ve Net Teklif`,
+        step_1_desc: `Belge türünü, dil yönünü, noter ve apostil ihtiyacını inceliyorum; mesai içinde aynı gün net fiyat ve teslim süresi veriyorum.`,
+        step_1_sla: `Süre: Mesai içinde aynı gün kesin teklif`,
+        step_2_title: `Onay ve Ödeme`,
+        step_2_desc: `Teklifi onayladığınızda ödeme bilgileri gönderilir. Online ödeme veya banka havalesi seçeneğiyle işlem hemen başlatılır.`,
+        step_2_sla: `Ödeme: Online · Havale / EFT`,
+        step_3_title: `Çeviri ve 2× Kontrol`,
+        step_3_desc: `Çeviriyi hazırlayıp isim, tarih, sayı ve kurum adlarını ikinci kez kontrol ediyorum; imzalı ve kaşeli resmi nüsha düzenlenir.`,
+        step_3_sla: `Güvence: Terminoloji & Format Teyidi`,
+        step_4_title: `Dijital veya Kargo Teslim`,
+        step_4_desc: `Noter onayı ve apostil takibi tamamlanan çeviri, tercihinize göre dijital (PDF/WhatsApp/E-posta) veya kargo ile adresinize teslim edilir.`,
+        step_4_sla: `Teslim: Dijital PDF · Denizli Elden · Türkiye Geneli Kargo`,
+        services_kicker: `RESMÎ VE UZMANLIK HİZMETLERİ`,
+        services_title: `Her belge türüne uygun <em>yeminli ve tasdikli</em> çözümler.`,
+        services_lede: `Slayt vurgularında öne çıkan hizmetleri gezebilir veya aşağıdaki kartlardan belgenize uygun uzmanlık alanını seçerek doğrudan teklif hesaplayıcıya aktarabilirsiniz.`,
+        btn_use_in_calc: `Bu Hizmeti Hesapla`,
+        btn_prev: `← Önceki`,
+        btn_next: `Sonraki →`,
+        est_kicker: `ŞEFFAF BAŞLANGIÇ HESAPLAYICI`,
+        est_title: `Belgeniz için <em>tahmini aralık ve teslim süresi</em> planlayın.`,
+        est_lede: `Belge görülmeden kesin fiyat verilmez; bu araç Mazzgord.com başlangıç aralıklarını temel alarak tahmini bütçe, işlem süresi ve hazır WhatsApp teklif metni üretir.`,
+        lbl_doc_type: `Belge Türü`,
+        lbl_direction: `Çeviri Dil Yönü`,
+        lbl_pages: `Tahmini Belge / Sayfa Adedi`,
+        lbl_attestation: `Onay ve Tasdik Gereksinimi`,
+        lbl_urgency: `Teslim Hızı`,
+        est_out_caption: `Tahmini Başlangıç Tutarı`,
+        lbl_wa_msg: `Hazır WhatsApp / E-posta Teklif Mesajınız`,
+        btn_copy_quote: `Teklif Mesajını Kopyala`,
+        btn_reset_calc: `Sıfırla`,
+        port_kicker: `GERÇEKLEŞTİRİLEN ÖRNEK PROJELER`,
+        port_title: `Tamamlanan çevirilerden <em>seçili portfolyo örnekleri</em>.`,
+        port_lede: `Belge türüne, kurum ihtiyacına ve teslim süresine göre gerçekleştirilen örnek çalışmalar. Örneği büyütmek için belge önizlemesine tıklayın.`,
+        flt_all: `Tümü (4)`,
+        flt_visa: `Vize`,
+        flt_imm: `Göçmenlik`,
+        flt_acad: `Akademik & Apostil`,
+        flt_tech: `Teknik & Ticari`,
+        btn_close_specimen: `Önizlemeyi Kapat ×`,
+        lbl_need: `İhtiyaç:`,
+        lbl_action: `Yapılan İşlem:`,
+        lbl_duration: `Süre:`,
+        lbl_delivery: `Teslim:`,
+        rev_kicker: `DOĞRULANMIŞ MÜŞTERİ DENEYİMLERİ`,
+        rev_title: `Google ve Bionluk üzerinden <em>gerçek müşteri yorumları</em>.`,
+        reach_kicker: `DENİZLİ MERKEZ VE ONLINE HİZMET AĞI`,
+        reach_title: `Denizli'den <em>tüm Türkiye'ye ve yurt dışına</em> yeminli tercüme.`,
+        reach_copy: `Denizli merkezli bağımsız yeminli tercüman olarak Pamukkale/Merkez bölgesinde yüz yüze belge teslimi kabul ediyorum; şehir dışındaki ve yurt dışındaki müşterilerime ise aynı gün online teklif ve dijital/kargo teslim sunuyorum.`,
+        reach_1_title: `Denizli Merkez — Yüz Yüze`,
+        reach_1_desc: `Pamukkale, Denizli. Randevu ile elden belge teslimi ve Denizli 2. Noterliği tasdik takibi.`,
+        reach_2_title: `Online & Kargo — 81 İl ve Yurt Dışı`,
+        reach_2_desc: `WhatsApp veya e-posta ile gönderilen belgelere aynı gün net teklif; PDF veya kargo ile teslim.`,
+        guides_kicker: `MAZZGORD REHBER VE BİLGİ BANKASI`,
+        guides_title: `Başvuru öncesi bilmeniz gereken <em>resmî onay rehberleri</em>.`,
+        guides_lede: `Mazzgord.com rehber içeriklerinden derlenen pratik bilgiler: noter tasdiki, apostil şerhi ve vize çevirisi kuralları.`,
+        faq_heading: `Sıkça Sorulan Sorular`,
+        contact_kicker: `BELGENİZ HAZIR MI?`,
+        contact_title: `Aynı gün net fiyat ve <em>teslim süresi</em> alın.`,
+        contact_copy: `Belgenizin fotoğrafını veya PDF halini WhatsApp ya da e-posta ile iletin. Noter onayı ve apostil takibi dahil kapsamı inceleyip net teklif sunayım.`,
+        contact_hours: `Çalışma Saatleri: Pzt–Cmt 09:00–18:00 · Pamukkale, Denizli`,
+        lbl_phone_wa: `Telefon & WhatsApp`,
+        lbl_email: `E-posta`,
+        lbl_web_social: `Web & Sosyal Medya`,
+        btn_copy: `Kopyala`,
+        badge_active_now: `Aktif`,
+        footer_sub: `Denizli 2. Noterliği Yeminli İngilizce–Türkçe Tercüme ve Resmî Belge Çevirisi`,
+        footer_privacy: `Gizlilik: Belgeleriniz 90 gün güvenle saklanır, ardından otomatik silinir.`
+      },
+      en: {
+        skip: `Skip to main content`,
+        brand_sub: `Sworn Translator Mehmet Akoğlu`,
+        nav_process: `How I Work`,
+        nav_services: `Services`,
+        nav_quote: `Quote Estimator`,
+        nav_portfolio: `Case Studies`,
+        nav_guides: `Guides & FAQ`,
+        nav_contact: `Contact`,
+        hero_kicker: `SWORN AT DENİZLİ 2ND NOTARY PUBLIC · ENGLISH–TURKISH`,
+        hero_title: `Translate your official documents <em>with confidence</em>.`,
+        hero_copy: `I review your document personally and share the right certification path, transparent fee, and turnaround time on the same business day. I also handle notarization and apostille tracking on your behalf.`,
+        hero_cta_quote: `Estimate Your Quote`,
+        hero_cta_wa: `WhatsApp (+90 538 629 50 40)`,
+        trust_sworn: `Sworn before Notary Public`,
+        trust_direct: `Personally translated by me`,
+        trust_online: `Denizli & nationwide online service`,
+        arch_1_label: `Starting Rate`,
+        arch_1_cap: `Transparent fixed quote`,
+        arch_2_label: `Direct Execution`,
+        arch_2_cap: `No middlemen or outsourcing`,
+        arch_3_label: `Quality Audit`,
+        arch_3_cap: `Names, dates, numbers & institutions`,
+        arch_4_label: `Data Privacy`,
+        arch_4_fig: `90 Days`,
+        arch_4_cap: `Encrypted storage, then auto-deleted`,
+        scorecard_kicker: `COMPARATIVE TRUST REPORT`,
+        scorecard_title: `Working directly with a <em>sworn translator</em> vs. intermediaries.`,
+        sc_btn_visa: `Visa & Personal Documents`,
+        sc_btn_corp: `Technical & Export Manuals`,
+        legend_mazzgord: `Mazzgord (Direct Sworn Translator)`,
+        legend_agency: `Typical Agency / Broker Platform`,
+        persuade_1_title: `Zero Outsourcing — Single-Point Accountability`,
+        persuade_1_desc: `Your documents are never handed off to anonymous freelancers. From your initial message to notarized delivery, I handle every line myself.`,
+        persuade_2_title: `Actual Notary Fees & Transparent Pricing`,
+        persuade_2_desc: `Official notary charges are confirmed upfront before stamping, and apostille follow-up carries no hidden government fee markup.`,
+        persuade_3_title: `90-Day Secure Retention & Automatic Deletion`,
+        persuade_3_desc: `Sensitive records such as passports, bank statements, and criminal records are kept strictly confidential for 90 days and then auto-purged.`,
+        process_kicker: `5-STEP PROCESS ARCHITECTURE`,
+        process_title: `From sending your scan to final delivery in <em>five clear steps</em>.`,
+        process_lede: `Scroll through the steps below or click any node on the interactive mind-map to inspect quality checks and delivery guarantees.`,
+        mindmap_seal: `Denizli 2nd Notary Sworn`,
+        step_0_title: `Send Your Document`,
+        step_0_desc: `Share a clear photo or scanned PDF via WhatsApp (+90 538 629 50 40) or email for immediate review.`,
+        step_0_sla: `Channels: WhatsApp · Email · In-Person (Denizli)`,
+        step_1_title: `Review & Same-Day Quote`,
+        step_1_desc: `I inspect document type, language direction, notary, and apostille requirements and reply the same business day with exact pricing and timing.`,
+        step_1_sla: `Turnaround: Same business day quote`,
+        step_2_title: `Approval & Payment`,
+        step_2_desc: `Once you approve the quote, payment instructions are shared via online payment or bank transfer and translation begins immediately.`,
+        step_2_sla: `Payment: Online · Bank Transfer`,
+        step_3_title: `Translation & 2× Verification`,
+        step_3_desc: `I translate with domain-accurate terminology and double-check all names, dates, numbers, and institution titles before signing and stamping.`,
+        step_3_sla: `Assurance: Double-checked format & figures`,
+        step_4_title: `Digital or Courier Delivery`,
+        step_4_desc: `After optional notarization and apostille tracking, receive signed PDFs via WhatsApp/email or hard copies via courier.`,
+        step_4_sla: `Delivery: PDF · Denizli Hand-off · Nationwide Courier`,
+        services_kicker: `OFFICIAL & SPECIALIZED SERVICES`,
+        services_title: `Certified <em>sworn & notarized</em> solutions for every document.`,
+        services_lede: `Browse the highlighted slide deck or select any service card below to preload it directly into the quote estimator.`,
+        btn_use_in_calc: `Estimate This Service`,
+        btn_prev: `← Previous`,
+        btn_next: `Next →`,
+        est_kicker: `TRANSPARENT SCOPE & QUOTE ESTIMATOR`,
+        est_title: `Plan your <em>starting estimate and turnaround</em>.`,
+        est_lede: `Final pricing is always confirmed after viewing the document; this estimator uses Mazzgord.com baseline rates to project timing and draft your inquiry message.`,
+        lbl_doc_type: `Document Type`,
+        lbl_direction: `Language Direction`,
+        lbl_pages: `Estimated Documents / Pages`,
+        lbl_attestation: `Certification & Attestation`,
+        lbl_urgency: `Delivery Speed`,
+        est_out_caption: `Estimated Starting Range`,
+        lbl_wa_msg: `Ready-to-Send WhatsApp / Email Inquiry`,
+        btn_copy_quote: `Copy Inquiry Text`,
+        btn_reset_calc: `Reset`,
+        port_kicker: `COMPLETED CASE STUDIES`,
+        port_title: `Selected <em>sworn translation case studies</em>.`,
+        port_lede: `Real-world assignments categorized by institution requirements and delivery format. Click any document preview to inspect the specimen workflow.`,
+        flt_all: `All (4)`,
+        flt_visa: `Visa`,
+        flt_imm: `Immigration`,
+        flt_acad: `Academic & Apostille`,
+        flt_tech: `Technical & Trade`,
+        btn_close_specimen: `Close Preview ×`,
+        lbl_need: `Requirement:`,
+        lbl_action: `Execution:`,
+        lbl_duration: `Turnaround:`,
+        lbl_delivery: `Delivery:`,
+        rev_kicker: `VERIFIED CLIENT FEEDBACK`,
+        rev_title: `Authentic reviews from <em>Google and Bionluk clients</em>.`,
+        reach_kicker: `DENİZLİ HUB & NATIONWIDE ONLINE SERVICE`,
+        reach_title: `Sworn translation from <em>Denizli to all of Turkey and abroad</em>.`,
+        reach_copy: `Based in Pamukkale, Denizli, I welcome local clients for face-to-face document hand-off while serving applicants across Turkey and abroad with same-day digital quotes and courier delivery.`,
+        reach_1_title: `Denizli Center — In-Person`,
+        reach_1_desc: `Pamukkale, Denizli. Scheduled hand-delivery and Denizli 2nd Notary Public stamping.`,
+        reach_2_title: `Online & Courier — Nationwide & Global`,
+        reach_2_desc: `Send documents via WhatsApp or email; receive signed PDFs or tracked physical delivery.`,
+        guides_kicker: `MAZZGORD GUIDES & KNOWLEDGE BASE`,
+        guides_title: `Essential <em>official certification guides</em> before you apply.`,
+        guides_lede: `Practical insights from Mazzgord.com guides covering notarized translation, Hague Apostille rules, and visa compliance.`,
+        faq_heading: `Frequently Asked Questions`,
+        contact_kicker: `IS YOUR DOCUMENT READY?`,
+        contact_title: `Get a same-day quote and <em>delivery timeline</em>.`,
+        contact_copy: `Send a photo or scan via WhatsApp or email. I will review notarization and apostille needs and give you a clear, fixed quote.`,
+        contact_hours: `Business Hours: Mon–Sat 09:00–18:00 · Pamukkale, Denizli`,
+        lbl_phone_wa: `Phone & WhatsApp`,
+        lbl_email: `Email`,
+        lbl_web_social: `Web & Social`,
+        btn_copy: `Copy`,
+        badge_active_now: `Available`,
+        footer_sub: `Sworn English–Turkish Official Document Translation · Denizli 2nd Notary Public`,
+        footer_privacy: `Privacy: Documents are securely retained for 90 days and then automatically deleted.`
+      }
+    };
+
+    const SCORECARD_DATA = {
+      visa: {
+        tr: [
+          { label: `Aynı Gün Net Teklif & Dönüş Hızı`, direct: 96, agency: 54, tag: `Mesai içi < 2 saat` },
+          { label: `Fiyat Şeffaflığı (Sürprizsiz Net Bedel)`, direct: 98, agency: 48, tag: `450 TL+ / Gerçek noter` },
+          { label: `İsim, Tarih ve Kurum Adı 2× Kontrol`, direct: 100, agency: 68, tag: `%100 bizzat denetim` },
+          { label: `Doğrudan Tercüman İletişimi`, direct: 100, agency: 32, tag: `Aracısız tek muhatap` }
+        ],
+        en: [
+          { label: `Same-Day Fixed Quote Turnaround`, direct: 96, agency: 54, tag: `Within business hours` },
+          { label: `Pricing Transparency (No Markup)`, direct: 98, agency: 48, tag: `450 TL+ / Actual notary` },
+          { label: `2× Verification of Names, Dates & IDs`, direct: 100, agency: 68, tag: `100% personal audit` },
+          { label: `Direct Translator Communication`, direct: 100, agency: 32, tag: `Zero middlemen` }
+        ]
+      },
+      corp: {
+        tr: [
+          { label: `Teknik Terminoloji ve Format Tutarlılığı`, direct: 97, agency: 62, tag: `PDF + DOCX uyumu` },
+          { label: `Proje Gizliliği (90 Gün İmha Protokolü)`, direct: 100, agency: 58, tag: `Tek elde saklama` },
+          { label: `Noter + Apostil Süreç Yönetimi`, direct: 95, agency: 65, tag: `Lahey Apostil takibi` },
+          { label: `Maliyet Verimliliği (Komisyonsuz)`, direct: 94, agency: 50, tag: `Aracı komisyonu yok` }
+        ],
+        en: [
+          { label: `Technical Terminology & Layout Fidelity`, direct: 97, agency: 62, tag: `PDF + DOCX fidelity` },
+          { label: `NDA & 90-Day Auto-Purge Confidentiality`, direct: 100, agency: 58, tag: `Single-custody workflow` },
+          { label: `Notary + Apostille End-to-End Tracking`, direct: 95, agency: 65, tag: `Hague Convention ready` },
+          { label: `Cost Efficiency (Zero Agency Fee)`, direct: 94, agency: 50, tag: `Direct rate` }
+        ]
+      }
+    };
+
+    const MINDMAP_LABELS = {
+      tr: [`Gönder`, `Teklif`, `Onay`, `Kontrol`, `Teslim`],
+      en: [`Send`, `Quote`, `Approve`, `Audit`, `Deliver`]
+    };
+
+    const SERVICES_DATA = [
+      {
+        id: `sworn`,
+        docVal: `passport`,
+        attVal: `sworn`,
+        badge_tr: `RESMÎ GEÇERLİLİK`,
+        badge_en: `OFFICIAL VALIDITY`,
+        title_tr: `Yeminli Tercüme`,
+        title_en: `Sworn Translation`,
+        desc_tr: `Resmi belgelerinizin noter yeminli imza ve kaşeli tercümesi. Noter onayı ve apostil süreci takibi dahil.`,
+        desc_en: `Legally valid sworn translation signed and stamped by a certified translator, including optional notary and apostille tracking.`,
+        price_tr: `450 TL'den başlayan`,
+        price_en: `From 450 TL`
+      },
+      {
+        id: `passport`,
+        docVal: `passport`,
+        attVal: `sworn`,
+        badge_tr: `KİMLİK & SİCİL`,
+        badge_en: `ID & RECORDS`,
+        title_tr: `Pasaport Çevirisi`,
+        title_en: `Passport Translation`,
+        desc_tr: `Pasaport, kimlik ve adli sicil belgesi çevirisi. Vize ve göçmenlik başvuruları için isim-tarih teyitli.`,
+        desc_en: `Accurate translation of passports, ID cards, and criminal records tailored for visa and immigration filings.`,
+        price_tr: `1 İş Günü Teslim`,
+        price_en: `1 Business Day`
+      },
+      {
+        id: `diploma`,
+        docVal: `diploma`,
+        attVal: `apostille`,
+        badge_tr: `AKADEMİK & DENKLİK`,
+        badge_en: `ACADEMIC & EQUIVALENCE`,
+        title_tr: `Diploma ve Transkript`,
+        title_en: `Diploma & Transcript`,
+        desc_tr: `Diploma, transkript ve öğrenci belgesi çevirisi. Yurt dışı yüksek lisans, lisans ve denklik başvuruları için.`,
+        desc_en: `Certified academic transcripts, diplomas, and enrollment letters prepared for university admissions and degree equivalence.`,
+        price_tr: `Denklik & Apostil`,
+        price_en: `Equivalence & Apostille`
+      },
+      {
+        id: `visa`,
+        docVal: `visa`,
+        attVal: `sworn`,
+        badge_tr: `KONSOLOSLUK`,
+        badge_en: `CONSULATE`,
+        title_tr: `Vize Çevirisi`,
+        title_en: `Visa Translation`,
+        desc_tr: `Vize başvuru dosyaları, banka hesap özetleri ve konsolosluk evrakları için başvuru kriterlerine tam uyumlu çeviri.`,
+        desc_en: `Complete visa dossiers, bank statements, and employment letters formatted to embassy and consulate standards.`,
+        price_tr: `Aynı Gün Teklif`,
+        price_en: `Same-Day Quote`
+      },
+      {
+        id: `en_tr`,
+        docVal: `civil`,
+        attVal: `sworn`,
+        badge_tr: `ÇİFT YÖNLÜ`,
+        badge_en: `BIDIRECTIONAL`,
+        title_tr: `İngilizce–Türkçe Çeviri`,
+        title_en: `English–Turkish Translation`,
+        desc_tr: `İngilizce–Türkçe ve Türkçe–İngilizce çift yönlü resmi, ticari ve akademik metin çevirisi.`,
+        desc_en: `Bidirectional English and Turkish translation covering official certificates, commercial documents, and academic texts.`,
+        price_tr: `Doğrudan Uzmanlık`,
+        price_en: `Direct Expertise`
+      },
+      {
+        id: `tech`,
+        docVal: `tech`,
+        attVal: `sworn`,
+        badge_tr: `TEKNİK & AKADEMİK`,
+        badge_en: `TECHNICAL & ACADEMIC`,
+        title_tr: `Teknik ve Akademik Çeviri`,
+        title_en: `Technical & Academic`,
+        desc_tr: `Makine kılavuzları, ihracat güvenlik belgeleri, tez, makale ve hukuki metinlerde terminoloji tutarlılığı.`,
+        desc_en: `Engineering manuals, export safety sheets, theses, research articles, and legal contracts with strict terminology control.`,
+        price_tr: `Belge Görülerek Teklif`,
+        price_en: `Custom Scope Quote`
+      },
+      {
+        id: `notary`,
+        docVal: `civil`,
+        attVal: `notary`,
+        badge_tr: `NOTER TASDİKLİ`,
+        badge_en: `NOTARIZED`,
+        title_tr: `Noter Onaylı Tercüme`,
+        title_en: `Notarized Translation`,
+        desc_tr: `Denizli 2. Noterliği yemin zaptıyla hazırlanan, noter tasdikli pasaport, diploma ve evlilik cüzdanı çevirisi.`,
+        desc_en: `Sworn translations officially notarized at Denizli 2nd Notary Public; actual notary fee confirmed before processing.`,
+        price_tr: `Tercüme + Gerçek Noter Bedeli`,
+        price_en: `Fee + Actual Notary Cost`
+      },
+      {
+        id: `apostille`,
+        docVal: `diploma`,
+        attVal: `apostille`,
+        badge_tr: `LAHEY SÖZLEŞMESİ`,
+        badge_en: `HAGUE APOSTILLE`,
+        title_tr: `Apostil Tercüme`,
+        title_en: `Apostille Translation`,
+        desc_tr: `Yurt dışı işlemler için apostil tasdikli çeviri. Lahey Sözleşmesi kapsamında taraf tüm ülkelerde geçerli.`,
+        desc_en: `End-to-end apostille process tracking for international legal recognition across all Hague Convention countries.`,
+        price_tr: `350 TL'den başlayan takip`,
+        price_en: `From 350 TL tracking`
+      }
+    ];
+
+    const CASES_DATA = [
+      {
+        id: `uk-visa`,
+        cat: `visa`,
+        tag_tr: `YEMİNLİ TERCÜME · VİZE`,
+        tag_en: `SWORN TRANSLATION · VISA`,
+        title_tr: `İngiltere Vize Başvurusu — Pasaport ve Banka Belgesi`,
+        title_en: `UK Visa Application — Passport & Bank Statement`,
+        need_tr: `Müşteri İngiltere vizesi için pasaport ve banka belgesinin yeminli çevirisine ihtiyaç duyuyordu.`,
+        need_en: `Client required sworn English translation of a passport and 3-month bank statement for a UK visa filing.`,
+        action_tr: `Pasaport ve 3 aylık banka hesap özetinin yeminli çevirisi yapıldı. Belge formatı vize başvuru kriterlerine göre düzenlendi.`,
+        action_en: `Translated passport and 3-month bank statement with sworn certification; formatted tables to match UKVI submission rules.`,
+        duration_tr: `1 iş günü`,
+        duration_en: `1 business day`,
+        delivery_tr: `Dijital (PDF) + WhatsApp`,
+        delivery_en: `Digital (PDF) + WhatsApp`,
+        stamp_code: `UKVI-2026-TR/EN`
+      },
+      {
+        id: `us-imm`,
+        cat: `immigration`,
+        tag_tr: `NOTER ONAYLI · GÖÇMENLİK`,
+        tag_en: `NOTARIZED · IMMIGRATION`,
+        title_tr: `ABD Göçmenlik — Adli Sicil ve Nüfus Kayıt Örneği`,
+        title_en: `US Immigration — Criminal Record & Civil Registry`,
+        need_tr: `ABD göçmenlik başvurusu için adli sicil ve nüfus kayıt örneğinin noter onaylı çevirisi gerekiyordu.`,
+        need_en: `Client needed notarized translations of criminal record and vital family registry documents for US immigration.`,
+        action_tr: `Adli sicil belgesi ve nüfus kayıt örneği çevrildi, noter tasdiki tamamlandı. İsim ve tarihler ikinci kez kontrol edildi.`,
+        action_en: `Completed translation and notarization; performed 2× audit on all family names, dates, and civil registry IDs.`,
+        duration_tr: `2 iş günü (noter dahil)`,
+        duration_en: `2 business days (incl. notary)`,
+        delivery_tr: `Elden teslim — Denizli`,
+        delivery_en: `In-person hand-off — Denizli`,
+        stamp_code: `NOTER-2-DENIZLI`
+      },
+      {
+        id: `msc-apostil`,
+        cat: `academic`,
+        tag_tr: `YEMİNLİ TERCÜME · APOSTİL`,
+        tag_en: `SWORN TRANSLATION · APOSTILLE`,
+        title_tr: `Diploma ve Transkript — Yurt Dışı Denklik`,
+        title_en: `Diploma & Transcript — Master's Equivalence`,
+        need_tr: `Müşteri yurt dışında yüksek lisans başvurusu için diploma ve transkript çevirisi istedi.`,
+        need_en: `Client required certified diploma and academic transcript translations for an international Master's application.`,
+        action_tr: `Diploma ve transkript yeminli çevirisi yapıldı. Noter onayı ve apostil takibi sağlandı.`,
+        action_en: `Completed sworn academic translation followed by notarization and official Hague Apostille tracking.`,
+        duration_tr: `3 iş günü (apostil dahil)`,
+        duration_en: `3 business days (incl. apostille)`,
+        delivery_tr: `Dijital (PDF) + Kargo`,
+        delivery_en: `Digital (PDF) + Courier`,
+        stamp_code: `LAHEY-APOSTIL-OK`
+      },
+      {
+        id: `tech-manual`,
+        cat: `technical`,
+        tag_tr: `TEKNİK ÇEVİRİ · TİCARİ`,
+        tag_en: `TECHNICAL · COMMERCIAL`,
+        title_tr: `Teknik Kılavuz — Makine İhracat Belgeleri`,
+        title_en: `Technical Manual — Machinery Export Pack`,
+        need_tr: `Müşteri İngiltere'ye makine ihracatı için teknik kılavuz ve güvenlik belgelerinin çevirisine ihtiyaç duyuyordu.`,
+        need_en: `Exporter needed technical operator manuals and safety compliance sheets translated for UK machinery shipment.`,
+        action_tr: `Teknik terminoloji tutarlılığı sağlanarak kılavuz ve güvenlik belgeleri çevrildi. Format orijinal belgeyle uyumlu tutuldu.`,
+        action_en: `Translated engineering manual and safety datasheets preserving exact schematic formatting and consistent terminology.`,
+        duration_tr: `4 iş günü`,
+        duration_en: `4 business days`,
+        delivery_tr: `Dijital (PDF + DOCX)`,
+        delivery_en: `Digital (PDF + DOCX)`,
+        stamp_code: `EXPORT-EN-DOCX`
+      }
+    ];
+
+    const REVIEWS_DATA = [
+      {
+        author: `Yağız Can K.`,
+        type_tr: `Resmi Belge Çevirisi · Bionluk`,
+        type_en: `Official Document Translation · Bionluk`,
+        quote_tr: `“Hızlı ve güvenilir bir hizmet aldım, teşekkürler.”`,
+        quote_en: `“I received fast and reliable service, thank you.”`
+      },
+      {
+        author: `Tuna M.`,
+        type_tr: `Vize Evrakı Çevirisi · Bionluk`,
+        type_en: `Visa Document Translation · Bionluk`,
+        quote_tr: `“Mesajlara ve isteklere çok özen gösteren birisi. İşim acil olduğu için ekstra hızlı yaptı. 10 üzerinden 10 hizmet. Bundan sonra bütün vize işlemlerimde Mehmet Akoğlu'nu tercih edeceğim.”`,
+        quote_en: `“Extremely attentive to messages and requests. Delivered extra fast for my urgent deadline. 10/10 service — I will choose Mehmet Akoğlu for all future visa processes.”`
+      },
+      {
+        author: `Yusuf A. (Tekrar Eden Müşteri)`,
+        type_tr: `Resmi Belge Çevirisi · Bionluk`,
+        type_en: `Official Document Translation · Repeat Client`,
+        quote_tr: `“Birkaç kez beraber çalıştık. Çözüm odaklı, hızlı ve güçlü iletişim. Diğer freelancerlar gibi her şeye ekstra fiyat çekmiyor, yaptığı işin karşılığını istiyor. Süper, devam.”`,
+        quote_en: `“Worked together multiple times. Solution-oriented, fast, and great communication. Transparent pricing without hidden extras — fair value for great work.”`
+      }
+    ];
+
+    const GUIDES_DATA = [
+      {
+        id: `g-noter`,
+        badge_tr: `RESMÎ ONAY REHBERİ`,
+        badge_en: `NOTARY GUIDE`,
+        title_tr: `Yeminli Tercüme ile Noter Onaylı Tercüme Arasındaki Fark Nedir?`,
+        title_en: `Sworn vs. Notarized Translation: Which One Do You Need?`,
+        summary_tr: `Her resmî belge için noter tasdiki zorunlu değildir. Kurumunuzun talebine göre gereksiz noter masrafından nasıl kaçınırsınız?`,
+        summary_en: `Not every official filing requires notary fees. Learn when translator certification suffices and when notary stamping is mandatory.`,
+        body_tr: `Vize başvurularının büyük bölümünde (örneğin İngiltere veya Schengen dosyalarında) yeminli tercümanın ıslak imzası ve kaşesi yeterli kabul edilir. Buna karşın göçmenlik, vatandaşlık, tapu, mahkeme veya yurt dışı denklik işlemlerinde noter tasdiki istenir. Belgenizi göndermeniz halinde kurumunuzun kriterine göre size yalnızca gerçekten gereken onay düzeyini öneririm.`
+        ,body_en: `For most visa applications (such as UK or Schengen files), the sworn translator's signature and stamp are sufficient. Notarization is typically required for immigration, courts, property deeds, or degree equivalence. Send your document and I will advise the exact certification level required so you avoid unnecessary notary costs.`
+      },
+      {
+        id: `g-apostil`,
+        badge_tr: `LAHEY SÖZLEŞMESİ`,
+        badge_en: `HAGUE APOSTILLE`,
+        title_tr: `Apostil Şerhi Nedir, Hangi Ülke ve Belgelerde Gerekir?`,
+        title_en: `What Is an Apostille and When Is It Required?`,
+        summary_tr: `1961 Lahey Sözleşmesi kapsamında belgelerinizin yurt dışında yasal geçerlilik kazanması için izlenen apostil aşamaları.`,
+        summary_en: `How documents gain legal validity abroad under the 1961 Hague Convention without embassy legalization.`,
+        body_tr: `Apostil, bir belgenin gerçekliğinin tasdik edilerek Lahey Sözleşmesi'ne taraf diğer ülkelerde geçerli sayılmasını sağlayan resmî şerhtir. Diploma, transkript, adli sicil ve nüfus kayıt örneklerinde sıkça talep edilir. Mazzgord olarak noter onayı sonrası kaymakamlık/valilik apostil sürecini 350 TL'den başlayan işlem takibiyle sizin yerinize yürütüyorum (devlet apostil bedeli ayrıca alınmaz).`,
+        body_en: `An apostille authenticates public documents for use across all Hague Convention member countries. It is commonly requested on diplomas, transcripts, criminal records, and civil registries. After notarization, I manage the governorship apostille step on your behalf starting from 350 TL tracking fee (no separate government apostille charge).`
+      },
+      {
+        id: `g-visa`,
+        badge_tr: `VİZE DOSYA KONTROLÜ`,
+        badge_en: `VISA CHECKLIST`,
+        title_tr: `Vize Çevirilerinde Red Riskini Sıfırlayan 4 Kritik Detay`,
+        title_en: `4 Critical Details That Prevent Visa Translation Rejections`,
+        summary_tr: `Pasaport yazımı, tarih formatı, banka hesap dökümü tabloları ve kaşe yerleşiminde konsolosluk standartları.`,
+        summary_en: `Exact passport spelling, date formatting, bank statement layout, and translator declaration rules for consulates.`,
+        body_tr: `1) Pasaporttaki Latin harfli isim ve soyisim yazımıyla birebir uyum. 2) Gün/Ay/Yıl ve rakam tutarlılığının ikinci kez teyit edilmesi. 3) Banka hesap hareketlerinde bakiye ve para birimi sütunlarının orijinal düzenle eşleşmesi. 4) Tercümanın iletişim bilgilerini ve yemin beyanını içeren imzalı kaşe.`,
+        body_en: `1) Exact match with MRZ passport spelling. 2) Double-checked dates and numeric balances. 3) Preserving original tabular layout on 3-month bank statements. 4) Full translator certification statement with signature, stamp, and contact details.`
+      },
+      {
+        id: `g-diploma`,
+        badge_tr: `AKADEMİK DENKLİK`,
+        badge_en: `DEGREE EQUIVALENCE`,
+        title_tr: `Diploma ve Transkript Çevirisinde Ders Adları & AKTS Uyumu`,
+        title_en: `Translating Diplomas & Transcripts: Credits & Grading Scales`,
+        summary_tr: `Yurt dışı yüksek lisans ve YÖK denklik başvurularında not dökümünün eksiksiz aktarımı.`,
+        summary_en: `Ensuring accurate credit conversions, GPA legends, and institutional names for international admissions.`,
+        body_tr: `Üniversite transkriptlerinde her dersin kodu, AKTS/kredi değeri, harf notu ve dipnot açıklaması eksiksiz çevrilmelidir. Yurt dışı yüksek lisans veya denklik başvurularında belgenin hem dijital PDF kopyası hem de noter + apostil tasdikli fiziksel nüshası kargo ile tarafınıza ulaştırılır.`,
+        body_en: `Every course code, ECTS credit, grade value, and grading legend must be preserved faithfully. For admissions or equivalence boards, you receive both high-resolution signed PDFs and tracked courier delivery of notarized and apostilled originals.`
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q_tr: `Belgenin fotoğrafını WhatsApp'tan göndersem yeterli mi?`,
+        q_en: `Is sending a photo of my document via WhatsApp enough?`,
+        a_tr: `Evet. Belgenizin tüm köşeleri görünen net fotoğrafını veya taranmış PDF halini WhatsApp'tan (+90 538 629 50 40) göndermeniz yeterli. Belge türünü, dil yönünü ve noter/apostil ihtiyacını inceleyip aynı gün net teklif veriyorum.`,
+        a_en: `Yes. A clear, readable photo showing all corners or a scanned PDF sent via WhatsApp (+90 538 629 50 40) is all I need to evaluate certification requirements and provide a same-day fixed quote.`
+      },
+      {
+        q_tr: `Noter onayı ne kadar sürer?`,
+        q_en: `How long does notarization take?`,
+        a_tr: `Çeviri tamamlandıktan sonra Denizli 2. Noterliği tasdik işlemi genellikle toplam 1–2 iş günü içinde tamamlanır. Noter harcı işlem öncesi tarafınıza net olarak teyit edilir.`,
+        a_en: `Including translation and stamping at Denizli 2nd Notary Public, notarized orders typically take 1–2 business days. The exact official notary fee is confirmed upfront before stamping.`
+      },
+      {
+        q_tr: `Denizli dışında yaşayanlar için hizmet veriyor musunuz?`,
+        q_en: `Do you serve clients outside Denizli or abroad?`,
+        a_tr: `Evet. Türkiye'nin 81 ilinden ve yurt dışından WhatsApp veya e-posta yoluyla belge kabul ediyorum. Hazırlanan yeminli çeviriler dijital PDF olarak anında, noter/apostil onaylı fiziksel belgeler ise kargo ile adresinize teslim edilir.`,
+        a_en: `Yes. I serve clients across all 81 provinces in Turkey and internationally. Signed PDFs are delivered digitally, while notarized and apostilled hard copies are dispatched via tracked courier.`
+      },
+      {
+        q_tr: `Apostil ne demek, her belgede gerekir mi?`,
+        q_en: `What is an apostille, and is it required for every document?`,
+        a_tr: `Apostil, belgenin Lahey Sözleşmesi'ne taraf ülkelerde resmi olarak tanınmasını sağlayan onaydır. Her belgede gerekmez; örneğin çoğu vize dosyasında yalnızca yeminli çeviri yeterliyken, yurt dışı okul denklik, evlilik veya vatandaşlık işlemlerinde apostil istenir.`,
+        a_en: `An apostille legalizes a public document for international use under the Hague Convention. It is not needed for every filing—most visas require only a sworn translation, whereas degree equivalence, citizenship, or marriage filings abroad often require an apostille.`
+      }
+    ];
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnTr = document.getElementById('btn-lang-tr');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnTr) btnTr.classList.toggle('is-active', lang === 'tr');
+      if (btnEn) btnEn.classList.toggle('is-active', lang === 'en');
+
+      const dict = I18N[lang];
+      const skip = document.getElementById('skip-link-text');
+      if (skip) skip.textContent = dict.skip;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      // Update select option texts for Estimator
+      updateSelectLabels(lang);
+      renderScorecardBars();
+      renderMindmapLabels();
+      activateProcessStep(currentProcessStep);
+      renderSlideDeck();
+      renderServicesGrid();
+      updateEstimator();
+      renderCasesGrid();
+      if (expandedCaseId) openExpandedCase(expandedCaseId);
+      renderReviewsGrid();
+      renderGuidesGrid();
+      renderFaqList();
+      saveStateSafe();
+    }
+
+    function updateSelectLabels(lang) {
+      const docSel = document.getElementById('est-doc-type');
+      const dirSel = document.getElementById('est-direction');
+      const attSel = document.getElementById('est-attestation');
+      const urgSel = document.getElementById('est-urgency');
+
+      const labels = {
+        tr: {
+          doc: [`Pasaport, Kimlik veya Adli Sicil`, `Diploma, Transkript ve Öğrenci Belgesi`, `Vize Dosyası ve Banka Hesap Özeti`, `Nüfus Kayıt Örneği / Evlilik Cüzdanı`, `Teknik Kılavuz, Akademik veya Hukuki Metin`],
+          dir: [`Türkçe → İngilizce (Yurt Dışı / Konsolosluk)`, `İngilizce → Türkçe (Resmî Kurum / Denklik)`, `Çift Yönlü Paket`],
+          att: [`Yeminli Tercüme (İmza & Kaşe — Vize/Online için)`, `Noter Onaylı Tercüme (Denizli 2. Noterliği tasdiki)`, `Noter Onayı + Apostil Takibi (Lahey Sözleşmesi)`],
+          urg: [`Standart İş Günü Teslimi`, `Acil Teslim (Aynı gün, kapasiteye bağlı +%30–%50)`]
+        },
+        en: {
+          doc: [`Passport, ID Card or Criminal Record`, `Diploma, Transcript & Enrollment Letter`, `Visa Dossier & Bank Statement`, `Civil Registry Extract / Marriage Certificate`, `Technical Manual, Academic or Legal Text`],
+          dir: [`Turkish → English (Consulate / Abroad)`, `English → Turkish (Official / Equivalence)`, `Bidirectional Bundle`],
+          att: [`Sworn Translation (Signed & Stamped — Visa/Online)`, `Notarized Translation (Denizli 2nd Notary Public)`, `Notarized + Apostille Tracking (Hague Convention)`],
+          urg: [`Standard Business-Day Delivery`, `Urgent Same-Day (+30%–50%, capacity dependent)`]
+        }
+      }[lang];
+
+      if (docSel) Array.from(docSel.options).forEach((o, i) => { if (labels.doc[i]) o.textContent = labels.doc[i]; });
+      if (dirSel) Array.from(dirSel.options).forEach((o, i) => { if (labels.dir[i]) o.textContent = labels.dir[i]; });
+      if (attSel) Array.from(attSel.options).forEach((o, i) => { if (labels.att[i]) o.textContent = labels.att[i]; });
+      if (urgSel) Array.from(urgSel.options).forEach((o, i) => { if (labels.urg[i]) o.textContent = labels.urg[i]; });
+    }
+
+    function setScorecardMode(mode) {
+      currentScorecardMode = mode;
+      const bVisa = document.getElementById('btn-sc-visa');
+      const bCorp = document.getElementById('btn-sc-corp');
+      if (bVisa) bVisa.classList.toggle('is-active', mode === 'visa');
+      if (bCorp) bCorp.classList.toggle('is-active', mode === 'corp');
+      renderScorecardBars();
+    }
+
+    function renderScorecardBars() {
+      const container = document.getElementById('scorecard-bars');
+      if (!container) return;
+      const rows = SCORECARD_DATA[currentScorecardMode][currentLang];
+      container.innerHTML = rows.map((row) => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>${row.label}</span>
+            <span class="bar-value-tag">${row.tag}</span>
+          </div>
+          <div class="bar-track" aria-label="${row.label}: Mazzgord ${row.direct}%">
+            <div class="bar-fill-direct" style="width: ${row.direct}%;"></div>
+          </div>
+          <div class="bar-track-agency" aria-label="${row.label}: Aracı ${row.agency}%">
+            <div class="bar-fill-agency" style="width: ${row.agency}%;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMindmapLabels() {
+      const lbls = MINDMAP_LABELS[currentLang];
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`mm-lbl-${i}`);
+        if (el) el.textContent = lbls[i];
+      }
+    }
+
+    function activateProcessStep(idx) {
+      currentProcessStep = idx;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll('#process-steps-list .step-card').forEach((card, i) => {
+        card.classList.toggle('is-active', i === idx);
+      });
+
+      for (let i = 0; i < 5; i++) {
+        const node = document.getElementById(`mm-node-${i}`);
+        const link = document.getElementById(`mm-link-${i}`);
+        if (node) {
+          const c = node.querySelector('circle');
+          const t1 = node.querySelector('text');
+          if (c) {
+            c.setAttribute('fill', i === idx ? 'var(--primary)' : 'var(--surface-elevated)');
+            c.setAttribute('stroke', i === idx ? 'var(--gold-bright)' : 'var(--outline)');
+            c.setAttribute('stroke-width', i === idx ? '3' : '2');
+          }
+          if (t1) t1.setAttribute('fill', i === idx ? 'var(--on-primary)' : 'var(--on-surface)');
+          const t2 = node.querySelectorAll('text')[1];
+          if (t2) t2.setAttribute('fill', i === idx ? 'var(--primary-container)' : 'var(--on-surface)');
+        }
+        if (link) {
+          link.setAttribute('stroke', i === idx ? 'var(--primary)' : 'var(--outline-variant)');
+          link.setAttribute('stroke-width', i === idx ? '3.5' : '2');
+        }
+      }
+
+      const badge = document.getElementById('mindmap-step-badge');
+      const rKicker = document.getElementById('mindmap-readout-kicker');
+      const rTitle = document.getElementById('mindmap-readout-title');
+      const rBody = document.getElementById('mindmap-readout-body');
+      const prefix = currentLang === 'tr' ? `ADIM` : `STEP`;
+      const activeLbl = currentLang === 'tr' ? `AKTİF AŞAMA` : `ACTIVE STAGE`;
+
+      if (badge) badge.textContent = `${prefix} 0${idx + 1} / 05`;
+      if (rKicker) rKicker.textContent = `${activeLbl} · 0${idx + 1}`;
+      if (rTitle) rTitle.textContent = dict[`step_${idx}_title`];
+      if (rBody) rBody.textContent = dict[`step_${idx}_desc`];
+    }
+
+    function getServiceIllustrationSVG(id) {
+      const common = `viewBox="0 0 280 180" width="100%" style="max-width: 280px;"`;
+      if (id === 'passport' || id === 'visa') {
+        return `<svg ${common}>
+          <rect x="38" y="20" width="115" height="145" rx="10" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="2"/>
+          <circle cx="95" cy="72" r="22" fill="none" stroke="var(--gold-bright)" stroke-width="1.8"/>
+          <path d="M73 72 H117 M95 50 V94" stroke="var(--gold-bright)" stroke-width="1.4"/>
+          <rect x="65" y="112" width="60" height="8" rx="4" fill="var(--hero-ink)"/>
+          <rect x="135" y="40" width="110" height="125" rx="8" fill="var(--surface-elevated)" stroke="var(--outline-warm-accent)" stroke-width="1.5"/>
+          <rect x="150" y="58" width="76" height="8" rx="3" fill="var(--primary)"/>
+          <rect x="150" y="76" width="80" height="6" rx="3" fill="var(--outline-variant)"/>
+          <rect x="150" y="90" width="64" height="6" rx="3" fill="var(--outline-variant)"/>
+          <circle cx="210" cy="130" r="20" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M202 130 L208 136 L219 124" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (id === 'diploma' || id === 'apostille') {
+        return `<svg ${common}>
+          <rect x="34" y="26" width="180" height="128" rx="10" fill="var(--surface-elevated)" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="52" y="46" width="144" height="10" rx="4" fill="var(--primary)"/>
+          <rect x="68" y="68" width="112" height="7" rx="3" fill="var(--outline-variant)"/>
+          <rect x="58" y="84" width="132" height="7" rx="3" fill="var(--outline-variant)"/>
+          <circle cx="206" cy="126" r="32" fill="var(--amber-glow)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M194 152 L190 174 L206 164 L222 174 L218 152" fill="var(--primary)"/>
+          <text x="206" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="var(--on-primary)">APOSTİL</text>
+        </svg>`;
+      }
+      if (id === 'tech') {
+        return `<svg ${common}>
+          <rect x="30" y="24" width="220" height="132" rx="10" fill="var(--surface-elevated)" stroke="var(--outline-warm-accent)" stroke-width="2"/>
+          <circle cx="96" cy="90" r="34" fill="none" stroke="var(--primary)" stroke-width="6" stroke-dasharray="12 6"/>
+          <circle cx="96" cy="90" r="14" fill="var(--amber-container)" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="148" y="52" width="84" height="10" rx="4" fill="var(--tertiary)"/>
+          <rect x="148" y="72" width="74" height="7" rx="3" fill="var(--outline-variant)"/>
+          <rect x="148" y="88" width="82" height="7" rx="3" fill="var(--outline-variant)"/>
+          <rect x="148" y="104" width="60" height="7" rx="3" fill="var(--outline-variant)"/>
+          <text x="148" y="136" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="var(--primary)">PDF + DOCX</text>
+        </svg>`;
+      }
+      return `<svg ${common}>
+        <rect x="44" y="18" width="150" height="144" rx="10" fill="var(--surface-elevated)" stroke="var(--outline-warm-accent)" stroke-width="2"/>
+        <rect x="62" y="38" width="90" height="9" rx="4" fill="var(--primary)"/>
+        <rect x="62" y="58" width="112" height="6" rx="3" fill="var(--outline-variant)"/>
+        <rect x="62" y="72" width="98" height="6" rx="3" fill="var(--outline-variant)"/>
+        <rect x="62" y="86" width="106" height="6" rx="3" fill="var(--outline-variant)"/>
+        <circle cx="204" cy="118" r="36" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="2.5"/>
+        <text x="204" y="114" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" font-weight="700" fill="var(--on-primary)">NOTER</text>
+        <text x="204" y="128" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="var(--primary-container)">YEMİNLİ</text>
+      </svg>`;
+    }
+
+    function renderSlideDeck() {
+      const s = SERVICES_DATA[currentSlideIdx];
+      const badge = document.getElementById('slide-category-badge');
+      const title = document.getElementById('slide-title');
+      const desc = document.getElementById('slide-desc');
+      const price = document.getElementById('slide-price-tag');
+      const visual = document.getElementById('slide-illustration-box');
+      const dots = document.getElementById('slide-dots-container');
+
+      if (badge) badge.textContent = currentLang === 'tr' ? s.badge_tr : s.badge_en;
+      if (title) title.textContent = currentLang === 'tr' ? s.title_tr : s.title_en;
+      if (desc) desc.textContent = currentLang === 'tr' ? s.desc_tr : s.desc_en;
+      if (price) price.textContent = currentLang === 'tr' ? s.price_tr : s.price_en;
+      if (visual) visual.innerHTML = getServiceIllustrationSVG(s.id);
+
+      if (dots) {
+        dots.innerHTML = SERVICES_DATA.map((item, i) => `
+          <button type="button" class="slide-dot ${i === currentSlideIdx ? 'is-active' : ''}" onclick="selectSlide(${i})" aria-label="${currentLang === 'tr' ? item.title_tr : item.title_en}">${i + 1}</button>
+        `).join('');
+      }
+    }
+
+    function stepSlide(delta) {
+      currentSlideIdx = (currentSlideIdx + delta + SERVICES_DATA.length) % SERVICES_DATA.length;
+      renderSlideDeck();
+      renderServicesGrid();
+    }
+
+    function selectSlide(idx) {
+      currentSlideIdx = idx;
+      renderSlideDeck();
+      renderServicesGrid();
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+      grid.innerHTML = SERVICES_DATA.map((item, idx) => `
+        <button type="button" class="service-card ${idx === currentSlideIdx ? 'is-selected' : ''}" onclick="selectServiceCard(${idx})">
+          <div>
+            <span class="kicker" style="margin-bottom: 4px;">${currentLang === 'tr' ? item.badge_tr : item.badge_en}</span>
+            <h3 class="service-card-title">${currentLang === 'tr' ? item.title_tr : item.title_en}</h3>
+            <p class="service-card-desc">${currentLang === 'tr' ? item.desc_tr : item.desc_en}</p>
+          </div>
+          <span class="badge-amber">${currentLang === 'tr' ? item.price_tr : item.price_en}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectServiceCard(idx) {
+      selectSlide(idx);
+    }
+
+    function applyServiceToEstimator() {
+      const s = SERVICES_DATA[currentSlideIdx];
+      const docSel = document.getElementById('est-doc-type');
+      const attSel = document.getElementById('est-attestation');
+      if (docSel) docSel.value = s.docVal;
+      if (attSel) attSel.value = s.attVal;
+      updateEstimator();
+      const target = document.getElementById('sec-estimator');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Dual-input slider/number dedicated handlers
+    function syncPagesFromSlider(val) {
+      const num = document.getElementById('est-pages-num');
+      if (num) num.value = val;
+      updateEstimator();
+    }
+
+    function syncPagesFromNumber(val) {
+      let parsed = parseInt(val, 10);
+      if (isNaN(parsed) || parsed < 1) parsed = 1;
+      if (parsed > 50) parsed = 50;
+      const slider = document.getElementById('est-pages-slider');
+      if (slider) slider.value = Math.min(parsed, 20);
+      updateEstimator();
+    }
+
+    function updateEstimator() {
+      const docEl = document.getElementById('est-doc-type');
+      const dirEl = document.getElementById('est-direction');
+      const pagesEl = document.getElementById('est-pages-num');
+      const attEl = document.getElementById('est-attestation');
+      const urgEl = document.getElementById('est-urgency');
+
+      if (!docEl || !dirEl || !pagesEl || !attEl || !urgEl) return;
+
+      const doc = docEl.value;
+      const dir = dirEl.value;
+      const pages = Math.max(1, parseInt(pagesEl.value, 10) || 1);
+      const att = attEl.value;
+      const urg = urgEl.value;
+
+      // Grounded starting rates from source: 450 TL starting sworn, 350 TL starting apostille tracking, +30%-50% urgent
+      const basePerPage = doc === 'tech' ? 550 : 450;
+      const dirMult = dir === 'both' ? 1.85 : 1;
+      let transBase = Math.round(basePerPage * pages * dirMult);
+      if (urg === 'urgent') transBase = Math.round(transBase * 1.35);
+
+      const apostilFee = att === 'apostille' ? 350 : 0;
+      const totalStart = transBase + apostilFee;
+
+      let days = pages <= 3 ? 1 : pages <= 8 ? 2 : 4;
+      if (att === 'notary') days = Math.max(days, 2);
+      if (att === 'apostille') days = Math.max(days, 3);
+      if (urg === 'urgent' && att === 'sworn') days = 1;
+
+      const priceOut = document.getElementById('est-price-result');
+      const timeOut = document.getElementById('est-timeline-result');
+      const listOut = document.getElementById('est-breakdown-list');
+      const msgBox = document.getElementById('est-msg-preview');
+
+      const docText = docEl.options[docEl.selectedIndex].text;
+      const dirText = dirEl.options[dirEl.selectedIndex].text;
+      const attText = attEl.options[attEl.selectedIndex].text;
+      const urgText = urgEl.options[urgEl.selectedIndex].text;
+
+      if (priceOut) {
+        priceOut.textContent = att === 'sworn' ? `${totalStart} TL+` : `${totalStart} TL+ ${currentLang === 'tr' ? '(+Gerçek Noter Bedeli)' : '(+Actual Notary Fee)'}`;
+      }
+      if (timeOut) {
+        if (currentLang === 'tr') {
+          const dayNote = urg === 'urgent' && att === 'sworn' ? `Aynı gün (kapasiteye bağlı)` : `${days} iş günü${att === 'notary' ? ' (noter dahil)' : att === 'apostille' ? ' (apostil dahil)' : ''}`;
+          timeOut.textContent = `Tahmini Teslim: ${dayNote}`;
+        } else {
+          const dayNote = urg === 'urgent' && att === 'sworn' ? `Same day (subject to capacity)` : `${days} business day(s)${att === 'notary' ? ' (incl. notary)' : att === 'apostille' ? ' (incl. apostille)' : ''}`;
+          timeOut.textContent = `Estimated Turnaround: ${dayNote}`;
+        }
+      }
+
+      if (listOut) {
+        const rows = currentLang === 'tr' ? [
+          [`Yeminli Tercüme Başlangıç`, `${transBase} TL+`],
+          [`Noter Tasdik Bedeli`, att === 'sworn' ? `Gerekmiyor` : `Gerçek noter harcı işlem öncesi teyit edilir`],
+          [`Apostil Süreç Takibi`, att === 'apostille' ? `350 TL'den başlayan (Devlet apostil bedeli alınmaz)` : `Seçilmedi`],
+          [`Gizlilik & Kontrol`, `2× İsim/Tarih Kontrolü · 90 Gün İmha`]
+        ] : [
+          [`Sworn Translation Baseline`, `${transBase} TL+`],
+          [`Notary Stamping Charge`, att === 'sworn' ? `Not required` : `Actual notary fee confirmed upfront`],
+          [`Apostille Process Tracking`, att === 'apostille' ? `From 350 TL (No separate gov fee markup)` : `Not selected`],
+          [`Privacy & Audit`, `2× Name/Date Audit · 90-Day Auto-Purge`]
+        ];
+        listOut.innerHTML = rows.map((r) => `<li><span>${r[0]}</span><strong>${r[1]}</strong></li>`).join('');
+      }
+
+      if (msgBox) {
+        msgBox.textContent = currentLang === 'tr'
+          ? `Merhaba Mehmet Bey, belgem için teklif almak istiyorum.\n• Belge: ${docText} (${pages} sayfa)\n• Dil Yönü: ${dirText}\n• Onay: ${attText}\n• Hız: ${urgText}\nBelge fotoğrafını/PDF'ini şimdi iletiyorum.`
+          : `Hello Mehmet, I would like a quote for my document.\n• Document: ${docText} (${pages} page/s)\n• Direction: ${dirText}\n• Certification: ${attText}\n• Speed: ${urgText}\nI am sending the scan/photo next.`;
+      }
+
+      saveStateSafe();
+    }
+
+    function copyQuoteMessage() {
+      const box = document.getElementById('est-msg-preview');
+      const fb = document.getElementById('est-copy-feedback');
+      if (!box) return;
+      copyClipboardHelper(box.textContent, fb, currentLang === 'tr' ? `Teklif mesajı panoya kopyalandı.` : `Inquiry text copied to clipboard.`);
+    }
+
+    function resetEstimator(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = currentLang === 'tr' ? `Emin misiniz? Tekrar Tıklayın` : `Click again to reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = I18N[currentLang].btn_reset_calc;
+
+      const docEl = document.getElementById('est-doc-type');
+      const dirEl = document.getElementById('est-direction');
+      const sliderEl = document.getElementById('est-pages-slider');
+      const numEl = document.getElementById('est-pages-num');
+      const attEl = document.getElementById('est-attestation');
+      const urgEl = document.getElementById('est-urgency');
+
+      if (docEl) docEl.value = 'passport';
+      if (dirEl) dirEl.value = 'tr-en';
+      if (sliderEl) sliderEl.value = 2;
+      if (numEl) numEl.value = 2;
+      if (attEl) attEl.value = 'sworn';
+      if (urgEl) urgEl.value = 'standard';
+      updateEstimator();
+    }
+
+    function filterCases(cat) {
+      currentCaseFilter = cat;
+      ['all', 'visa', 'immigration', 'academic', 'technical'].forEach((k) => {
+        const el = document.getElementById(`flt-${k}`);
+        if (el) el.classList.toggle('is-active', k === cat);
+      });
+      renderCasesGrid();
+    }
+
+    function getCaseSpecimenSVG(c) {
+      return `<svg viewBox="0 0 300 175" width="100%" aria-hidden="true">
+        <rect x="16" y="12" width="268" height="151" rx="8" fill="var(--surface-elevated)" stroke="var(--outline-warm-accent)" stroke-width="1.5"/>
+        <rect x="32" y="28" width="135" height="9" rx="4" fill="var(--primary)"/>
+        <rect x="32" y="46" width="210" height="6" rx="3" fill="var(--outline-variant)"/>
+        <rect x="32" y="59" width="186" height="6" rx="3" fill="var(--outline-variant)"/>
+        <rect x="32" y="72" width="160" height="6" rx="3" fill="var(--outline-variant)"/>
+        <rect x="32" y="96" width="125" height="46" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <text x="42" y="115" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="var(--on-surface)">${c.stamp_code}</text>
+        <text x="42" y="131" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" fill="var(--tertiary)">${currentLang === 'tr' ? c.duration_tr : c.duration_en}</text>
+        <circle cx="228" cy="118" r="28" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="2"/>
+        <text x="228" y="115" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="10" font-weight="700" fill="var(--on-primary)">ONAYLI</text>
+        <text x="228" y="127" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="var(--primary-container)">MAZZGORD</text>
+      </svg>`;
+    }
+
+    function renderCasesGrid() {
+      const grid = document.getElementById('cases-grid');
+      if (!grid) return;
+      const filtered = currentCaseFilter === 'all' ? CASES_DATA : CASES_DATA.filter((c) => c.cat === currentCaseFilter);
+
+      grid.innerHTML = filtered.map((c) => `
+        <article class="case-card">
+          <span class="badge-emerald" style="align-self: flex-start;">${currentLang === 'tr' ? c.tag_tr : c.tag_en}</span>
+          <button type="button" class="case-specimen-thumb" onclick="openExpandedCase('${c.id}')" aria-label="${currentLang === 'tr' ? 'Belge örneğini büyüt: ' + c.title_tr : 'Inspect specimen: ' + c.title_en}">
+            ${getCaseSpecimenSVG(c)}
+          </button>
+          <h3 style="font-family: var(--font-headline); font-size: 1.4rem; margin: 0;">${currentLang === 'tr' ? c.title_tr : c.title_en}</h3>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">${currentLang === 'tr' ? c.action_tr : c.action_en}</p>
+          <div class="case-meta-table">
+            <div><strong>${currentLang === 'tr' ? 'Süre:' : 'Turnaround:'}</strong> ${currentLang === 'tr' ? c.duration_tr : c.duration_en}</div>
+            <div><strong>${currentLang === 'tr' ? 'Teslim:' : 'Delivery:'}</strong> ${currentLang === 'tr' ? c.delivery_tr : c.delivery_en}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openExpandedCase('${c.id}')">${currentLang === 'tr' ? 'Örnek Akışı Büyüt +' : 'Expand Specimen +'}</button>
+        </article>
+      `).join('');
+    }
+
+    function openExpandedCase(caseId) {
+      const c = CASES_DATA.find((x) => x.id === caseId);
+      const panel = document.getElementById('case-expanded-panel');
+      if (!c || !panel) return;
+
+      expandedCaseId = caseId;
+      const tag = document.getElementById('exp-case-tag');
+      const title = document.getElementById('exp-case-title');
+      const need = document.getElementById('exp-case-need');
+      const action = document.getElementById('exp-case-action');
+      const dur = document.getElementById('exp-case-duration');
+      const deliv = document.getElementById('exp-case-delivery');
+      const svgBox = document.getElementById('exp-specimen-svg');
+
+      if (tag) tag.textContent = currentLang === 'tr' ? c.tag_tr : c.tag_en;
+      if (title) title.textContent = currentLang === 'tr' ? c.title_tr : c.title_en;
+      if (need) need.textContent = currentLang === 'tr' ? c.need_tr : c.need_en;
+      if (action) action.textContent = currentLang === 'tr' ? c.action_tr : c.action_en;
+      if (dur) dur.textContent = currentLang === 'tr' ? c.duration_tr : c.duration_en;
+      if (deliv) deliv.textContent = currentLang === 'tr' ? c.delivery_tr : c.delivery_en;
+      if (svgBox) svgBox.innerHTML = getCaseSpecimenSVG(c);
+
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeExpandedCase() {
+      expandedCaseId = null;
+      const panel = document.getElementById('case-expanded-panel');
+      if (panel) panel.hidden = true;
+    }
+
+    function renderReviewsGrid() {
+      const grid = document.getElementById('reviews-grid');
+      if (!grid) return;
+      const starSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+      const fiveStars = starSvg.repeat(5);
+
+      grid.innerHTML = REVIEWS_DATA.map((r) => `
+        <article class="review-card">
+          <div>
+            <div class="stars-row" aria-label="5 üzerinden 5 yıldız">${fiveStars}</div>
+            <blockquote class="review-quote" style="margin-top: var(--space-sm);">${currentLang === 'tr' ? r.quote_tr : r.quote_en}</blockquote>
+          </div>
+          <div style="border-top: var(--warm-hairline); padding-top: var(--space-sm);">
+            <strong style="display: block;">— ${r.author}</strong>
+            <span style="font-size: 0.82rem; color: var(--on-surface-variant);">${currentLang === 'tr' ? r.type_tr : r.type_en}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGuidesGrid() {
+      const grid = document.getElementById('guides-grid');
+      if (!grid) return;
+      grid.innerHTML = GUIDES_DATA.map((g) => `
+        <article class="guide-card">
+          <div>
+            <span class="badge-amber" style="margin-bottom: var(--space-sm);">${currentLang === 'tr' ? g.badge_tr : g.badge_en}</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.35rem; margin: 0 0 var(--space-xs);">${currentLang === 'tr' ? g.title_tr : g.title_en}</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">${currentLang === 'tr' ? g.summary_tr : g.summary_en}</p>
+            <div class="guide-full" id="guide-full-${g.id}" hidden>${currentLang === 'tr' ? g.body_tr : g.body_en}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleGuide('${g.id}', this)" style="align-self: flex-start;">${currentLang === 'tr' ? 'Rehberi Oku +' : 'Read Guide +'}</button>
+        </article>
+      `).join('');
+    }
+
+    function toggleGuide(id, btn) {
+      const box = document.getElementById(`guide-full-${id}`);
+      if (!box) return;
+      const willOpen = box.hidden;
+      box.hidden = !willOpen;
+      if (btn) {
+        btn.textContent = willOpen
+          ? (currentLang === 'tr' ? `Rehberi Gizle −` : `Hide Guide −`)
+          : (currentLang === 'tr' ? `Rehberi Oku +` : `Read Guide +`);
+      }
+    }
+
+    function renderFaqList() {
+      const list = document.getElementById('faq-list');
+      if (!list) return;
+      list.innerHTML = FAQ_DATA.map((f, i) => `
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="${i === 0 ? 'true' : 'false'}" onclick="toggleFaq(${i}, this)">
+            <span>${currentLang === 'tr' ? f.q_tr : f.q_en}</span>
+            <span aria-hidden="true">${i === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="faq-answer" id="faq-ans-${i}" ${i === 0 ? '' : 'hidden'}>
+            ${currentLang === 'tr' ? f.a_tr : f.a_en}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx, btn) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      if (!ans || !btn) return;
+      const opening = ans.hidden;
+      ans.hidden = !opening;
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      const icon = btn.querySelectorAll('span')[1];
+      if (icon) icon.textContent = opening ? '−' : '+';
+    }
+
+    function copyTextValue(val, feedbackId) {
+      const fb = document.getElementById(feedbackId);
+      copyClipboardHelper(val, fb, currentLang === 'tr' ? `Kopyalandı: ${val}` : `Copied: ${val}`);
+    }
+
+    function copyClipboardHelper(text, feedbackEl, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (feedbackEl) feedbackEl.textContent = okMsg;
+        }).catch(() => {
+          if (feedbackEl) feedbackEl.textContent = okMsg;
+        });
+      } else {
+        if (feedbackEl) feedbackEl.textContent = okMsg;
+      }
+    }
+
+    // Parallax scrolling (GPU translate3d, respects reduced motion)
+    function initParallax() {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      const layers = document.querySelectorAll('.parallax-layer');
+      if (!layers.length) return;
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const y = window.scrollY || 0;
+          layers.forEach((layer) => {
+            const speed = parseFloat(layer.getAttribute('data-parallax-speed') || '0.1');
+            const offset = Math.min(48, y * speed);
+            layer.style.transform = `translate3d(0, ${offset}px, 0)`;
+          });
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    // One-shot IntersectionObserver reveals
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    }
+
+    // Scrollytelling wiring (scrollama with IntersectionObserver fallback)
+    function initScrollytelling() {
+      activateProcessStep(0);
+      if (window.scrollama) {
+        const scroller = window.scrollama();
+        scroller
+          .setup({ step: '#process-steps-list .step', offset: 0.55 })
+          .onStepEnter(({ index }) => {
+            activateProcessStep(index);
+          });
+        window.addEventListener('resize', () => { scroller.resize(); });
+      } else if ('IntersectionObserver' in window) {
+        const stepEls = document.querySelectorAll('#process-steps-list .step');
+        const sio = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const idx = parseInt(e.target.getAttribute('data-step') || '0', 10);
+              activateProcessStep(idx);
+            }
+          });
+        }, { threshold: 0.55 });
+        stepEls.forEach((el) => sio.observe(el));
+      }
+    }
+
+    // State persistence via notebookAppApi
+    async function saveStateSafe() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      const docEl = document.getElementById('est-doc-type');
+      const dirEl = document.getElementById('est-direction');
+      const pagesEl = document.getElementById('est-pages-num');
+      const attEl = document.getElementById('est-attestation');
+      const urgEl = document.getElementById('est-urgency');
+      try {
+        await window.notebookAppApi.setAppState({
+          lang: currentLang,
+          doc: docEl ? docEl.value : 'passport',
+          dir: dirEl ? dirEl.value : 'tr-en',
+          pages: pagesEl ? pagesEl.value : '2',
+          att: attEl ? attEl.value : 'sworn',
+          urg: urgEl ? urgEl.value : 'standard'
+        });
+      } catch (_err) {
+        // Ignore persistence error when offline
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.lang === 'en' || saved.lang === 'tr') currentLang = saved.lang;
+            const docEl = document.getElementById('est-doc-type');
+            const dirEl = document.getElementById('est-direction');
+            const sliderEl = document.getElementById('est-pages-slider');
+            const numEl = document.getElementById('est-pages-num');
+            const attEl = document.getElementById('est-attestation');
+            const urgEl = document.getElementById('est-urgency');
+            if (docEl && saved.doc) docEl.value = saved.doc;
+            if (dirEl && saved.dir) dirEl.value = saved.dir;
+            if (numEl && saved.pages) numEl.value = saved.pages;
+            if (sliderEl && saved.pages) sliderEl.value = Math.min(parseInt(saved.pages, 10) || 2, 20);
+            if (attEl && saved.att) attEl.value = saved.att;
+            if (urgEl && saved.urg) urgEl.value = saved.urg;
+          }
+        } catch (_err) {
+          // Proceed with default TR state
+        }
+      }
+
+      setLanguage(currentLang);
+      initScrollytelling();
+      initParallax();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
