@@ -250,7 +250,6 @@ export default function Admin() {
     if (!confirm("Bu ödemeyi iade etmek istediğinize emin misiniz?")) return;
     setRefundingId(paymentLinkId);
     try {
-      const adminToken = localStorage.getItem("adminToken");
       const res = await fetch("/api/payment/refund", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminToken}` },
