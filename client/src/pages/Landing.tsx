@@ -12,7 +12,6 @@ import Contact, { Footer } from "@/components/landing/Contact";
 
 const NAV_KEYS = [
   { href: "#sec-process", key: "nav_process" },
-  { href: "#sec-services", key: "nav_services" },
   { href: "#sec-estimator", key: "nav_quote" },
   { href: "#sec-portfolio", key: "nav_portfolio" },
   { href: "#sec-guides", key: "nav_guides" },
