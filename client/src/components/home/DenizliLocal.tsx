@@ -6,7 +6,7 @@ export default function DenizliLocal() {
     <section className="py-20 md:py-32" style={{ backgroundColor: 'var(--color-soft-sand)' }}>
       <div className="container mx-auto px-4" style={{ maxWidth: '1200px' }}>
         <div className="text-center mb-12">
-          <h2 style={{ fontFamily: '"Libre Baskerville", serif', fontSize: '36px', fontWeight: 700, color: 'var(--color-heading)', letterSpacing: '-0.02em', marginBottom: '16px' }}>
+          <h2 style={{ fontFamily: 'var(--font-headline)', fontSize: '36px', fontWeight: 700, color: 'var(--color-heading)', letterSpacing: '-0.02em', marginBottom: '16px' }}>
             Denizli'de ve Online Yeminli Tercüme
           </h2>
           <p className="mx-auto" style={{ color: 'var(--color-mid-stone)', fontSize: '16px', lineHeight: 1.63, maxWidth: '680px' }}>

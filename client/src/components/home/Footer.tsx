@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container mx-auto px-4" style={{ maxWidth: '1200px' }}>
         <div className="grid md:grid-cols-5 gap-8 mb-8">
           <div>
-            <h4 style={{ fontFamily: '"Libre Baskerville", serif', fontSize: '18px', fontWeight: 700, marginBottom: '16px', color: '#ffffff' }}>Mazzgord</h4>
+            <h4 style={{ fontFamily: 'var(--font-headline)', fontSize: '18px', fontWeight: 700, marginBottom: '16px', color: '#ffffff' }}>Mazzgord</h4>
             <p style={{ fontSize: '14px', lineHeight: 1.63, color: 'rgba(255,255,255,0.7)', marginBottom: '16px' }}>Yeminli tercüme ve resmi belge çevirisi</p>
             <img
               src="/images/denizli-pamukkale-horoz-armasi.png"

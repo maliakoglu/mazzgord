@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50">
       <nav className="bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold text-foreground cursor-pointer no-underline hover:no-underline" style={{ fontFamily: '"Libre Baskerville", serif', letterSpacing: '-0.02em' }} onClick={goHome}>Mazzgord</div>
+          <div className="text-2xl font-bold text-foreground cursor-pointer no-underline hover:no-underline" style={{ fontFamily: 'var(--font-headline)', letterSpacing: '-0.02em' }} onClick={goHome}>Mazzgord</div>
           <div className="hidden md:flex gap-8 items-center">
             <div className="relative group">
               <span className="text-foreground hover:underline underline-offset-2 transition cursor-pointer flex items-center gap-1 no-underline hover:no-underline" style={{ fontWeight: 400 }}>Hizmetler <ChevronDown className="w-4 h-4" /></span>

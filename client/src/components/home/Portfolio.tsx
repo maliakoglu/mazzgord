@@ -37,7 +37,7 @@ export default function Portfolio() {
   return (
     <section id="portfolio" className="py-20 md:py-32 parallax-yorumlar" style={{ backgroundColor: 'var(--color-soft-sand)' }}>
       <div className="container mx-auto px-4" style={{ maxWidth: '1200px' }}>
-        <h2 className="text-center mb-4 parallax-section" style={{ fontFamily: '"Libre Baskerville", serif', fontSize: '36px', fontWeight: 700, color: 'var(--color-heading)', letterSpacing: '-0.02em' }}>Tamamlanan Çevirilerden Örnekler</h2>
+        <h2 className="text-center mb-4 parallax-section" style={{ fontFamily: 'var(--font-headline)', fontSize: '36px', fontWeight: 700, color: 'var(--color-heading)', letterSpacing: '-0.02em' }}>Tamamlanan Çevirilerden Örnekler</h2>
         <p className="text-center mb-16 mx-auto" style={{ color: 'var(--color-mid-stone)', fontSize: '16px', lineHeight: 1.63, maxWidth: '600px' }}>
           Belge türüne, kurum ihtiyacına ve teslim süresine göre gerçekleştirilen çeviri örnekleri.
         </p>
@@ -47,7 +47,7 @@ export default function Portfolio() {
             <div key={idx} className="p-8 transition" style={{ backgroundColor: 'var(--color-paper-white)', borderRadius: '24px', boxShadow: 'rgba(213, 208, 184, 0.4) 0px 2px 6px 0px' }}
               onMouseEnter={e => { e.currentTarget.style.boxShadow = 'rgba(213, 208, 184, 0.4) 0px 8px 24px 0px'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
               onMouseLeave={e => { e.currentTarget.style.boxShadow = 'rgba(213, 208, 184, 0.4) 0px 2px 6px 0px'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-              <h3 style={{ fontFamily: '"Libre Baskerville", serif', fontSize: '20px', fontWeight: 500, marginBottom: '16px', color: 'var(--color-heading)' }}>{project.title}</h3>
+              <h3 style={{ fontFamily: 'var(--font-headline)', fontSize: '20px', fontWeight: 500, marginBottom: '16px', color: 'var(--color-heading)' }}>{project.title}</h3>
               <div className="space-y-3 mb-4">
                 <div>
                   <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-sage)' }}>İhtiyaç</span>

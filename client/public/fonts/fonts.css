@@ -1,16 +1,2 @@
 /* Self-hosted fonts — eliminates Google Fonts round trip */
-/* Libre Baskerville — heading font */
-@font-face {
-  font-family: 'Libre Baskerville';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/LibreBaskerville-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Libre Baskerville';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/LibreBaskerville-700.woff2) format('woff2');
-}
+/* Baslik fontu: Cormorant Garamond -> client/src/styles/fonts.css */

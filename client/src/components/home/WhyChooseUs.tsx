@@ -6,7 +6,7 @@ export default function WhyChooseUs() {
       <div className="container mx-auto px-4" style={{ maxWidth: '1200px' }}>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 style={{ fontFamily: '"Libre Baskerville", serif', fontSize: '36px', fontWeight: 700, marginBottom: '32px', color: 'var(--color-heading)', letterSpacing: '-0.02em', lineHeight: 1.31 }}>Neden Benimle Çalışmalısınız?</h2>
+            <h2 style={{ fontFamily: 'var(--font-headline)', fontSize: '36px', fontWeight: 700, marginBottom: '32px', color: 'var(--color-heading)', letterSpacing: '-0.02em', lineHeight: 1.31 }}>Neden Benimle Çalışmalısınız?</h2>
             <div className="space-y-6">
               {[
                 "Noter yeminli tercüman olarak resmi belgeler için yasal geçerlilik",
@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
                 <Shield className="w-10 h-10" style={{ color: 'var(--color-sage)' }} />
               </div>
               <div>
-                <h3 style={{ fontFamily: '"Libre Baskerville", serif', fontSize: '22px', fontWeight: 700, color: 'var(--color-heading)', marginBottom: '8px' }}>Noter Yeminli Tercüman</h3>
+                <h3 style={{ fontFamily: 'var(--font-headline)', fontSize: '22px', fontWeight: 700, color: 'var(--color-heading)', marginBottom: '8px' }}>Noter Yeminli Tercüman</h3>
                 <p style={{ color: 'var(--color-mid-stone)', fontSize: '15px', lineHeight: 1.6, maxWidth: '280px', margin: '0 auto' }}>
                   Noter huzurunda yemin etmiş bağımsız tercüman. Yemin zaptım Denizli 2. Noterliği'nde düzenlenmiştir. Resmi belgeleriniz yasal geçerliliğe sahip, imzalı ve kaşeli çeviridir.
                 </p>

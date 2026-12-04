@@ -26,10 +26,10 @@ export default function Hero() {
         <div className="fade-up fade-up-delay-1 section-label" style={{ marginBottom: '20px' }}>
           Yeminli İngilizce–Türkçe Tercüme
         </div>
-        <h1 className="fade-up" style={{ fontFamily: '"Libre Baskerville", serif', fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontWeight: 700, marginBottom: '15px', lineHeight: 1.2, letterSpacing: '-0.02em', color: 'var(--color-heading)' }}>
+        <h1 className="fade-up" style={{ fontFamily: 'var(--font-headline)', fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontWeight: 700, marginBottom: '15px', lineHeight: 1.2, letterSpacing: '-0.02em', color: 'var(--color-heading)' }}>
           Resmî belgelerinizi <span className="heading-accent">güvenle</span> çevirtin.
         </h1>
-        <span className="fade-up fade-up-delay-1 block" style={{ fontFamily: '"Libre Baskerville", serif', fontSize: 'clamp(1.1rem, 4vw, 1.5rem)', fontWeight: 500, marginBottom: '24px', color: 'var(--color-charcoal)' }}>
+        <span className="fade-up fade-up-delay-1 block" style={{ fontFamily: 'var(--font-headline)', fontSize: 'clamp(1.1rem, 4vw, 1.5rem)', fontWeight: 500, marginBottom: '24px', color: 'var(--color-charcoal)' }}>
           {subtitleText}
         </span>
         <p className="fade-up fade-up-delay-2" style={{ fontSize: 'clamp(0.95rem, 3.5vw, 1.1rem)', color: 'var(--color-mid-stone)', maxWidth: '680px', margin: '0 auto 40px', lineHeight: 1.63 }}>

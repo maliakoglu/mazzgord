@@ -63,7 +63,7 @@ export default function ProcessWorkflow() {
           <h2
             className="mt-4"
             style={{
-              fontFamily: '"Libre Baskerville", serif',
+              fontFamily: 'var(--font-headline)',
               fontSize: "clamp(28px, 5vw, 44px)",
               fontWeight: 700,
               color: "var(--color-heading)",
@@ -116,7 +116,7 @@ export default function ProcessWorkflow() {
                     <span
                       className="text-xl font-black mt-0.5 transition-colors duration-300"
                       style={{
-                        fontFamily: '"Libre Baskerville", serif',
+                        fontFamily: 'var(--font-headline)',
                         color: isActive
                           ? "var(--color-sage)"
                           : "var(--color-warm-gray)",
@@ -128,7 +128,7 @@ export default function ProcessWorkflow() {
                       <h3
                         className="text-base md:text-lg font-bold transition-colors duration-300"
                         style={{
-                          fontFamily: '"Libre Baskerville", serif',
+                          fontFamily: 'var(--font-headline)',
                           color: isActive
                             ? "var(--color-heading)"
                             : "var(--color-warm-gray)",

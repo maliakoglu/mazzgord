@@ -8,10 +8,10 @@ export default function NotFound() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-background">
       <div className="w-full max-w-lg mx-4 text-center" style={{ padding: '40px 24px' }}>
-        <div style={{ fontFamily: '"Libre Baskerville", serif', fontSize: 'clamp(3rem, 10vw, 5rem)', fontWeight: 700, color: 'var(--color-sage)', marginBottom: '8px', lineHeight: 1 }}>
+        <div style={{ fontFamily: 'var(--font-headline)', fontSize: 'clamp(3rem, 10vw, 5rem)', fontWeight: 700, color: 'var(--color-sage)', marginBottom: '8px', lineHeight: 1 }}>
           404
         </div>
-        <h1 style={{ fontFamily: '"Libre Baskerville", serif', fontSize: 'clamp(1.5rem, 5vw, 2rem)', fontWeight: 500, color: 'var(--color-ink-black)', marginBottom: '16px' }}>
+        <h1 style={{ fontFamily: 'var(--font-headline)', fontSize: 'clamp(1.5rem, 5vw, 2rem)', fontWeight: 500, color: 'var(--color-ink-black)', marginBottom: '16px' }}>
           Sayfa Bulunamadı
         </h1>
         <p style={{ color: 'var(--color-mid-stone)', fontSize: '16px', lineHeight: 1.63, marginBottom: '32px', maxWidth: '420px', margin: '0 auto 32px' }}>
