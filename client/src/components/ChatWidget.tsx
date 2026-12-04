@@ -1,11 +1,10 @@
-import { useState, useRef, useEffect, lazy, Suspense } from "react";
+import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Loader2, Paperclip, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
-const Streamdown = lazy(() => import("streamdown").then(m => ({ default: m.Streamdown })));
-
+import ChatMarkdown from "@/lib/chatMarkdown";
 function renderContent(text: string, useMarkdown: boolean = true) {
   if (!useMarkdown) return <span>{text}</span>;
-  return <Suspense fallback={<span>{text}</span>}><Streamdown className="chat-md">{text}</Streamdown></Suspense>;
+  return <ChatMarkdown text={text} />;
 }
 
 interface Message { role: "user" | "assistant"; content: string; }
