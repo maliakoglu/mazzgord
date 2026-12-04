@@ -99,11 +99,20 @@ export default function Estimator() {
   const doc = docs.find((d) => d.id === docId) ?? null;
   const docName = (d: PriceItem) => (lang === "en" ? d.document_name_en || d.document_name : d.document_name);
 
-  const price = doc
+  const extraPagesFee = (n: number) => {
+    const extra = Math.max(0, n - 1);
+    if (extra === 0) return 0;
+    return extra <= 4 ? extra * 250 : 4 * 250 + (extra - 4) * 200;
+  };
+
+  const basePrice = doc
     ? attestation === "yeminli" ? doc.yeminli_price
     : attestation === "noter"   ? doc.noter_price
     : doc.apostil_price
     : 0;
+
+  const extraFee = doc ? extraPagesFee(pages) : 0;
+  const price = basePrice + extraFee;
 
   const days = useMemo(() => {
     let d = pages <= 3 ? 1 : pages <= 8 ? 2 : 4;
@@ -223,7 +232,13 @@ export default function Estimator() {
           <ul className="quote-breakdown">
             {doc && (
               <>
-                <li><span>{lang === "tr" ? "Belge" : "Document"}</span><span>{doc.document_name}</span></li>
+                <li><span>{lang === "tr" ? "Belge" : "Document"}</span><span>{docName(doc)}</span></li>
+                {extraFee > 0 && (
+                  <li>
+                    <span>{lang === "tr" ? `Ek sayfa (${Math.max(0, pages - 1)})` : `Extra pages (${Math.max(0, pages - 1)})`}</span>
+                    <span>{fmt(extraFee)} TL</span>
+                  </li>
+                )}
                 <li><span>{lang === "tr" ? "Yeminli tercüme" : "Sworn translation"}</span><span>{fmt(doc.yeminli_price)} TL</span></li>
                 <li><span>{lang === "tr" ? "Noter masrafı" : "Notary fee"}</span><span>{fmt(doc.noter_masraf)} TL</span></li>
                 <li><span>{lang === "tr" ? "Noter takip" : "Notary handling"}</span><span>{fmt(doc.noter_takip)} TL</span></li>
