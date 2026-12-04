@@ -60,7 +60,7 @@ export default function MobileStickyCTA() {
               style={{ opacity: isActive ? 1 : 0.7 }}
             >
               {renderIcon(tab.icon, isActive)}
-              <span style={{ fontFamily: '"Inter", sans-serif', fontSize: '10px', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--color-sage)' : 'var(--color-warm-gray)' }}>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--color-sage)' : 'var(--color-warm-gray)' }}>
                 {tab.label}
               </span>
             </a>
