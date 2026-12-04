@@ -3,6 +3,7 @@ import "@/styles/landing.css";
 import { useLang, goToLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
 import Scorecard from "@/components/landing/Scorecard";
+import Services from "@/components/landing/Services";
 import Process from "@/components/landing/Process";
 import Estimator from "@/components/landing/Estimator";
 import Portfolio from "@/components/landing/Portfolio";
@@ -12,6 +13,7 @@ import Contact, { Footer } from "@/components/landing/Contact";
 
 const NAV_KEYS = [
   { href: "#sec-process", key: "nav_process" },
+  { href: "#sec-services", key: "nav_services" },
   { href: "#sec-estimator", key: "nav_quote" },
   { href: "#sec-portfolio", key: "nav_portfolio" },
   { href: "#sec-guides", key: "nav_guides" },
@@ -202,6 +204,7 @@ export default function Landing() {
 
         <Scorecard />
         <Process />
+        <Services />
         <Estimator />
         <Portfolio />
         <Reviews />
