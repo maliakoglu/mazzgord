@@ -37,6 +37,8 @@ const ROUTES = [
   "/hesabim",
   "/odeme",
   "/odeme/sonuc",
+  "/siparis",
+  "/degerlendir",
   "/blog",
   "/blog/yeminli-tercume",
   "/blog/vize-ceviri",
