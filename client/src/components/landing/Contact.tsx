@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
+import { track } from "@/lib/analytics";
 
 const PHONE = "+90 538 629 50 40";
 const EMAIL = "info@mazzgord.com";
@@ -92,6 +93,24 @@ export default function Contact() {
               <strong style={{ fontSize: "0.95rem" }}>mazzgord.com · @mazzgord (Instagram / LinkedIn)</strong>
             </div>
             <span className="badge-emerald">{t.badge_active_now}</span>
+          </div>
+
+          <div className="contact-tile">
+            <div>
+              <span style={{ display: "block", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--gold-bright)", fontWeight: 700 }}>
+                {lang === "tr" ? "Google Haritalar" : "Google Maps"}
+              </span>
+              <strong style={{ fontSize: "0.95rem" }}>Pamukkale / Denizli</strong>
+            </div>
+            <a
+              href="https://maps.google.com/maps?cid=13294791233652996408"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm"
+              onClick={() => track.mapsProfileClick()}
+            >
+              {lang === "tr" ? "Profili Gör" : "View Profile"}
+            </a>
           </div>
 
           <p className="copy-feedback" style={{ color: "var(--gold-bright)", margin: 0 }} role="status" aria-live="polite">

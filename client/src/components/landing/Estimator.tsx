@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
+import { track } from "@/lib/analytics";
 
 type PriceItem = {
   id: number; document_name: string; document_name_en?: string | null;
@@ -267,6 +268,17 @@ export default function Estimator() {
                   .then(() => setFeedback(lang === "tr" ? "Teklif mesajı kopyalandı." : "Quote message copied."))
                   .catch(() => setFeedback(lang === "tr" ? "Kopyalanamadı — metni elle seçebilirsiniz." : "Could not copy — please select the text manually."));
               }}>{t.btn_copy_quote}</button>
+            {doc && (
+              <a
+                href={`https://wa.me/905386295040?text=${encodeURIComponent(message)}`}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="btn btn-secondary"
+                onClick={() => track.whatsappClick("pricing_section")}
+              >
+                {lang === "tr" ? "WhatsApp'tan Teklif İste" : "Request a Quote on WhatsApp"}
+              </a>
+            )}
             <button type="button" className="btn btn-secondary"
               onClick={() => {
                 setDocId(docs[0]?.id ?? null);
