@@ -86,7 +86,7 @@ export default function Reviews() {
         </div>
 
         <div className="reach-map-panel">
-          <img className="reach-emblem" src="/images/denizli-pamukkale-horoz-armasi.png"
+          <img className="reach-emblem" src="/images/denizli-pamukkale-horoz-armasi.webp"
             alt={lang === "tr" ? "Denizli Pamukkale horoz arması" : "Denizli Pamukkale rooster emblem"}
             width={56} height={56} loading="lazy" decoding="async" />
           <svg viewBox="0 0 420 260" width="100%" aria-labelledby="reach-map-title">

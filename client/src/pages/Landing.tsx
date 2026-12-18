@@ -89,7 +89,7 @@ export default function Landing() {
       <header className="masthead">
         <div className="brand-lockup">
           <div className="brand-seal">
-            <img src="/images/denizli-pamukkale-horoz-armasi.png"
+            <img src="/images/denizli-pamukkale-horoz-armasi.webp"
               alt="Mazzgord — Denizli Pamukkale horoz arması"
               width={40} height={40} decoding="async" />
           </div>

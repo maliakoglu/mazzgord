@@ -110,7 +110,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-brand">
-        <img src="/images/denizli-pamukkale-horoz-armasi.png"
+        <img src="/images/denizli-pamukkale-horoz-armasi.webp"
           alt={lang === "tr" ? "Mazzgord — Denizli Pamukkale horoz arması" : "Mazzgord — Denizli Pamukkale rooster emblem"}
           width={44} height={44} loading="lazy" decoding="async" />
         <div>
