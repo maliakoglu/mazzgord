@@ -19,6 +19,41 @@ import { escapeHtml } from "./lib/escapeHtml.js";
 import { buildSystemPrompt } from "./lib/chatSystemPrompt.js";
 import { handlePaymentRoute } from "./routes/payment.js";
 
+
+// --- WebMCP bridge -> Cloudflare AI Search public endpoint ---
+const MCP_UPSTREAM = "https://9ea1bcb8-ffb2-43e6-82a1-d06fcd8eff22.search.ai.cloudflare.com/mcp";
+
+async function handleMcpProxy(request) {
+  if (request.method !== "POST" && request.method !== "GET" && request.method !== "DELETE") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  const headers = new Headers();
+  const ct = request.headers.get("content-type");
+  if (ct) headers.set("content-type", ct);
+  headers.set("accept", request.headers.get("accept") || "application/json, text/event-stream");
+
+  const sessionId = request.headers.get("mcp-session-id");
+  if (sessionId) headers.set("mcp-session-id", sessionId);
+
+  const proto = request.headers.get("mcp-protocol-version");
+  if (proto) headers.set("mcp-protocol-version", proto);
+
+  const upstream = await fetch(MCP_UPSTREAM, {
+    method: request.method,
+    headers,
+    body: request.method === "POST" ? request.body : undefined,
+  });
+
+  const outHeaders = new Headers(upstream.headers);
+  outHeaders.delete("content-length");
+  outHeaders.set("access-control-allow-origin", "*");
+  return new Response(upstream.body, { status: upstream.status, headers: outHeaders });
+}
+
 export default {
   async fetch(request, env) {
 
@@ -36,6 +71,11 @@ export default {
 
     const rateLimitResponse = await checkRateLimit(request, env, path);
     if (rateLimitResponse) return rateLimitResponse;
+
+    // WebMCP bridge -> AI Search MCP endpoint (CSRF kontrolunden once)
+    if (path === "/mcp") {
+      return handleMcpProxy(request);
+    }
 
     if (request.method === "POST" && !path.startsWith("/api/payment/") && !path.startsWith("/odeme/sonuc")) {
       const csrfOk = checkCsrf(request);
@@ -562,7 +602,7 @@ export default {
 
         if (path === "/robots.txt") {
       return new Response(
-        "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /giris\nDisallow: /hesabim\nDisallow: /sepet\nDisallow: /odeme\nDisallow: /odeme/sonuc\nDisallow: /api/\n\n# AI Botlari\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: anthropic-ai\nAllow: /\n\nUser-agent: YandexBot\nAllow: /\n\nUser-agent: DuckDuckBot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: Slurp\nAllow: /\n\nContent-Signal: ai-train=no, search=yes, ai-input=no\nSitemap: https://mazzgord.com/sitemap.xml",
+        "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /giris\nDisallow: /hesabim\nDisallow: /sepet\nDisallow: /odeme\nDisallow: /odeme/sonuc\nDisallow: /api/\n\n# AI Botlari\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: anthropic-ai\nAllow: /\n\nUser-agent: YandexBot\nAllow: /\n\nUser-agent: DuckDuckBot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: Slurp\nAllow: /\n\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nSitemap: https://mazzgord.com/sitemap.xml",
         {
           headers: {
             "Content-Type": "text/plain; charset=utf-8",
@@ -636,6 +676,8 @@ export default {
         }
       );
     }
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("text/html")) return response;
     return processResponse(response, path);
   },
 

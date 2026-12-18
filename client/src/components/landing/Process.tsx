@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
 
@@ -28,6 +28,36 @@ export default function Process() {
   const t = LANDING_I18N[lang];
   const dict = t as Record<string, string>;
   const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>("#process-steps-list .step-card")
+    );
+    if (!cards.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (!visible.length) return;
+
+        const viewportCenter = window.innerHeight / 2;
+        const current = visible.reduce((closest, entry) => {
+          const rect = entry.target.getBoundingClientRect();
+          const closestRect = closest.target.getBoundingClientRect();
+          return Math.abs(rect.top + rect.height / 2 - viewportCenter) <
+            Math.abs(closestRect.top + closestRect.height / 2 - viewportCenter)
+            ? entry
+            : closest;
+        });
+
+        setActive(Number((current.target as HTMLElement).dataset.step || 0));
+      },
+      { rootMargin: "-38% 0px -42% 0px", threshold: 0 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
 
   const steps = [0, 1, 2, 3, 4].map((i) => ({
     num: String(i + 1).padStart(2, "0"),

@@ -25,24 +25,38 @@ export default function Landing() {
   const t = LANDING_I18N[lang];
 
   useEffect(() => {
-    const damp = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.35 : 1;
-    const layers = Array.from(
-      document.querySelectorAll<SVGElement>(".landing-root .parallax-layer")
-    );
+    const hero = document.querySelector<HTMLElement>(".landing-root .hero-stage");
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const layers = Array.from(hero.querySelectorAll<SVGElement>(".parallax-layer"));
+    if (!layers.length) return;
+
     let raf = 0;
-    const onScroll = () => {
+    const update = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const y = window.scrollY;
+        const rect = hero.getBoundingClientRect();
+        const viewportCenter = window.innerHeight / 2;
+        const heroCenter = rect.top + rect.height / 2;
+        const progress = Math.max(-1, Math.min(1,
+          (heroCenter - viewportCenter) / (window.innerHeight / 2 + rect.height / 2)
+        ));
+
         layers.forEach((el) => {
           const speed = parseFloat(el.dataset.parallaxSpeed || "0");
-          el.style.transform = `translate3d(0, ${y * speed * damp}px, 0)`;
+          const strength = Math.min(1.5, speed / 0.14);
+          const y = -progress * 18 * strength;
+          el.style.transform = `translate3d(0, ${y}px, 0)`;
         });
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
       cancelAnimationFrame(raf);
     };
   }, []);

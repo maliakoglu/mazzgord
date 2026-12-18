@@ -467,7 +467,7 @@ position: absolute;
       width: 108%;
       height: 116%;
       will-change: transform;
-      transition: transform 80ms linear;
+      transition: none;
 }
 
 .landing-root .hero-content-grid {
