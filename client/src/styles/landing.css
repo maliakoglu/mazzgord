@@ -1523,6 +1523,38 @@ opacity: 1; transform: none;
   font-size: 0.8rem;
 }
 
+/* Keep the masthead geometry stable while web fonts are swapping in. */
+@media (min-width: 1200px) {
+  .landing-root .masthead {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: center;
+  }
+
+  .landing-root .brand-lockup {
+    min-width: 0;
+  }
+
+  .landing-root .nav-cluster {
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+
+  .landing-root .nav-links {
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .landing-root .nav-link {
+    padding-inline: 10px;
+    font-size: 0.8rem;
+  }
+}
+
 @media (min-width: 900px) {
   .landing-root .site-footer {
     flex-direction: row;
