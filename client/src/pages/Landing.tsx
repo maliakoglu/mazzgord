@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import "@/styles/landing.css";
 import { useLang, goToLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
+import { track } from "@/lib/analytics";
 import Scorecard from "@/components/landing/Scorecard";
 import Services from "@/components/landing/Services";
 import Process from "@/components/landing/Process";
@@ -143,7 +144,15 @@ export default function Landing() {
                 <p className="hero-copy">{t.hero_copy}</p>
                 <div className="hero-actions">
                   <a href="#sec-estimator" className="btn btn-primary">{t.hero_cta_quote}</a>
-                  <a href="#sec-contact" className="btn btn-hero-secondary">{t.hero_cta_wa}</a>
+                  <a
+                    href="https://wa.me/905386295040?text=Merhaba,%20belgem%20i%C3%A7in%20teklif%20almak%20istiyorum."
+                    className="btn btn-hero-secondary"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    onClick={() => track.whatsappClick("hero")}
+                  >
+                    {t.hero_cta_wa}
+                  </a>
                 </div>
                 <div className="hero-trust-strip">
                   <span className="hero-trust-item">

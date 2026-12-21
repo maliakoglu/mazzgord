@@ -16,6 +16,7 @@ type EventName =
   | "whatsapp_click"
   | "phone_click"
   | "email_click"
+  | "maps_profile_click"
   | "service_page_cta_click"
   | "service_page_view"
   | "pricing_view"
@@ -67,12 +68,11 @@ export function trackEvent(name: EventName, params?: Record<string, unknown>): v
   };
 
   if (typeof window !== "undefined") {
-    if (window.gtag) {
-      window.gtag("event", name, safeParams);
-    }
-    if (window.dataLayer) {
-      window.dataLayer.push({ event: name, ...safeParams });
-    }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || ((...args: unknown[]) => {
+      window.dataLayer?.push(args);
+    });
+    window.gtag("event", name, safeParams);
   }
 
   // Console'a da logla (debug için)
@@ -93,6 +93,7 @@ export const track = {
     trackEvent("phone_click", { cta_location }),
   emailClick: (cta_location: CtaLocation = "contact_page") =>
     trackEvent("email_click", { cta_location }),
+  mapsProfileClick: () => trackEvent("maps_profile_click", { cta_location: "contact" }),
   servicePageCtaClick: (service?: string) => trackEvent("service_page_cta_click", { service }),
   servicePageView: (service_type: ServiceType) =>
     trackEvent("service_page_view", { service_type }),
