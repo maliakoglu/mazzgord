@@ -71,6 +71,27 @@ const ROUTES = [
 ];
 
 const DIST_DIR = path.resolve(__dirname, 'dist/public');
+const INDEX_PATH = path.join(DIST_DIR, 'index.html');
+const PRICING_JSON_PATH = path.join(DIST_DIR, 'api/pricing.json');
+
+const pricingSnapshot = JSON.parse(fs.readFileSync(PRICING_JSON_PATH, 'utf-8'));
+if (!Array.isArray(pricingSnapshot?.data)) {
+  throw new Error('Prerender fiyat snapshot verisi geçersiz: api/pricing.json');
+}
+const safePricingJson = JSON.stringify(pricingSnapshot).replace(/[<>&]/g, (char) => ({
+  '<': '\\u003c',
+  '>': '\\u003e',
+  '&': '\\u0026',
+})[char]);
+const pricingSnapshotScript = `<script id="mazzgord-pricing-snapshot" type="application/json">${safePricingJson}</script>`;
+const baseHtml = fs.readFileSync(INDEX_PATH, 'utf-8');
+const headCloseMatch = /<\/head\s*>/i.exec(baseHtml);
+if (!headCloseMatch) throw new Error('Prerender index.html içinde </head> bulunamadı');
+const headCloseIndex = headCloseMatch.index;
+const hasPricingSnapshot = baseHtml.includes('id="mazzgord-pricing-snapshot"');
+const landingHtml = hasPricingSnapshot
+  ? baseHtml
+  : `${baseHtml.slice(0, headCloseIndex)}${pricingSnapshotScript}${baseHtml.slice(headCloseIndex)}`;
 
 async function main() {
   console.log('🚀 Prerender başlıyor...');
@@ -80,18 +101,26 @@ async function main() {
 
   const server = http.createServer((req, res) => {
     let urlPath = req.url.split('?')[0];
-    let filePath = path.join(DIST_DIR, urlPath);
+    let filePath = urlPath === '/api/pricing'
+      ? PRICING_JSON_PATH
+      : path.join(DIST_DIR, urlPath);
+    let responseData = null;
+    if (urlPath === '/' || urlPath === '/en') {
+      filePath = INDEX_PATH;
+      responseData = landingHtml;
+    }
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       filePath = path.join(filePath, 'index.html');
     }
     if (!fs.existsSync(filePath)) {
-      filePath = path.join(DIST_DIR, 'index.html');
+      filePath = INDEX_PATH;
+      responseData = baseHtml;
     }
     const ext = path.extname(filePath);
     fs.readFile(filePath, (err, data) => {
       if (err) { res.writeHead(500); res.end('Error'); return; }
       res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-      res.end(data);
+      res.end(responseData === null ? data : responseData);
     });
   });
 

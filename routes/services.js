@@ -1,6 +1,7 @@
 // /api/services — Hizmet ürünü kataloğu API
 import { corsHeaders, checkAdminAuth, unauthorizedResponse } from "../lib/cors.js";
 import { serviceCreateSchema, serviceUpdateSchema, validateBody } from "../lib/validation.js";
+import { buildPricingCatalogRows } from "../lib/paymentPricing.js";
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -88,16 +89,34 @@ export async function handleServicesRoute(path, request, env) {
     try {
       if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const result = await env.DB.prepare(
-        "SELECT * FROM services ORDER BY sort_order ASC, id ASC"
+        `SELECT s.*, p.document_name AS pricing_document_name, p.yeminli_price AS pricing_yeminli_price
+         FROM services s LEFT JOIN pricing p ON p.document_name = s.name
+         ORDER BY s.sort_order ASC, s.id ASC`
       ).all();
       const services = result.results.map((s) => ({
         ...s,
+        base_price: s.pricing_yeminli_price != null ? s.pricing_yeminli_price : s.base_price,
+        price_source: s.pricing_document_name ? "pricing" : "catalog",
         options: parseOptions(s.options),
       }));
       return jsonResponse({ success: true, data: services });
     } catch (err) {
       return jsonResponse({ success: false, error: "Sunucu hatasi" }, 500);
     }
+  }
+
+  // GET /api/admin/payment-catalog — catalog services + public pricing rows as selectable variants
+  if (path === "/api/admin/payment-catalog" && request.method === "GET") {
+    try {
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
+      const [serviceResult, pricingResult] = await Promise.all([
+        env.DB.prepare(`SELECT s.id,s.sku,s.name,s.unit,s.currency,COALESCE(p.yeminli_price,s.base_price) AS unit_price,'service' AS kind FROM services s LEFT JOIN pricing p ON p.document_name=s.name WHERE s.active=1 ORDER BY s.sort_order,s.id`).all(),
+        env.DB.prepare("SELECT id,document_name,yeminli_price,noter_price,apostil_price,has_apostil_variant FROM pricing ORDER BY category,document_name").all(),
+      ]);
+      const catalog = (serviceResult.results || []).map(s => ({ key:`service:${s.id}`, sku:s.sku, name:s.name, unit:s.unit, unit_price:Number(s.unit_price), kind:"service", price_source:"catalog" }));
+      catalog.push(...buildPricingCatalogRows(pricingResult.results || []));
+      return jsonResponse({ success: true, data: catalog });
+    } catch (err) { return jsonResponse({ success: false, error: "Ödeme kataloğu yüklenemedi" }, 500); }
   }
 
   // POST /api/admin/services — Yeni hizmet ekle (admin)

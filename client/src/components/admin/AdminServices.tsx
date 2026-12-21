@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, X, Save, RefreshCw, Package } from "lucide-react";
 
+interface PublicPrice { id:number; document_name:string; yeminli_price:number; noter_price:number; apostil_price:number; noter_masraf:number; noter_takip:number; apostil_takip:number; has_apostil_variant:number; category:string; }
+
 interface ServiceOption {
   key: string;
   label: string;
@@ -26,6 +28,7 @@ interface ServiceProduct {
   delivery_type: string;
   sort_order: number;
   options: ServiceOption[];
+  price_source?: "pricing" | "catalog";
 }
 
 const CATEGORIES = [
@@ -46,6 +49,7 @@ const emptyProduct: Omit<ServiceProduct, "id"> = {
 
 export default function AdminServices({ adminToken }: { adminToken: string }) {
   const [services, setServices] = useState<ServiceProduct[]>([]);
+  const [publicPrices, setPublicPrices] = useState<PublicPrice[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<ServiceProduct | null>(null);
   const [creating, setCreating] = useState(false);
@@ -61,6 +65,9 @@ export default function AdminServices({ adminToken }: { adminToken: string }) {
       const res = await fetch("/api/admin/services", { headers });
       const data = await res.json();
       if (data.success) setServices(data.data);
+      const priceRes = await fetch("/api/admin/pricing", { headers });
+      const priceData = await priceRes.json();
+      if (priceData.success) setPublicPrices(priceData.data || []);
     } catch { setError("Hizmetler yüklenemedi"); }
     setLoading(false);
   };
@@ -186,9 +193,10 @@ export default function AdminServices({ adminToken }: { adminToken: string }) {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1">Birim Fiyat (₺)</label>
+              <label className="block text-sm font-medium text-foreground mb-1">Birim Fiyat (₺) {editing?.price_source === "pricing" && <span className="text-green-700">· Fiyatlar sayfasından otomatik</span>}</label>
               <input type="number" step="0.01" value={formData.base_price} onChange={(e) => setFormData({ ...formData, base_price: parseFloat(e.target.value) || 0 })}
-                className="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary" />
+                disabled={editing?.price_source === "pricing"}
+                className="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-60" />
             </div>
             <div>
               <label className="block text-sm font-medium text-foreground mb-1">Sıralama</label>
@@ -260,7 +268,14 @@ export default function AdminServices({ adminToken }: { adminToken: string }) {
           </div>
         </div>
       ) : (
+        <>
+        <div className="mb-8">
+          <h3 className="text-lg font-bold text-foreground mb-1">Belge Bazlı Fiyatlar · /fiyatlar ile canlı senkron</h3>
+          <p className="text-sm text-muted-foreground mb-3">Ödeme oluştururken bu listedeki belge ve onay türleri seçilebilir. Fiyatlar kaynak fiyat listesinden okunur.</p>
+          {loading ? <p className="text-muted-foreground py-4">Fiyatlar yükleniyor...</p> : <div className="overflow-x-auto max-h-[420px] border border-border rounded-lg"><table className="w-full border-collapse"><thead className="sticky top-0 bg-card"><tr className="border-b border-border"><th className="text-left p-3">Belge</th><th className="text-right p-3">Yeminli</th><th className="text-right p-3">Noter toplam</th><th className="text-right p-3">Apostil toplam</th></tr></thead><tbody>{publicPrices.map(p=><tr key={p.id} className="border-b border-border"><td className="p-3">{p.document_name}</td><td className="p-3 text-right">{Number(p.yeminli_price).toLocaleString("tr-TR")} ₺</td><td className="p-3 text-right">{Number(p.noter_price).toLocaleString("tr-TR")} ₺</td><td className="p-3 text-right">{p.has_apostil_variant ? `${Number(p.apostil_price).toLocaleString("tr-TR")} ₺` : "—"}</td></tr>)}</tbody></table></div>}
+        </div>
         <div>
+          <h3 className="text-lg font-bold text-foreground mb-3">Genel Hizmet Kataloğu</h3>
           {loading ? (
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => <div key={i} className="h-16 bg-secondary/50 rounded-lg animate-pulse" />)}
@@ -287,7 +302,7 @@ export default function AdminServices({ adminToken }: { adminToken: string }) {
                       <td className="py-3 px-3 font-mono text-sm text-foreground">{s.sku}</td>
                       <td className="py-3 px-3 text-foreground font-medium">{s.name}</td>
                       <td className="py-3 px-3 text-muted-foreground">{CATEGORIES.find(c => c.value === s.category)?.label || s.category}</td>
-                      <td className="py-3 px-3 text-right text-foreground">{s.base_price.toLocaleString("tr-TR")} ₺</td>
+                      <td className="py-3 px-3 text-right text-foreground">{s.base_price.toLocaleString("tr-TR")} ₺{s.price_source === "pricing" && <span className="block text-xs text-green-700">Fiyatlar senkronize</span>}</td>
                       <td className="py-3 px-3 text-center text-muted-foreground">{s.unit}</td>
                       <td className="py-3 px-3 text-center">
                         <button onClick={() => toggleActive(s)}
@@ -312,6 +327,7 @@ export default function AdminServices({ adminToken }: { adminToken: string }) {
             </div>
           )}
         </div>
+        </>
       )}
     </div>
   );

@@ -66,6 +66,11 @@ export async function handleAdminRoute(path, request, env) {
       const registeredResult = await env.DB.prepare(
         `SELECT id, email, name, phone, created_at FROM customers ORDER BY created_at DESC`
       ).all();
+      const trackingResult = await env.DB.prepare(
+        `SELECT email, name, phone, stage, priority, source, assigned_to, last_contact_at, next_follow_up_at
+         FROM customer_tracking ORDER BY updated_at DESC`
+      ).all();
+      const trackingMap = new Map(trackingResult.results.map(t => [String(t.email).toLowerCase(), t]));
 
       const registeredMap = new Map();
       for (const c of registeredResult.results) {
@@ -77,11 +82,16 @@ export async function handleAdminRoute(path, request, env) {
 
       for (const q of quotesResult.results) {
         const reg = registeredMap.get(q.email.toLowerCase());
+        const tracking = trackingMap.get(q.email.toLowerCase());
         customers.push({
           ...q,
           customer_id: reg ? reg.id : null,
           has_account: !!reg,
           account_created_at: reg ? reg.created_at : null,
+          tracking_stage: tracking?.stage || 'new',
+          tracking_priority: tracking?.priority || 'normal',
+          next_follow_up_at: tracking?.next_follow_up_at || null,
+          tracking_source: tracking?.source || null,
         });
         seenEmails.add(q.email.toLowerCase());
       }
@@ -101,8 +111,25 @@ export async function handleAdminRoute(path, request, env) {
             customer_id: c.id,
             has_account: true,
             account_created_at: c.created_at,
+            tracking_stage: trackingMap.get(c.email.toLowerCase())?.stage || 'new',
+            tracking_priority: trackingMap.get(c.email.toLowerCase())?.priority || 'normal',
+            next_follow_up_at: trackingMap.get(c.email.toLowerCase())?.next_follow_up_at || null,
+            tracking_source: trackingMap.get(c.email.toLowerCase())?.source || null,
           });
         }
+      }
+
+      for (const t of trackingResult.results) {
+        const key = String(t.email).toLowerCase();
+        if (seenEmails.has(key)) continue;
+        customers.push({
+          email: t.email, name: t.name || 'Yeni müşteri', phone: t.phone || null,
+          total_orders: 0, lang_variety: 0, first_order: null, last_order: t.created_at || null,
+          total_spent: 0, lang_pairs: null, customer_id: null, has_account: false,
+          account_created_at: null, tracking_stage: t.stage || 'new',
+          tracking_priority: t.priority || 'normal', next_follow_up_at: t.next_follow_up_at || null,
+          tracking_source: t.source || null,
+        });
       }
 
       return new Response(JSON.stringify({ success: true, data: customers }), {
@@ -130,6 +157,12 @@ export async function handleAdminRoute(path, request, env) {
       const customer = await env.DB.prepare(
         "SELECT id, email, name, phone, created_at FROM customers WHERE lower(email) = lower(?)"
       ).bind(customerEmail).first();
+      const tracking = await env.DB.prepare(
+        "SELECT email, name, phone, stage, priority, source, assigned_to, last_contact_at, next_follow_up_at, created_at, updated_at FROM customer_tracking WHERE lower(email) = lower(?)"
+      ).bind(customerEmail).first();
+      const trackingNotesResult = await env.DB.prepare(
+        "SELECT id, email, note, created_by, created_at FROM customer_tracking_notes WHERE lower(email) = lower(?) ORDER BY created_at DESC, id DESC LIMIT 100"
+      ).bind(customerEmail).all();
 
       const quotes = await env.DB.prepare(
         "SELECT * FROM quotes WHERE lower(email) = lower(?) ORDER BY created_at DESC"
@@ -187,6 +220,8 @@ export async function handleAdminRoute(path, request, env) {
         success: true,
         data: {
           customer: customer ? { id: customer.id, email: customer.email, name: customer.name, phone: customer.phone, created_at: customer.created_at } : null,
+          tracking: tracking || { email: customerEmail.trim().toLowerCase(), name: null, phone: null, stage: 'new', priority: 'normal', source: null, assigned_to: null, last_contact_at: null, next_follow_up_at: null },
+          trackingNotes: trackingNotesResult.results,
           quotes: quotes.results,
           payments,
           messages: messages.results,
@@ -201,6 +236,64 @@ export async function handleAdminRoute(path, request, env) {
       return new Response(JSON.stringify({ success: false, error: "Sunucu hatasi" }), {
         status: 500, headers: { "Content-Type": "application/json", ...corsHeaders },
       });
+    }
+  }
+
+  // POST /api/customer-tracking — Admin CRM kaydı ve görüşme notu
+  if (path === "/api/customer-tracking" && request.method === "POST") {
+    try {
+      if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
+      const body = await request.json();
+      const email = String(body.email || '').trim().toLowerCase();
+      const name = String(body.name || '').trim();
+      const phone = String(body.phone || '').trim();
+      const stage = String(body.stage || 'new');
+      const priority = String(body.priority || 'normal');
+      const source = String(body.source || '').trim();
+      const assignedTo = String(body.assigned_to || '').trim();
+      const note = String(body.note || '').trim();
+      const nextFollowUp = String(body.next_follow_up_at || '').trim();
+      const stages = ['new', 'contacted', 'quote_sent', 'waiting_reply', 'won', 'follow_up', 'lost'];
+      const priorities = ['low', 'normal', 'high', 'urgent'];
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const validFollowUp = !nextFollowUp || (!Number.isNaN(Date.parse(nextFollowUp)) && /^\d{4}-\d{2}-\d{2}/.test(nextFollowUp));
+      if (!validEmail || name.length > 160 || phone.length > 60 || !stages.includes(stage) || !priorities.includes(priority) || source.length > 100 || assignedTo.length > 120 || note.length > 2000 || !validFollowUp) {
+        return new Response(JSON.stringify({ success: false, error: 'Müşteri takip bilgilerini kontrol edin.' }), { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+      }
+
+      const previous = await env.DB.prepare(
+        'SELECT last_contact_at FROM customer_tracking WHERE lower(email) = lower(?)'
+      ).bind(email).first();
+      const lastContactAt = note ? new Date().toISOString() : (previous?.last_contact_at || null);
+      const followUpValue = nextFollowUp ? new Date(`${nextFollowUp.slice(0, 10)}T12:00:00.000Z`).toISOString() : null;
+      await env.DB.prepare(
+        `INSERT INTO customer_tracking (email, name, phone, stage, priority, source, assigned_to, last_contact_at, next_follow_up_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+         ON CONFLICT(email) DO UPDATE SET
+           name = CASE WHEN excluded.name IS NOT NULL AND excluded.name != '' THEN excluded.name ELSE customer_tracking.name END,
+           phone = CASE WHEN excluded.phone IS NOT NULL AND excluded.phone != '' THEN excluded.phone ELSE customer_tracking.phone END,
+           stage = excluded.stage, priority = excluded.priority, source = excluded.source,
+           assigned_to = excluded.assigned_to, last_contact_at = excluded.last_contact_at,
+           next_follow_up_at = excluded.next_follow_up_at, updated_at = datetime('now')`
+      ).bind(email, name, phone, stage, priority, source || null, assignedTo || null, lastContactAt, followUpValue).run();
+
+      if (note) {
+        await env.DB.prepare(
+          "INSERT INTO customer_tracking_notes (email, note, created_by) VALUES (?, ?, 'Admin')"
+        ).bind(email, note).run();
+      }
+      const profile = await env.DB.prepare(
+        'SELECT email, name, phone, stage, priority, source, assigned_to, last_contact_at, next_follow_up_at, created_at, updated_at FROM customer_tracking WHERE lower(email) = lower(?)'
+      ).bind(email).first();
+      const notes = await env.DB.prepare(
+        'SELECT id, email, note, created_by, created_at FROM customer_tracking_notes WHERE lower(email) = lower(?) ORDER BY created_at DESC, id DESC LIMIT 100'
+      ).bind(email).all();
+      return new Response(JSON.stringify({ success: true, data: { tracking: profile, trackingNotes: notes.results } }), {
+        headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      });
+    } catch (err) {
+      console.error('Customer tracking save failed:', err);
+      return new Response(JSON.stringify({ success: false, error: 'Takip kaydı kaydedilemedi.' }), { status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
     }
   }
 

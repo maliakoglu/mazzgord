@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useLang, Em } from "@/lib/i18n";
 import { LANDING_I18N } from "@/lib/landing-i18n";
 
@@ -54,6 +55,25 @@ export default function Services() {
   const lang = useLang();
   const t = LANDING_I18N[lang];
 
+  useEffect(() => {
+    const section = document.getElementById("sec-services");
+    const cards = section?.querySelectorAll<HTMLElement>(".service-card");
+    if (!cards?.length || !("IntersectionObserver" in window)) return;
+
+    // The center band makes the highlight follow naturally while scrolling up or down.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-scroll-active", entry.isIntersecting);
+        });
+      },
+      { rootMargin: "-42% 0px -42% 0px", threshold: 0 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="sec-services" className="reveal-section" aria-labelledby="services-heading">
       <p className="kicker">{t.services_kicker}</p>
@@ -61,11 +81,16 @@ export default function Services() {
       <p className="section-lede">{t.services_lede}</p>
 
       <div className="service-grid">
-        {SERVICES.map((s) => (
-          <a key={s.href} href={s.href} className="service-card" style={{ textDecoration: "none" }}>
+        {SERVICES.map((s, index) => (
+          <a
+            key={s.href}
+            href={s.href}
+            className={`service-card service-card-color-${(index % 8) + 1}`}
+            style={{ textDecoration: "none" }}
+          >
             <h3 className="service-card-title">{s[lang].title}</h3>
             <p className="service-card-desc">{s[lang].desc}</p>
-            <span style={{ marginTop: "auto", fontSize: "0.85rem", fontWeight: 600, color: "var(--primary)" }}>
+            <span className="service-card-link">
               {lang === "tr" ? "Detay ve teklif →" : "Details & quote →"}
             </span>
           </a>

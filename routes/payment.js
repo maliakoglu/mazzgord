@@ -1,5 +1,6 @@
 import { corsHeaders, getCorsHeaders, checkAdminAuth, unauthorizedResponse } from "../lib/cors.js";
 import { escapeHtml } from "../lib/escapeHtml.js";
+import { buildPricingLineItem, sumLineItemCents } from "../lib/paymentPricing.js";
 
 async function sendPaymentEmails(env, payment, iyzicoPaymentId) {
     const resendKey = env.RESEND_API_KEY;
@@ -105,21 +106,55 @@ export async function handlePaymentRoute(path, request, env) {
       if (!(await checkAdminAuth(request, env))) return unauthorizedResponse();
       const body = await request.json();
       const { quote_id, amount, description, customer_name, customer_email, customer_phone } = body;
-
-      if (!amount || !customer_name || !customer_email) {
-        return new Response(JSON.stringify({ success: false, error: "Eksik alan" }), {
-          status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
-        });
+      if (!customer_name || !customer_email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer_email)) {
+        return new Response(JSON.stringify({ success: false, error: "Geçerli müşteri adı ve e-postası gerekli" }), { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } });
       }
-
+      let totalCents = 0;
+      let lineItems = [];
+      if (Array.isArray(body.items)) {
+        if (!body.items.length || body.items.length > 30) return new Response(JSON.stringify({ success:false, error:"1–30 arası ödeme kalemi gerekli" }), { status:400, headers:{"Content-Type":"application/json", ...corsHeaders} });
+        for (const item of body.items) {
+          const quantity = Number(item.quantity);
+          const itemKey = String(item.item_key || "");
+          if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000) return new Response(JSON.stringify({success:false,error:"Miktar geçersiz"}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+          let service;
+          if (itemKey.startsWith("pricing:")) {
+            const match = itemKey.match(/^pricing:(\d+):(yeminli|noter|apostil)$/);
+            if (!match) return new Response(JSON.stringify({success:false,error:"Fiyat kalemi geçersiz"}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+            const pricingId = Number(match[1]);
+            const variant = match[2];
+            const priceRow = await env.DB.prepare("SELECT id,document_name,yeminli_price,noter_price,apostil_price,has_apostil_variant FROM pricing WHERE id=?").bind(pricingId).first();
+            try { lineItems.push(buildPricingLineItem(priceRow, variant, quantity)); }
+            catch (error) { return new Response(JSON.stringify({success:false,error:String(error.message || "Fiyat kalemi geçersiz")}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}}); }
+            totalCents = sumLineItemCents(lineItems);
+            continue;
+          } else {
+            const match = itemKey.match(/^service:(\d+)$/);
+            if (!match) return new Response(JSON.stringify({success:false,error:"Hizmet seçimi geçersiz"}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+            service = await env.DB.prepare(`SELECT s.id,s.sku,s.name,s.unit,s.base_price,p.yeminli_price FROM services s LEFT JOIN pricing p ON p.document_name=s.name WHERE s.id=? AND s.active=1`).bind(Number(match[1])).first();
+            if (service) { service.pricing_id = null; service.pricing_variant = null; service.base_price = service.yeminli_price ?? service.base_price; }
+          }
+          if (!service) return new Response(JSON.stringify({success:false,error:"Seçilen hizmet bulunamadı veya pasif"}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+          const unitCents = Math.round(Number(service.yeminli_price ?? service.base_price) * 100);
+          if (!Number.isSafeInteger(unitCents) || unitCents < 1) return new Response(JSON.stringify({success:false,error:"Hizmet fiyatı geçersiz"}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+          const lineCents = unitCents * quantity;
+          if (!Number.isSafeInteger(lineCents) || !Number.isSafeInteger(totalCents + lineCents)) return new Response(JSON.stringify({success:false,error:"Toplam tutar sınırı aşıldı"}), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+          totalCents += lineCents;
+          lineItems.push({ service_id:service.id, pricing_id:service.pricing_id || null, pricing_variant:service.pricing_variant || null, sku:service.sku, name:service.name, unit:service.unit, unit_price:(unitCents/100), quantity, line_total:(lineCents/100), line_cents:lineCents });
+        }
+      } else {
+        const legacyCents = Math.round(Number(amount) * 100);
+        if (!Number.isSafeInteger(legacyCents) || legacyCents < 1) return new Response(JSON.stringify({ success:false,error:"Geçerli bir tutar veya katalog kalemleri gerekli" }), {status:400,headers:{"Content-Type":"application/json",...corsHeaders}});
+        totalCents = legacyCents;
+      }
+      const finalAmount = totalCents / 100;
+      const finalDescription = lineItems.length ? lineItems.map(i => `${i.name} × ${i.quantity}`).join(", ") : (description || "Çeviri Hizmeti");
       const linkId = crypto.randomUUID().replace(/-/g, "").substring(0, 16);
-
-      await env.DB.prepare(
-        "INSERT INTO payments (quote_id, amount, description, customer_name, customer_email, customer_phone, payment_link_id, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')"
-      ).bind(
-        quote_id || null, amount, description || "Çeviri Hizmeti",
-        customer_name, customer_email, customer_phone || null, linkId
-      ).run();
+      await env.DB.prepare("INSERT INTO payments (quote_id, amount, description, customer_name, customer_email, customer_phone, payment_link_id, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')").bind(quote_id || null, finalAmount, finalDescription, customer_name, customer_email, customer_phone || null, linkId).run();
+      if (lineItems.length) {
+        const payment = await env.DB.prepare("SELECT id FROM payments WHERE payment_link_id = ?").bind(linkId).first();
+        for (const item of lineItems) await env.DB.prepare("INSERT INTO payment_line_items (payment_id, service_id, pricing_id, pricing_variant, sku, name, unit, unit_price, quantity, line_total) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(payment.id, item.service_id, item.pricing_id, item.pricing_variant, item.sku, item.name, item.unit, item.unit_price, item.quantity, item.line_total).run();
+      }
 
       return new Response(JSON.stringify({ success: true, payment_link_id: linkId, payment_url: `https://mazzgord.com/odeme?id=${linkId}` }), {
         headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -187,6 +222,8 @@ export async function handlePaymentRoute(path, request, env) {
       const basketId = `BS${payment.id}`;
       const itemId = `IT${payment.id}`;
 
+      const lineRows = await env.DB.prepare("SELECT sku,name,quantity,line_total FROM payment_line_items WHERE payment_id=? ORDER BY id").bind(payment.id).all();
+      const savedLines = lineRows.results || [];
       const requestBody = {
         locale: "tr",
         conversationId,
@@ -229,14 +266,12 @@ export async function handlePaymentRoute(path, request, env) {
           address: "Kınıklı Mah., Pamukkale, Denizli, 20160",
           zipCode: "20160"
         },
-        basketItems: [{
-          id: itemId,
-          name: payment.description || "Çeviri Hizmeti",
-          category1: "Hizmet",
-          category2: "Çeviri",
-          itemType: "VIRTUAL",
-          price: priceStr
-        }]
+        basketItems: savedLines.length ? savedLines.map((line, index) => ({
+          id: String(line.sku || `IT${payment.id}-${index + 1}`).slice(0, 50),
+          name: String(line.name).slice(0, 100),
+          category1: "Hizmet", category2: "Çeviri", itemType: "VIRTUAL",
+          price: Number(line.line_total).toFixed(2)
+        })) : [{ id: itemId, name: payment.description || "Çeviri Hizmeti", category1: "Hizmet", category2: "Çeviri", itemType: "VIRTUAL", price: priceStr }]
       };
 
       if (!apiKey || !secretKey) {

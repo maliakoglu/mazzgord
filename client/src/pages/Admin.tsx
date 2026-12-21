@@ -58,6 +58,32 @@ interface Customer {
   customer_id: number | null;
   has_account: boolean;
   account_created_at: string | null;
+  tracking_stage?: string;
+  tracking_priority?: string;
+  next_follow_up_at?: string | null;
+  tracking_source?: string | null;
+}
+
+interface CustomerTracking {
+  email: string;
+  name: string | null;
+  phone: string | null;
+  stage: string;
+  priority: string;
+  source: string | null;
+  assigned_to: string | null;
+  last_contact_at: string | null;
+  next_follow_up_at: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+interface CustomerTrackingNote {
+  id: number;
+  email: string;
+  note: string;
+  created_by: string;
+  created_at: string;
 }
 
 interface ActivityItem {
@@ -70,6 +96,8 @@ interface ActivityItem {
 
 interface CustomerDetail {
   customer: { id: number; email: string; name: string; phone: string; created_at: string } | null;
+  tracking: CustomerTracking;
+  trackingNotes: CustomerTrackingNote[];
   quotes: Quote[];
   payments: Payment[];
   messages: Message[];
@@ -177,13 +205,9 @@ export default function Admin() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [paymentForm, setPaymentForm] = useState({
-    amount: "",
-    description: "",
-    customer_name: "",
-    customer_email: "",
-    customer_phone: "",
-  });
+  const [paymentForm, setPaymentForm] = useState({ amount: "", description: "", customer_name: "", customer_email: "", customer_phone: "" });
+  const [paymentCatalog, setPaymentCatalog] = useState<Array<{key:string;sku:string;name:string;unit:string;unit_price:number;price_source:string;kind:string}>>([]);
+  const [paymentItems, setPaymentItems] = useState<Array<{item_key:string;quantity:number}>>([{item_key:"",quantity:1}]);
   const [paymentFormLoading, setPaymentFormLoading] = useState(false);
   const [refundingId, setRefundingId] = useState<string | null>(null);
   const [createdPaymentUrl, setCreatedPaymentUrl] = useState("");
@@ -197,7 +221,13 @@ export default function Admin() {
   const [customerDetailLoading, setCustomerDetailLoading] = useState(false);
   const [customerSearch, setCustomerSearch] = useState("");
   const [unmatchedMessages, setUnmatchedMessages] = useState<UnmatchedMessage[]>([]);
-  const [customerDetailTab, setCustomerDetailTab] = useState<"summary" | "activity" | "messages" | "quotes" | "payments">("summary");
+  const [customerDetailTab, setCustomerDetailTab] = useState<"summary" | "tracking" | "activity" | "messages" | "quotes" | "payments">("summary");
+  const [trackingForm, setTrackingForm] = useState({ name: "", phone: "", stage: "new", priority: "normal", source: "", assigned_to: "", next_follow_up_at: "" });
+  const [trackingNote, setTrackingNote] = useState("");
+  const [trackingSaving, setTrackingSaving] = useState(false);
+  const [showNewTracking, setShowNewTracking] = useState(false);
+  const [newTrackingForm, setNewTrackingForm] = useState({ name: "", email: "", phone: "" });
+  const [newTrackingSaving, setNewTrackingSaving] = useState(false);
   const [deliveringOrderId, setDeliveringOrderId] = useState<string | null>(null);
   const [deliverForm, setDeliverForm] = useState<{ tracking_number: string; delivery_note: string; file: File | null }>({ tracking_number: "", delivery_note: "", file: null });
   const [deliverLoading, setDeliverLoading] = useState(false);
@@ -281,8 +311,7 @@ export default function Admin() {
           Authorization: `Bearer ${adminToken}`,
         },
         body: JSON.stringify({
-          amount: parseFloat(paymentForm.amount),
-          description: paymentForm.description || "Çeviri Hizmeti",
+          ...(paymentItems.some(i => i.item_key) ? { items: paymentItems.filter(i => i.item_key).map(i => ({ item_key: i.item_key, quantity: i.quantity })) } : { amount: parseFloat(paymentForm.amount), description: paymentForm.description || "Çeviri Hizmeti" }),
           customer_name: paymentForm.customer_name,
           customer_email: paymentForm.customer_email,
           customer_phone: paymentForm.customer_phone || null,
@@ -292,6 +321,7 @@ export default function Admin() {
       if (data.success) {
         setCreatedPaymentUrl(data.payment_url);
         setPaymentForm({ amount: "", description: "", customer_name: "", customer_email: "", customer_phone: "" });
+        setPaymentItems([{item_key:"",quantity:1}]);
         fetchData();
       } else {
         alert("Hata: " + (data.error || "Ödeme oluşturulamadı"));
@@ -385,12 +415,74 @@ export default function Admin() {
       if (res.ok) {
         const data = await res.json();
         setCustomerDetail(data.data);
+        const tracking = data.data.tracking || {};
+        setTrackingForm({
+          name: tracking.name || data.data.customer?.name || data.data.quotes?.[0]?.name || "",
+          phone: tracking.phone || data.data.customer?.phone || data.data.quotes?.[0]?.phone || "",
+          stage: tracking.stage || "new",
+          priority: tracking.priority || "normal",
+          source: tracking.source || "",
+          assigned_to: tracking.assigned_to || "",
+          next_follow_up_at: tracking.next_follow_up_at ? String(tracking.next_follow_up_at).slice(0, 10) : "",
+        });
+        setTrackingNote("");
         setCustomerDetailTab("summary");
       }
     } catch (err) {
       console.error("Müşteri detayı yüklenemedi:", err);
     } finally {
       setCustomerDetailLoading(false);
+    }
+  };
+
+  const saveCustomerTracking = async () => {
+    if (!selectedCustomerEmail) return;
+    setTrackingSaving(true);
+    try {
+      const res = await fetch("/api/customer-tracking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
+        body: JSON.stringify({ email: selectedCustomerEmail, ...trackingForm, note: trackingNote }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Takip kaydı kaydedilemedi");
+      setCustomerDetail((current) => current ? { ...current, tracking: data.data.tracking, trackingNotes: data.data.trackingNotes } : current);
+      setTrackingNote("");
+      setCustomers((current) => current.map((c) => c.email.toLowerCase() === selectedCustomerEmail.toLowerCase()
+        ? { ...c, name: trackingForm.name || c.name, phone: trackingForm.phone || c.phone, tracking_stage: trackingForm.stage, tracking_priority: trackingForm.priority, next_follow_up_at: data.data.tracking.next_follow_up_at, tracking_source: trackingForm.source || null }
+        : c));
+      toast.success("Müşteri takip bilgileri kaydedildi");
+    } catch (err: any) {
+      toast.error(err.message || "Takip kaydı kaydedilemedi");
+    } finally {
+      setTrackingSaving(false);
+    }
+  };
+
+  const createTrackedCustomer = async () => {
+    if (!newTrackingForm.name.trim() || !newTrackingForm.email.trim()) {
+      toast.error("Ad ve e-posta zorunludur");
+      return;
+    }
+    setNewTrackingSaving(true);
+    try {
+      const res = await fetch("/api/customer-tracking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
+        body: JSON.stringify({ ...newTrackingForm, stage: "new", priority: "normal", source: "manual" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Müşteri kaydı oluşturulamadı");
+      const email = newTrackingForm.email.trim().toLowerCase();
+      setShowNewTracking(false);
+      setNewTrackingForm({ name: "", email: "", phone: "" });
+      toast.success("Müşteri takip kaydı oluşturuldu");
+      await fetchData();
+      openCustomerDetail(email);
+    } catch (err: any) {
+      toast.error(err.message || "Müşteri kaydı oluşturulamadı");
+    } finally {
+      setNewTrackingSaving(false);
     }
   };
 
@@ -481,7 +573,10 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    if (authed) fetchData();
+    if (authed) {
+      fetchData();
+      fetch("/api/admin/payment-catalog", { headers: { Authorization: `Bearer ${adminToken}` } }).then(r => r.json()).then(d => { if (d.success) setPaymentCatalog(d.data || []); }).catch(() => {});
+    }
   }, [authed]);
 
   const downloadFile = async (fileKey: string) => {
@@ -680,6 +775,13 @@ export default function Admin() {
           >
             <Mail className="w-4 h-4" />
             Mesajlar ({messages.length})
+          </button>
+          <button
+            onClick={() => setTab("customers")}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition whitespace-nowrap ${tab === "customers" ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground hover:bg-secondary/80"}`}
+          >
+            <Users className="w-4 h-4" />
+            Müşteriler ({customers.length})
           </button>
           <button
             onClick={() => setTab("quotes")}
@@ -883,6 +985,7 @@ export default function Admin() {
                     <div className="flex gap-2 flex-wrap border-b border-border pb-2">
                       {[
                         { key: "summary", label: "Özet" },
+                        { key: "tracking", label: "Takip & Notlar" },
                         { key: "activity", label: "Aktivite" },
                         { key: "messages", label: `Mesajlar (${customerDetail.messages.length})` },
                         { key: "quotes", label: `Teklifler (${customerDetail.quotes.length})` },
@@ -940,6 +1043,70 @@ export default function Admin() {
                             </div>
                           </div>
                         )}
+                      </div>
+                    )}
+
+                    {customerDetailTab === "tracking" && (
+                      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)]">
+                        <div className="bg-card border border-border rounded-lg p-5 space-y-4">
+                          <div>
+                            <h3 className="font-semibold text-foreground">Müşteri takip kartı</h3>
+                            <p className="text-xs text-muted-foreground mt-1">Durum, öncelik ve bir sonraki iletişim tarihini kaydedin.</p>
+                          </div>
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            <label className="text-sm">Ad Soyad
+                              <input value={trackingForm.name} onChange={(e) => setTrackingForm({ ...trackingForm, name: e.target.value })} maxLength={160} className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2" />
+                            </label>
+                            <label className="text-sm">Telefon
+                              <input value={trackingForm.phone} onChange={(e) => setTrackingForm({ ...trackingForm, phone: e.target.value })} maxLength={60} className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2" />
+                            </label>
+                            <label className="text-sm">Takip aşaması
+                              <select value={trackingForm.stage} onChange={(e) => setTrackingForm({ ...trackingForm, stage: e.target.value })} className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2">
+                                <option value="new">Yeni müşteri</option><option value="contacted">İletişime geçildi</option><option value="quote_sent">Teklif gönderildi</option><option value="waiting_reply">Yanıt bekleniyor</option><option value="follow_up">Takip gerekli</option><option value="won">İş alındı</option><option value="lost">Kaybedildi / kapandı</option>
+                              </select>
+                            </label>
+                            <label className="text-sm">Öncelik
+                              <select value={trackingForm.priority} onChange={(e) => setTrackingForm({ ...trackingForm, priority: e.target.value })} className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2">
+                                <option value="low">Düşük</option><option value="normal">Normal</option><option value="high">Yüksek</option><option value="urgent">Acil</option>
+                              </select>
+                            </label>
+                            <label className="text-sm">Müşteri kaynağı
+                              <select value={trackingForm.source} onChange={(e) => setTrackingForm({ ...trackingForm, source: e.target.value })} className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2">
+                                <option value="">Belirtilmedi</option><option value="website">Web sitesi</option><option value="referral">Tavsiye</option><option value="repeat">Tekrar müşteri</option><option value="social">Sosyal medya</option><option value="manual">Manuel kayıt</option><option value="other">Diğer</option>
+                              </select>
+                            </label>
+                            <label className="text-sm">Sorumlu kişi
+                              <input value={trackingForm.assigned_to} onChange={(e) => setTrackingForm({ ...trackingForm, assigned_to: e.target.value })} maxLength={120} placeholder="Örn. Mehmet" className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2" />
+                            </label>
+                            <label className="text-sm sm:col-span-2">Bir sonraki takip tarihi
+                              <input type="date" value={trackingForm.next_follow_up_at} onChange={(e) => setTrackingForm({ ...trackingForm, next_follow_up_at: e.target.value })} className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2" />
+                            </label>
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            Son görüşme: {customerDetail.tracking?.last_contact_at ? new Date(customerDetail.tracking.last_contact_at).toLocaleString("tr-TR") : "Henüz kaydedilmedi"}
+                          </div>
+                          <label className="block text-sm">Görüşme notu / yapılacak iş
+                            <textarea value={trackingNote} onChange={(e) => setTrackingNote(e.target.value)} maxLength={2000} rows={4} placeholder="Görüşme özeti, müşteriden beklenen belge veya sonraki adım..." className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2" />
+                          </label>
+                          <button onClick={saveCustomerTracking} disabled={trackingSaving} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium disabled:opacity-50">
+                            {trackingSaving ? "Kaydediliyor..." : "Takip bilgilerini kaydet"}
+                          </button>
+                        </div>
+                        <div className="bg-card border border-border rounded-lg p-5">
+                          <h3 className="font-semibold text-foreground mb-3">Görüşme geçmişi</h3>
+                          {customerDetail.trackingNotes.length === 0 ? (
+                            <p className="text-sm text-muted-foreground">Henüz not yok. İlk notunuzu eklediğinizde tarihçede görünür.</p>
+                          ) : (
+                            <div className="space-y-3">
+                              {customerDetail.trackingNotes.map((item) => (
+                                <div key={item.id} className="border-l-2 border-primary/40 pl-3 py-1">
+                                  <p className="text-sm whitespace-pre-wrap text-foreground">{item.note}</p>
+                                  <p className="text-xs text-muted-foreground mt-1">{new Date(item.created_at + (item.created_at?.endsWith("Z") ? "" : "Z")).toLocaleString("tr-TR")} · {item.created_by}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
 
@@ -1072,6 +1239,20 @@ export default function Admin() {
               </div>
             ) : (
               <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div><h2 className="text-lg font-semibold text-foreground">Müşteri takibi</h2><p className="text-sm text-muted-foreground">Teklif, sipariş ve manuel takip kayıtları</p></div>
+                  <button onClick={() => setShowNewTracking(!showNewTracking)} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium">+ Yeni müşteri takibi</button>
+                </div>
+                {showNewTracking && (
+                  <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      <input value={newTrackingForm.name} onChange={(e) => setNewTrackingForm({ ...newTrackingForm, name: e.target.value })} maxLength={160} placeholder="Ad Soyad *" className="rounded-md border border-border bg-background px-3 py-2" />
+                      <input type="email" value={newTrackingForm.email} onChange={(e) => setNewTrackingForm({ ...newTrackingForm, email: e.target.value })} placeholder="E-posta *" className="rounded-md border border-border bg-background px-3 py-2" />
+                      <input value={newTrackingForm.phone} onChange={(e) => setNewTrackingForm({ ...newTrackingForm, phone: e.target.value })} maxLength={60} placeholder="Telefon" className="rounded-md border border-border bg-background px-3 py-2" />
+                    </div>
+                    <button onClick={createTrackedCustomer} disabled={newTrackingSaving} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium disabled:opacity-50">{newTrackingSaving ? "Oluşturuluyor..." : "Takip kaydı oluştur"}</button>
+                  </div>
+                )}
                 <input
                   type="text"
                   placeholder="İsim veya e-posta ara..."
@@ -1133,6 +1314,11 @@ export default function Admin() {
                             </h3>
                             <p className="text-sm text-muted-foreground">{c.email}</p>
                             {c.phone && <p className="text-sm text-muted-foreground">📞 {c.phone}</p>}
+                            <div className="flex flex-wrap gap-2 mt-2">
+                              <span className="px-2 py-0.5 rounded-full text-xs bg-secondary text-foreground">{({new:"Yeni",contacted:"İletişimde",quote_sent:"Teklif gönderildi",waiting_reply:"Yanıt bekleniyor",follow_up:"Takip gerekli",won:"İş alındı",lost:"Kapandı"} as Record<string,string>)[c.tracking_stage || "new"] || "Yeni"}</span>
+                              {c.tracking_priority && c.tracking_priority !== "normal" && <span className={`px-2 py-0.5 rounded-full text-xs ${c.tracking_priority === "urgent" ? "bg-red-100 text-red-800" : "bg-orange-100 text-orange-800"}`}>{c.tracking_priority === "urgent" ? "Acil öncelik" : c.tracking_priority === "high" ? "Yüksek öncelik" : "Düşük öncelik"}</span>}
+                              {c.next_follow_up_at && <span className="px-2 py-0.5 rounded-full text-xs bg-blue-100 text-blue-800">Takip: {new Date(c.next_follow_up_at).toLocaleDateString("tr-TR")}</span>}
+                            </div>
                           </div>
                           <div className="text-right">
                             <span className="text-xs text-muted-foreground">Son Aktivite:</span>
@@ -1692,7 +1878,7 @@ export default function Admin() {
 
             {showPaymentModal && (
               <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setShowPaymentModal(false)}>
-                <div className="bg-card border border-border rounded-lg p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+                <div className="bg-card border border-border rounded-lg p-6 max-w-xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                   <h3 className="text-lg font-bold text-foreground mb-4">Yeni Ödeme Linki</h3>
                   {createdPaymentUrl ? (
                     <div className="space-y-4">
@@ -1733,28 +1919,21 @@ export default function Admin() {
                     </div>
                   ) : (
                     <form onSubmit={handleCreatePayment} className="space-y-3">
-                      <div>
-                        <label className="block text-sm font-medium text-foreground mb-1">Tutar (₺) *</label>
-                        <input
-                          type="number"
-                          step="0.01"
-                          min="1"
-                          value={paymentForm.amount}
-                          onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-                          className="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground"
-                          placeholder="250.00"
-                          required
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-foreground mb-1">Açıklama</label>
-                        <input
-                          type="text"
-                          value={paymentForm.description}
-                          onChange={(e) => setPaymentForm({ ...paymentForm, description: e.target.value })}
-                          className="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground"
-                          placeholder="Yeminli Tercüme - 5 sayfa"
-                        />
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between"><label className="block text-sm font-semibold text-foreground">Hizmet kalemleri</label><button type="button" onClick={() => setPaymentItems([...paymentItems,{item_key:"",quantity:1}])} className="px-3 py-1.5 bg-secondary rounded-lg text-sm">+ Kalem ekle</button></div>
+                        {paymentItems.map((item,index) => {
+                          const service = paymentCatalog.find(s => s.key === item.item_key);
+                          return <div key={index} className="grid grid-cols-[1fr_88px_36px] gap-2 items-center">
+                            <select value={item.item_key} onChange={e => setPaymentItems(paymentItems.map((x,i)=>i===index?{...x,item_key:e.target.value}:x))} className="min-w-0 px-3 py-2 border border-border rounded-lg bg-background text-foreground">
+                              <option value="">Hizmet / SKU seçin</option>{paymentCatalog.map(s=><option key={s.key} value={s.key}>{s.sku} — {s.name} ({Number(s.unit_price).toLocaleString("tr-TR")} ₺/{s.unit})</option>)}
+                            </select>
+                            <input type="number" min="1" max="1000" step="1" value={item.quantity} onChange={e=>setPaymentItems(paymentItems.map((x,i)=>i===index?{...x,quantity:Math.max(1,Number(e.target.value)||1)}:x))} className="px-2 py-2 border border-border rounded-lg bg-background text-foreground" aria-label={`Kalem ${index+1} miktarı`} />
+                            <button type="button" aria-label={`Kalem ${index+1} sil`} disabled={paymentItems.length===1} onClick={()=>setPaymentItems(paymentItems.filter((_,i)=>i!==index))} className="text-red-600 disabled:opacity-30">×</button>
+                            {service && <p className="col-span-3 -mt-1 text-xs text-muted-foreground">Satır toplamı: {(service.unit_price*item.quantity).toLocaleString("tr-TR",{minimumFractionDigits:2})} ₺ {service.price_source==="pricing"?"· Fiyatlar sayfasından":"· katalog fiyatı"}</p>}
+                          </div>;
+                        })}
+                        <div className="text-right font-bold text-foreground">Hesaplanan toplam: {paymentItems.reduce((sum,item)=>{const s=paymentCatalog.find(x=>x.key===item.item_key);return sum+(s?s.unit_price*item.quantity:0)},0).toLocaleString("tr-TR",{minimumFractionDigits:2})} ₺</div>
+                        <details className="text-sm text-muted-foreground"><summary className="cursor-pointer">Katalog dışı özel tutar kullan</summary><label className="block mt-2">Özel tutar (₺)<input type="number" step="0.01" min="0.01" value={paymentForm.amount} onChange={e=>{setPaymentForm({...paymentForm,amount:e.target.value});setPaymentItems([{item_key:"",quantity:1}]);}} className="mt-1 w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground" placeholder="250.00" /></label><label className="block mt-2">Açıklama<input type="text" value={paymentForm.description} onChange={e=>setPaymentForm({...paymentForm,description:e.target.value})} className="mt-1 w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground" placeholder="Özel hizmet" /></label></details>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-1">Müşteri Adı *</label>

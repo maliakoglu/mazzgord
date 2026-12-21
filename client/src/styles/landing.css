@@ -1568,3 +1568,73 @@ opacity: 1; transform: none;
     flex: 1 1 100%;
   }
 }
+
+/* Scroll-responsive service cards: each card keeps its own restrained accent. */
+.landing-root .service-card-color-1 { --service-accent: #b84a24; }
+.landing-root .service-card-color-2 { --service-accent: #c96818; }
+.landing-root .service-card-color-3 { --service-accent: #9b6b18; }
+.landing-root .service-card-color-4 { --service-accent: #1d735f; }
+.landing-root .service-card-color-5 { --service-accent: #28718a; }
+.landing-root .service-card-color-6 { --service-accent: #536eaa; }
+.landing-root .service-card-color-7 { --service-accent: #79569a; }
+.landing-root .service-card-color-8 { --service-accent: #a04460; }
+
+.landing-root .service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 3px solid var(--service-accent, var(--primary));
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
+.landing-root .service-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--service-accent) 16%, transparent), transparent 68%);
+  opacity: 0;
+  transition: opacity var(--dur-long) var(--ease-out);
+  pointer-events: none;
+}
+
+.landing-root .service-card:hover,
+.landing-root .service-card:focus-visible,
+.landing-root .service-card.is-scroll-active {
+  border-color: var(--service-accent, var(--primary));
+  background-color: color-mix(in srgb, var(--surface-elevated) 88%, var(--service-accent, var(--primary)) 12%);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--service-accent, var(--primary)) 16%, transparent);
+  transform: translateY(-3px);
+}
+
+.landing-root .service-card:hover::before,
+.landing-root .service-card:focus-visible::before,
+.landing-root .service-card.is-scroll-active::before {
+  opacity: 1;
+}
+
+.landing-root .service-card.is-scroll-active .service-card-title,
+.landing-root .service-card:hover .service-card-title,
+.landing-root .service-card:focus-visible .service-card-title,
+.landing-root .service-card-link {
+  color: var(--service-accent, var(--primary));
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-root .service-card,
+  .landing-root .service-card::before,
+  .landing-root .service-card-link {
+    transition: none !important;
+  }
+
+  .landing-root .service-card:hover,
+  .landing-root .service-card:focus-visible,
+  .landing-root .service-card.is-scroll-active {
+    transform: none;
+  }
+}

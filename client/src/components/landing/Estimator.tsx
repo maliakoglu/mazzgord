@@ -53,12 +53,24 @@ const URGENCY = {
 
 const fmt = (n: number) => n.toLocaleString("tr-TR");
 
+function readPricingSnapshot(): PriceItem[] {
+  const node = document.getElementById("mazzgord-pricing-snapshot");
+  if (!node?.textContent) return [];
+
+  try {
+    const snapshot = JSON.parse(node.textContent) as { data?: unknown };
+    return Array.isArray(snapshot.data) ? snapshot.data as PriceItem[] : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Estimator() {
   const lang = useLang();
   const t = LANDING_I18N[lang];
-  const [docs, setDocs] = useState<PriceItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [docId, setDocId] = useState<number | null>(null);
+  const [docs, setDocs] = useState<PriceItem[]>(readPricingSnapshot);
+  const [loading, setLoading] = useState(() => docs.length === 0);
+  const [docId, setDocId] = useState<number | null>(() => docs[0]?.id ?? null);
   const [direction, setDirection] = useState("tr-en");
   const [pages, setPages] = useState(2);
   const [attestation, setAttestation] = useState("yeminli");
@@ -82,8 +94,10 @@ export default function Estimator() {
         } catch { /* yedek de yok */ }
       }
       if (!alive) return;
-      setDocs(list);
-      if (list.length) setDocId(list[0].id);
+      if (list.length) {
+        setDocs(list);
+        setDocId((current) => list.some((item) => item.id === current) ? current : list[0].id);
+      }
       setLoading(false);
     };
     load();
