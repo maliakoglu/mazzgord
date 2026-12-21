@@ -140,3 +140,7 @@ kaldır
 .dev.vars
 .wrangler/state/
 tests/screenshots/
+
+# gömülü repo ve yerel yedekler
+mazzgord/
+service-cards-backup-*/
