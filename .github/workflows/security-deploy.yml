@@ -92,6 +92,8 @@ jobs:
           
       - run: npm ci
         
+      - run: npm run build
+        
       - name: Deploy Worker
         
         run: npx wrangler deploy --env production
@@ -106,6 +108,7 @@ jobs:
         
         run: node scripts/smoke-production.mjs
         
+
 
 
 
