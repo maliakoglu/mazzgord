@@ -14,7 +14,7 @@ describe("SEO response processing", () => {
     expect(html).toContain("window.gtag=window.gtag||function(){window.dataLayer.push(arguments)}");
 
     const structuredData = Array.from(
-      html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+      html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
       (match) => JSON.parse(match[1]),
     );
     const organization = structuredData.find((item) => item["@id"] === "https://mazzgord.com/#organization");
