@@ -25,6 +25,9 @@ async function checkRoute(path) {
   const nonce = nonceMatch?.[1];
   const scriptTags = [...html.matchAll(/<script\b([^>]*)>/gi)];
   for (const [index, match] of scriptTags.entries()) {
+    // External scripts are authorized by their CSP source (for example 'self'); the
+    // per-response nonce is required for inline script blocks only.
+    if (/\bsrc\s*=\s*["'][^"']+["']/i.test(match[1])) continue;
     const tagNonce = match[1].match(/\bnonce\s*=\s*["']([^"']+)["']/i)?.[1];
     if (nonce && tagNonce !== nonce) fail(`${url} script tag ${index + 1} nonce does not match the CSP`);
   }
