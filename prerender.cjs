@@ -89,9 +89,10 @@ const headCloseMatch = /<\/head\s*>/i.exec(baseHtml);
 if (!headCloseMatch) throw new Error('Prerender index.html içinde </head> bulunamadı');
 const headCloseIndex = headCloseMatch.index;
 const hasPricingSnapshot = baseHtml.includes('id="mazzgord-pricing-snapshot"');
-const landingHtml = hasPricingSnapshot
+const htmlWithPricingSnapshot = hasPricingSnapshot
   ? baseHtml
   : `${baseHtml.slice(0, headCloseIndex)}${pricingSnapshotScript}${baseHtml.slice(headCloseIndex)}`;
+const landingHtml = htmlWithPricingSnapshot;
 
 async function main() {
   console.log('🚀 Prerender başlıyor...');
@@ -114,7 +115,7 @@ async function main() {
     }
     if (!fs.existsSync(filePath)) {
       filePath = INDEX_PATH;
-      responseData = baseHtml;
+      responseData = htmlWithPricingSnapshot;
     }
     const ext = path.extname(filePath);
     fs.readFile(filePath, (err, data) => {

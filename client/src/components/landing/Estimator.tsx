@@ -248,18 +248,26 @@ export default function Estimator() {
             {doc && (
               <>
                 <li><span>{lang === "tr" ? "Belge" : "Document"}</span><span>{docName(doc)}</span></li>
+                <li>
+                  <span>{lang === "tr" ? "Seçilen hizmet (1 sayfa referansı)" : "Selected service (1-page reference)"}</span>
+                  <span>{fmt(basePrice)} TL</span>
+                </li>
                 {extraFee > 0 && (
                   <li>
-                    <span>{lang === "tr" ? `Ek sayfa (${Math.max(0, pages - 1)})` : `Extra pages (${Math.max(0, pages - 1)})`}</span>
+                    <span>{lang === "tr" ? `Ek sayfa tercüme bedeli (${Math.max(0, pages - 1)})` : `Additional-page translation (${Math.max(0, pages - 1)})`}</span>
                     <span>{fmt(extraFee)} TL</span>
                   </li>
                 )}
-                <li><span>{lang === "tr" ? "Yeminli tercüme" : "Sworn translation"}</span><span>{fmt(doc.yeminli_price)} TL</span></li>
-                <li><span>{lang === "tr" ? "Noter masrafı" : "Notary fee"}</span><span>{fmt(doc.noter_masraf)} TL</span></li>
-                <li><span>{lang === "tr" ? "Noter takip" : "Notary handling"}</span><span>{fmt(doc.noter_takip)} TL</span></li>
-                <li><span>{lang === "tr" ? "Noter onaylı toplam" : "Notarized total"}</span><span>{fmt(doc.noter_price)} TL</span></li>
-                <li><span>{lang === "tr" ? "Apostil takip" : "Apostille handling"}</span><span>{fmt(doc.apostil_takip)} TL</span></li>
-                <li><span>{lang === "tr" ? "Apostilli toplam" : "Apostilled total"}</span><span>{fmt(doc.apostil_price)} TL</span></li>
+                <li>
+                  <span>{lang === "tr" ? "Hesaplanan referans toplam" : "Calculated reference total"}</span>
+                  <span>{fmt(price)} TL+</span>
+                </li>
+                {(attestation === "noter" || attestation === "apostil") && (
+                  <li>
+                    <span>{lang === "tr" ? "Noter bedeli" : "Notary fee"}</span>
+                    <span>{lang === "tr" ? "Gerçek tutar makbuzla teyit edilir" : "Actual fee confirmed by receipt"}</span>
+                  </li>
+                )}
                 {urgency === "acil" && (
                   <li>
                     <span>{lang === "tr" ? "Acil teslim" : "Rush delivery"}</span>
