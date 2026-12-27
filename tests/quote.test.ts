@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { handleQuote } from "../routes/quote.js";
+import { FILE_RETENTION_MS, getFileExpirationTime, getRetentionUntil, purgeExpiredFiles } from "../lib/fileRetention.js";
 
 function createMockEnv(quoteRow = { id: 1 }) {
   const bound = {
@@ -127,5 +128,51 @@ describe("handleQuote GET", () => {
     expect(body.success).toBe(true);
     expect(body.data.order_no).toBe("MZ-00001");
     expect(body.data.order_status).toBe("pending");
+  });
+});
+
+describe("file retention", () => {
+  it("calculates an explicit 90-day retention deadline", () => {
+    const start = new Date("2026-01-01T00:00:00.000Z");
+    expect(getRetentionUntil(start)).toBe(new Date(start.getTime() + FILE_RETENTION_MS).toISOString());
+  });
+
+  it("expires legacy objects from their upload or delivery timestamp", () => {
+    const uploadedAt = "2026-01-01T00:00:00.000Z";
+    const expected = new Date(uploadedAt).getTime() + FILE_RETENTION_MS;
+    expect(getFileExpirationTime({ customMetadata: { uploaded_at: uploadedAt } })).toBe(expected);
+    expect(getFileExpirationTime({ customMetadata: { delivered_at: uploadedAt } })).toBe(expected);
+    expect(getFileExpirationTime({ customMetadata: {} })).toBeNull();
+  });
+
+  it("deletes expired files from each prefix and follows R2 pagination", async () => {
+    const objects = {
+      "uploads/expired": { customMetadata: { retention_until: "2026-01-01T00:00:00.000Z" } },
+      "uploads/current": { customMetadata: { retention_until: "2026-03-01T00:00:00.000Z" } },
+      "uploads/legacy": { customMetadata: { uploaded_at: "2025-10-01T00:00:00.000Z" } },
+      "delivered/expired": { customMetadata: { delivered_at: "2025-10-01T00:00:00.000Z" } },
+    };
+    const bucket = {
+      list: vi.fn(async ({ prefix, cursor }: { prefix: string; cursor?: string }) => {
+        if (prefix === "uploads/" && !cursor) {
+          return { objects: [{ key: "uploads/expired" }], truncated: true, cursor: "next" };
+        }
+        if (prefix === "uploads/") {
+          return { objects: [{ key: "uploads/current" }, { key: "uploads/legacy" }], truncated: false };
+        }
+        return { objects: [{ key: "delivered/expired" }], truncated: false };
+      }),
+      head: vi.fn(async (key: keyof typeof objects) => objects[key]),
+      delete: vi.fn(async (_key: string) => {}),
+    };
+
+    const deleted = await purgeExpiredFiles(bucket, ["uploads/", "delivered/"], new Date("2026-01-01T00:00:00.000Z"));
+
+    expect(deleted).toBe(3);
+    expect(bucket.delete.mock.calls.map(([key]) => key)).toEqual([
+      "uploads/expired",
+      "uploads/legacy",
+      "delivered/expired",
+    ]);
   });
 });
