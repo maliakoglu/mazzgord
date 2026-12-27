@@ -45,6 +45,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import MobileStickyCTA from "@/components/home/MobileStickyCTA";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import CookieConsent from "@/components/CookieConsent";
 const Home = lazy(() => import("./pages/Home"));
 
 // Dinamik blog route — registry'den slug'a göre component seç
@@ -117,6 +118,7 @@ function App() {
             <main id="main-content"><Router /></main>
             <Suspense fallback={null}><ChatWidget /></Suspense>
             <MobileStickyCTA />
+            <CookieConsent />
           </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

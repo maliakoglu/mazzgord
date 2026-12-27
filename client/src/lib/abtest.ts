@@ -1,6 +1,8 @@
 // A/B test altyapısı — deterministic hash + localStorage
 // GA4'e experiment event'leri gönderir
 
+import { hasCookieConsent } from "@/lib/cookieConsent";
+
 type Variant = "A" | "B";
 
 interface Experiment {
@@ -43,6 +45,7 @@ function hashString(str: string): number {
 export function getVariant(experimentName: string): Variant {
   const exp = experiments[experimentName];
   if (!exp || !exp.active) return "A";
+  if (!hasCookieConsent("analytics")) return "A";
 
   // localStorage'dan kontrol et
   const storageKey = `ab_${experimentName}`;
