@@ -16,6 +16,17 @@ interface PriceItem {
   category: string;
 }
 
+function readPricingSnapshot(): PriceItem[] {
+  const node = document.getElementById("mazzgord-pricing-snapshot");
+  if (!node?.textContent) return [];
+  try {
+    const snapshot = JSON.parse(node.textContent) as { data?: unknown };
+    return Array.isArray(snapshot.data) ? snapshot.data as PriceItem[] : [];
+  } catch {
+    return [];
+  }
+}
+
 const CATEGORY_LABELS: Record<string, string> = {
   resmi: "Resmi Belgeler",
   egitim: "Eğitim Belgeleri",
@@ -26,20 +37,38 @@ function formatPrice(price: number): string {
 }
 
 export default function Fiyatlar() {
-  const [prices, setPrices] = useState<PriceItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const initialPrices = readPricingSnapshot();
+  const [prices, setPrices] = useState<PriceItem[]>(initialPrices);
+  const [loading, setLoading] = useState(initialPrices.length === 0);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    fetch("/api/pricing")
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) setPrices(data.data);
-        setLoading(false);
-      })
-      .catch(() => { setError(true); setLoading(false); });
+    let alive = true;
+    const load = async () => {
+      let list: PriceItem[] = [];
+      try {
+        const response = await fetch("/api/pricing");
+        const data = await response.json();
+        if (response.ok && data.success && Array.isArray(data.data)) list = data.data;
+      } catch { /* API kullanılamazsa statik yedeği dene */ }
+
+      if (!list.length) {
+        try {
+          const response = await fetch("/api/pricing.json");
+          const data = await response.json();
+          if (response.ok && Array.isArray(data?.data)) list = data.data;
+        } catch { /* gömülü snapshot son yedek olarak kalır */ }
+      }
+
+      if (!alive) return;
+      if (list.length) setPrices(list);
+      else if (!initialPrices.length) setError(true);
+      setLoading(false);
+    };
+    void load();
+    return () => { alive = false; };
   }, []);
 
   const filtered = prices.filter(p => {
