@@ -7,6 +7,7 @@ import { generateCode, storeVerifyCode, checkVerifyCode, sendVerifyEmail, markEm
 import { getCustomerFromRequest } from "../lib/customerAuth.js";
 import { sendStatusNotification, sendTelegramNotification } from "../lib/notifications.js";
 import { verifyTurnstile } from "../lib/turnstile.js";
+import { getRetentionUntil } from "../lib/fileRetention.js";
 
 export async function handleQuote(request, env, path = "", method = "POST") {
   // GET /api/quote/:id/review — Değerlendirme getir
@@ -375,10 +376,12 @@ export async function handleQuote(request, env, path = "", method = "POST") {
       const safeName = (customer.name || "Mobil").replace(/[^a-zA-Z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
       const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const fileKey = `uploads/${safeName}_${dateStr}_${timeStr}_${safeFileName}`;
+      const uploadedAt = new Date();
       await env.DOCS.put(fileKey, file.stream(), {
         httpMetadata: { contentType: file.type },
         customMetadata: {
-          uploaded_at: new Date().toISOString(),
+          uploaded_at: uploadedAt.toISOString(),
+          retention_until: getRetentionUntil(uploadedAt),
           quote_id: String(quoteId),
           customer_name: customer.name,
           original_filename: file.name,

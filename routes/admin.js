@@ -3,6 +3,7 @@ import { corsHeaders, checkAdminAuth, unauthorizedResponse, timingSafeEqual } fr
 import { createAdminSession } from "../lib/adminSession.js";
 import { sendStatusNotification } from "../lib/notifications.js";
 import { escapeHtml } from "../lib/escapeHtml.js";
+import { getRetentionUntil } from "../lib/fileRetention.js";
 
 export async function handleAdminRoute(path, request, env) {
   // GET /api/messages — Admin: mesajları listele
@@ -447,11 +448,14 @@ export async function handleAdminRoute(path, request, env) {
             .replace(/[^a-zA-Z0-9._-]/g, "_");
           const dateStr = new Date().toISOString().split("T")[0];
           deliveredFileKey = `delivered/MZ-${String(quoteId).padStart(5, "0")}_${dateStr}_${safeFileName}`;
+          const deliveredAt = new Date();
           await env.DOCS.put(deliveredFileKey, file.stream(), {
             httpMetadata: { contentType: file.type || "application/octet-stream" },
             customMetadata: {
               quote_id: quoteId,
-              uploaded_at: new Date().toISOString(),
+              uploaded_at: deliveredAt.toISOString(),
+              delivered_at: deliveredAt.toISOString(),
+              retention_until: getRetentionUntil(deliveredAt),
               original_filename: file.name,
               type: "delivered",
             },
