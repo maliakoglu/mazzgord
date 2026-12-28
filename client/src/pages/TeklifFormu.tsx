@@ -6,6 +6,7 @@ import Navbar from "@/components/home/Navbar";
 import { Upload, FileText, CheckCircle2, Loader2, X, Globe, Clock, FileType, Mail, Phone, User } from "lucide-react";
 import { track } from "@/lib/analytics";
 import Turnstile from "@/components/Turnstile";
+import OfferPrivacyNotice from "@/components/OfferPrivacyNotice";
 
 const LANGUAGES = [
   "Türkçe", "İngilizce"
@@ -45,7 +46,6 @@ export default function TeklifFormu() {
   const [fileKeys, setFileKeys] = useState<string[]>([]);
   const [fileNames, setFileNames] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [kvkkAccepted, setKvkkAccepted] = useState(false);
   const [orderToken, setOrderToken] = useState<string>("");
   const [orderNo, setOrderNo] = useState<string>("");
   const [priceEstimate, setPriceEstimate] = useState<number | null>(null);
@@ -841,23 +841,7 @@ mazzgord.com`;
             />
           </div>
 
-          {/* KVKK Onayi */}
-          <div className="bg-card border border-border rounded-lg p-6">
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                id="tf-kvkk"
-                aria-describedby="tf-kvkk-desc"
-                checked={kvkkAccepted}
-                onChange={(e) => setKvkkAccepted(e.target.checked)}
-                className="mt-1 w-5 h-5 rounded border-border text-primary focus:ring-primary"
-                required
-              />
-              <div id="tf-kvkk-desc" className="text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">Kişisel verilerimin işlenmesine ilişkin aydınlatma metnini</span> okudum. Verilerimin teklif hazırlama, iletişim ve hizmet sunumu amacıyla işlenmesine, gerektiğinde üçüncü taraflarla (noter, kurye, resmi kurumlar) paylaşılmasına ve 90 gün süreyle saklanmasına izin veriyorum. Onayımı istediğim zaman geri alabilirim.
-              </div>
-            </label>
-          </div>
+          <OfferPrivacyNotice />
 
           {/* Submit */}
 
@@ -877,7 +861,7 @@ mazzgord.com`;
           <div className="text-center">
             <button
               type="submit"
-              disabled={submitStatus === "sending" || uploadStatus === "uploading" || !kvkkAccepted}
+              disabled={submitStatus === "sending" || uploadStatus === "uploading"}
               className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-bold text-lg hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
             >
               {submitStatus === "sending" ? (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Zap, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { track } from "@/lib/analytics";
 import Turnstile from "./Turnstile";
+import OfferPrivacyNotice from "@/components/OfferPrivacyNotice";
 
 const DOC_TYPES = [
   "Pasaport",
@@ -132,6 +133,9 @@ export default function QuickQuote() {
         </select>
         <div className="sm:col-span-3">
           <Turnstile onToken={setTurnstileToken} />
+        </div>
+        <div className="sm:col-span-3">
+          <OfferPrivacyNotice />
         </div>
         <button
           type="submit"
