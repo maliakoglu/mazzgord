@@ -7,6 +7,7 @@ declare global {
 }
 
 import { getPageSource } from "@/lib/utm";
+import { hasCookieConsent } from "@/lib/cookieConsent";
 
 type EventName =
   | "offer_form_started"
@@ -60,20 +61,20 @@ export type ServiceType =
   | "general";
 
 export function trackEvent(name: EventName, params?: Record<string, unknown>): void {
+  if (typeof window === "undefined" || !hasCookieConsent("analytics")) return;
+
   // Kişisel belge içeriğini analitiğe aktarma — yalnızca anonim olay bilgisi
   const safeParams = {
-    page_path: typeof window !== "undefined" ? window.location.pathname : "",
-    page_source: typeof window !== "undefined" ? getPageSource(window.location.pathname) : "",
+    page_path: window.location.pathname,
+    page_source: getPageSource(window.location.pathname),
     ...params,
   };
 
-  if (typeof window !== "undefined") {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || ((...args: unknown[]) => {
-      window.dataLayer?.push(args);
-    });
-    window.gtag("event", name, safeParams);
-  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || ((...args: unknown[]) => {
+    window.dataLayer?.push(args);
+  });
+  window.gtag("event", name, safeParams);
 
   // Console'a da logla (debug için)
   if (typeof console !== "undefined" && console.debug) {

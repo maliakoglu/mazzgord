@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { trackEvent } from "@/lib/analytics";
+import { saveCookieConsent } from "@/lib/cookieConsent";
 
 vi.mock("@/lib/utm", () => ({
   getPageSource: (pathname: string) => pathname === "/" ? "home" : "service_page",
@@ -8,6 +9,7 @@ vi.mock("@/lib/utm", () => ({
 
 describe("GA4 event delivery", () => {
   beforeEach(() => {
+    window.localStorage.clear();
     window.history.replaceState({}, "", "/noter-onayli-tercume");
     window.dataLayer = [];
     window.gtag = vi.fn();
@@ -20,7 +22,15 @@ describe("GA4 event delivery", () => {
     delete window.dataLayer;
   });
 
-  it("sends a custom event through gtag exactly once with page context", () => {
+  it("does not send or queue an event until analytics consent is granted", () => {
+    trackEvent("whatsapp_click", { cta_location: "hero" });
+
+    expect(window.gtag).not.toHaveBeenCalled();
+    expect(window.dataLayer).toEqual([]);
+  });
+
+  it("sends a custom event through gtag exactly once after consent", () => {
+    saveCookieConsent({ functional: false, analytics: true, advertising: false });
     trackEvent("whatsapp_click", { cta_location: "hero" });
 
     expect(window.gtag).toHaveBeenCalledTimes(1);
@@ -33,6 +43,7 @@ describe("GA4 event delivery", () => {
   });
 
   it("queues the standard gtag command when the tag has not initialized yet", () => {
+    saveCookieConsent({ functional: false, analytics: true, advertising: false });
     window.gtag = undefined;
     window.dataLayer = undefined;
 

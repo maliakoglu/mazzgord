@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { CONSENT_CHANGED_EVENT, hasCookieConsent } from "@/lib/cookieConsent";
 
 type Theme = "light" | "dark";
 
@@ -22,9 +23,13 @@ export function ThemeProvider({
   switchable = false,
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (switchable) {
-      const stored = localStorage.getItem("theme");
-      return (stored as Theme) || defaultTheme;
+    if (switchable && hasCookieConsent("functional")) {
+      try {
+        const stored = window.localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") return stored;
+      } catch {
+        return defaultTheme;
+      }
     }
     return defaultTheme;
   });
@@ -37,9 +42,26 @@ export function ThemeProvider({
       root.classList.remove("dark");
     }
 
-    if (switchable) {
-      localStorage.setItem("theme", theme);
+    if (switchable && hasCookieConsent("functional")) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // The theme still works for this page view if browser storage is blocked.
+      }
     }
+  }, [theme, switchable]);
+
+  useEffect(() => {
+    const persistIfAllowed = () => {
+      if (!switchable || !hasCookieConsent("functional")) return;
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // The theme still works for this page view if browser storage is blocked.
+      }
+    };
+    window.addEventListener(CONSENT_CHANGED_EVENT, persistIfAllowed);
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, persistIfAllowed);
   }, [theme, switchable]);
 
   const toggleTheme = switchable

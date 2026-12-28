@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { processResponse } from "../lib/seoProcessor.js";
 
 describe("SEO response processing", () => {
-  it("adds a working global GA4 queue and the Google Maps identity URL to homepage metadata", async () => {
+  it("does not inject analytics or advertising tags and keeps the Google Maps identity URL", async () => {
     const input = new Response(
       "<!doctype html><html><head><title>Old</title><meta name=\"description\" content=\"Old description\"></head><body><div id=\"root\"></div></body></html>",
       { headers: { "Content-Type": "text/html; charset=utf-8" } },
@@ -11,7 +11,11 @@ describe("SEO response processing", () => {
     const response = await processResponse(input, "/");
     const html = await response.text();
 
-    expect(html).toContain("window.gtag=window.gtag||function(){window.dataLayer.push(arguments)}");
+    expect(html).not.toContain("G-3X2GCEQSDJ");
+    expect(html).not.toContain("googletagmanager.com/gtag");
+    expect(html).not.toContain("clarity.ms/tag");
+    expect(html).not.toContain("adsbygoogle.js");
+    expect(html).not.toContain("google-adsense-account");
 
     const structuredData = Array.from(
       html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
