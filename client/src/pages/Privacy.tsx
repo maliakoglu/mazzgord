@@ -1,97 +1,59 @@
 import Navbar from "@/components/home/Navbar";
-import { useState } from "react";
+import { requestCookiePreferences } from "@/lib/cookieConsent";
 
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-background">
-
       <Navbar />
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
-        <h1 className="text-4xl font-bold text-primary mb-8">Gizlilik Politikası</h1>
-        <div className="prose prose-lg max-w-none text-foreground space-y-6">
-          <p className="text-muted-foreground">Son güncelleme: 16 Kasım 2026</p>
+      <div className="container mx-auto max-w-4xl px-4 py-12">
+        <h1 className="mb-8 text-4xl font-bold text-primary">Gizlilik Politikası</h1>
+        <div className="prose prose-lg max-w-none space-y-6 text-foreground">
+          <p className="text-muted-foreground">Son güncelleme: 27 Aralık 2026</p>
 
-          <h2 className="text-2xl font-bold text-primary mt-8">1. Genel</h2>
-          <p>Kişisel verilerinizin güvenliğine önem veriyorum. Bu gizlilik politikası, web sitemi (mazzgord.com) ziyaret ettiğinizde topladığım bilgileri ve bu bilgileri nasıl kullandığımı açıklamaktadır.</p>
+          <h2 className="mt-8 text-2xl font-bold text-primary">1. Veri sorumlusu</h2>
+          <p><strong>MEHMET ALİ AKOĞLU / YEMİNLİ TERCÜMAN</strong></p>
+          <p>KINIKLI MAH. 6080 SOK. NO 11 İÇ KAPI NO 4, 20160 PAMUKKALE / DENİZLİ</p>
+          <p>E-posta: <a href="mailto:info@mazzgord.com" className="text-primary underline">info@mazzgord.com</a> · Telefon: +90 538 629 50 40</p>
 
-          <h2 className="text-2xl font-bold text-primary mt-8">2. Toplanan Veriler</h2>
-          <p>Teklif formu ve iletişim kanalları aracılığıyla aşağıdaki kişisel verileri topluyorum:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Ad Soyad</li>
-            <li>E-posta adresi</li>
-            <li>Telefon numarası</li>
-            <li>Belge türü, dil yönü, sayfa sayısı</li>
-            <li>Noter ve apostil ihtiyacı bilgisi</li>
-            <li>Teslim tarihi ve teslim yöntemi</li>
-            <li>Yüklenen belge/dosya (opsiyonel)</li>
-            <li>Mesaj içeriği</li>
+          <h2 className="mt-8 text-2xl font-bold text-primary">2. İşlenen bilgi türleri</h2>
+          <p>İşlenen bilgiler kullandığınız işleve göre değişir. Teklif, iletişim ve sipariş süreçlerinde ad-soyad, e-posta, telefon, mesaj/not, belge ve hizmet bilgileri, dil yönü, dosya adı, teslimat ve sipariş ayrıntıları işlenebilir. Ödeme akışında ödeme ve işlem bilgileri; hesabınıza girişte hesap bilgileri; site güvenliği ve kötüye kullanımı önleme amacıyla teknik bağlantı bilgileri de işlenebilir.</p>
+          <p>Sohbet asistanına yazdığınız mesajlar yanıt oluşturulması için Cloudflare Workers AI hizmetine iletilir. Sohbet asistanına eklenen dosyalar yükleme ve teklif süreci için Cloudflare depolamasına gönderilir; mevcut sohbet API'si dosya içeriğini AI modeline iletmez. Lütfen sohbet alanına hizmet için gerekli olmayan hassas kişisel bilgi yazmayın.</p>
+
+          <h2 className="mt-8 text-2xl font-bold text-primary">3. Kullanım amaçları</h2>
+          <p>Bilgiler; çeviri talebinizi almak ve yanıtlamak, teklif hazırlamak, sipariş/ödeme/teslimatı yürütmek, sizinle iletişim kurmak, hesabı işletmek, kötüye kullanımı önlemek ve destek talebinizi yanıtlamak için ilgili işlev kapsamında kullanılır.</p>
+
+          <h2 className="mt-8 text-2xl font-bold text-primary">4. Hizmet sağlayıcıları ve veri alıcıları</h2>
+          <p>İşlevi kullandığınızda gerekli bilgi, ilgili hizmeti sunan altyapı sağlayıcısına iletilebilir. Uygulama kodunda görülen başlıca sağlayıcı ve alıcılar şunlardır:</p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li><strong>Cloudflare:</strong> Site barındırma, güvenlik, dosya depolama, bot doğrulama ve sohbet yanıtı için Workers AI altyapısı. Sohbet mesaj metni AI yanıtı üretmek amacıyla bu altyapıya gönderilir.</li>
+            <li><strong>Web3Forms:</strong> İletişim ve teklif formlarındaki iletişim ve talep alanlarının işletmeye e-posta bildirimi olarak iletilmesi.</li>
+            <li><strong>Resend:</strong> Teklif, sipariş ve hesap işlemlerine ilişkin e-postaların gönderilmesi.</li>
+            <li><strong>Telegram:</strong> Sunucu bildirimleri yapılandırılmışsa teklif veya iletişim bilgilerini içeren bildirimlerin işletme yöneticisine iletilmesi.</li>
+            <li><strong>iyzico:</strong> Ödeme başlatıldığında ad, e-posta, telefon, IP adresi, işlem/ürün ve adres alanları ödeme isteğiyle iletilir. Uygulama ayrıca e-posta ve telefon bilgisinden üretilen sayısal bir değeri ödeme isteğindeki kimlik numarası alanına gönderir; bu değer kullanıcıdan alınmış T.C. kimlik numarası değildir.</li>
+            <li><strong>Google:</strong> Google ile giriş yöntemini seçmeniz hâlinde giriş sağlayıcısı ve kimlik belirteci doğrulaması.</li>
+            <li><strong>WhatsApp:</strong> WhatsApp üzerinden iletişimi kendiniz başlatırsanız, orada paylaştığınız içerikler WhatsApp/Meta hizmeti kapsamında işlenir.</li>
           </ul>
+          <p>Bu liste, uygulama kodunda görülen işlevleri açıklar. Hizmet sağlayıcılarının güncel veri işleme bölgeleri, saklama koşulları ve varsa yurt dışı aktarım mekanizmaları bu kod incelemesiyle doğrulanmış değildir; yayımdan önce sağlayıcı sözleşmeleri ve hesap ayarları üzerinden ayrıca teyit edilmelidir.</p>
 
-          <h2 className="text-2xl font-bold text-primary mt-8">3. Verilerin Kullanım Amacı</h2>
-          <p>Toplanan veriler yalnızca aşağıdaki amaçlarla kullanılmaktadır:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Çeviri hizmeti taleplerine yanıt vermek</li>
-            <li>Teklif hazırlamak</li>
-            <li>Müşteri iletişimini sağlamak</li>
-            <li>Sipariş ve teslimat sürecini yönetmek</li>
-          </ul>
+          <h2 className="mt-8 text-2xl font-bold text-primary">5. Belgeler ve saklama</h2>
+          <p>Teklif veya sipariş için yüklenen kaynak belgeler ile teslim edilen sonuç dosyaları için belirlenen saklama politikası 90 gündür; süre sonunda otomatik silinmeleri hedeflenir. Bu süre genel bir mevzuat zorunluluğu olarak sunulmamaktadır. İletişim, hesap, sipariş ve ödeme kayıtları hizmetin yürütülmesi ve ilgili kayıt gereksinimleri için gereken süre boyunca tutulur; bu kayıtlar için burada doğrulanmamış sabit bir süre belirtilmemektedir.</p>
 
-          <h2 className="text-2xl font-bold text-primary mt-8">4. Verilerin Paylaşılması</h2>
-          <p>Kişisel verileriniz üçüncü kişilerle paylaşılmamaktadır. Yasal zorunluluklar dışında verileriniz hiçbir kurum veya kuruluşa aktarılmamaktadır. Belgeniz, çeviri üretimi dışında hiçbir yapay zekâ veya çevrim içi araca gönderilmez.</p>
-          <p>Hizmet sunumu için aşağıdaki üçüncü taraf hizmetleri kullanılmaktadır:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Web3Forms</strong> — Teklif taleplerinin işletmeye e-posta olarak iletilmesi</li>
-            <li><strong>Resend</strong> — Müşteriye teklif onayı ve durum bildirimi e-postalarının gönderilmesi</li>
-            <li><strong>WhatsApp</strong> — İletişim ve teklif takip kanalı olarak kullanılır</li>
-            <li><strong>Cloudflare</strong> — Web sitesi barındırma, güvenlik ve dosya depolama (R2)</li>
-          </ul>
-          <p>Noter onayı, apostil ve kargo işlemleri için belgeniz ilgili kurumlara (noter, valilik/kaymakamlık, kargo firması) fiziksel veya dijital olarak iletilir. Bu aktarım yalnızca sizin onayınız ile ve hizmetin gereği olarak yapılır.</p>
+          <h2 className="mt-8 text-2xl font-bold text-primary">6. Teknik veriler, güvenlik ve tercihler</h2>
+          <p>Cloudflare altyapısı, sitenin iletilmesi ve güvenliği kapsamında IP adresi, tarayıcı bilgisi, istek zamanı ve istenen sayfa gibi teknik verileri işleyebilir. Form kötüye kullanımını önlemek için Cloudflare Turnstile doğrulaması kullanılabilir.</p>
+          <p>Bu sürümde Google Analytics 4, Microsoft Clarity ve Google AdSense etiketleri etkin değildir. Tema ve sohbet geçmişi gibi isteğe bağlı tarayıcı depolaması izin tercihine bağlıdır. Ayrıntılar ve tercihleri değiştirme yolu için <a href="/cerez-politikasi" className="text-primary underline">Çerez ve Tarayıcı Depolama Politikası</a> sayfasını inceleyebilir veya aşağıdaki düğmeyi kullanabilirsiniz.</p>
+          <button
+            type="button"
+            onClick={requestCookiePreferences}
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary px-5 py-3 font-semibold text-primary hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Çerez tercihlerini değiştir
+          </button>
 
-          <h2 className="text-2xl font-bold text-primary mt-8">5. Verilerin Saklanması</h2>
-          <p>Kişisel verileriniz, işleme amacının gerekli kıldığı süre boyunca saklanmaktadır. Yüklenen belgeler güvenli bulut depolamada 90 gün saklanır ve bu sürenin sonunda otomatik olarak silinir. Belge saklama süresi talep üzerine uzatılabilir.</p>
+          <h2 className="mt-8 text-2xl font-bold text-primary">7. Haklar ve başvuru</h2>
+          <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki başvurularınızı, talebinizi ve kimlik doğrulaması için gerekli bilgileri belirterek yukarıdaki e-posta veya posta adresine iletebilirsiniz. Başvurular ilgili mevzuat çerçevesinde değerlendirilir.</p>
 
-          <h2 className="text-2xl font-bold text-primary mt-8">6. Teknik Veriler ve Sunucu Kayıtları</h2>
-          <p>Web sitemiz Cloudflare altyapısı üzerinde barındırılmaktadır. Siteyi ziyaret ettiğinizde Cloudflare otomatik olarak aşağıdaki teknik verileri işleyebilir:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>IP adresi</li>
-            <li>Tarayıcı türü ve sürümü</li>
-            <li>Ziyaret edilen sayfalar ve süre</li>
-            <li>Ziyaret zamanı</li>
-            <li>Yönlendiren kaynak (referer)</li>
-          </ul>
-          <p>Bu veriler site güvenliği, kötü niyetli trafik engelleme ve hizmet sürekliliği amacıyla işlenir. Cloudflare'in veri işleme uygulamaları hakkında detaylı bilgi: <a href="https://www.cloudflare.com/privacypolicy/" className="text-primary hover:underline" target="_blank" rel="nofollow noopener noreferrer">Cloudflare Gizlilik Politikası</a>.</p>
-          <p>Form gönderimlerinde kötü niyetli kullanımı engellemek için Cloudflare Turnstile doğrulama hizmeti kullanılmaktadır. Turnstile, bot olmayan doğrulama için tarayıcı ve etkileşim verilerini analiz eder.</p>
-
-          <h2 className="text-2xl font-bold text-primary mt-8">7. Çerezler</h2>
-          
-          <div className="bg-secondary/30 rounded-xl p-8">
-            <h2 className="text-2xl font-bold text-primary mb-4">Reklam ve Google AdSense</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Google AdSense reklam betiği, sitenin reklam gösterimine açık sayfalarında yüklenebilir. Şu anda ziyaretçilere reklam gösterilmemektedir. Betik yüklendiğinde Google; reklam sunumu ve ölçümü ile kötüye kullanımı önleme amaçlarıyla çerezler veya benzer tanımlayıcılar ve teknik kullanım verilerini işleyebilir. Reklam sunumu ve kişiselleştirme Google ayarlarına, kullanıcı tercihlerine ve gerekli onaylara bağlıdır.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Google'ın reklam çerezleri hakkında detaylı bilgi: <a href="https://policies.google.com/technologies/ads" className="text-primary hover:underline" target="_blank" rel="nofollow noopener noreferrer">Google Reklam ve Gizlilik</a>
-            </p>
-          </div>
-
-          <p>Web sitemiz, kullanıcı deneyimini iyileştirmek amacıyla çerezler kullanmaktadır. Detaylı bilgi için <a href="/cerez-politikasi" className="text-primary hover:underline">Çerez Politikası</a> sayfamızı inceleyebilirsiniz.</p>
-
-          <h2 className="text-2xl font-bold text-primary mt-8">8. Haklarınız</h2>
-          <p>6698 sayılı KVKK kapsamında aşağıdaki haklara sahipsiniz:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
-            <li>Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme</li>
-            <li>Kişisel verilerinizin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme</li>
-            <li>Yurt içinde veya yurt dışında kişisel verilerinizin aktarıldığı üçüncü kişileri bilme</li>
-            <li>Kişisel verilerinizin eksik veya yanlış işlenmiş olması halinde bunların düzeltilmesini isteme</li>
-            <li>KVKK'nın 7. maddesinde öngörülen şartlar çerçevesinde kişisel verilerinizin silinmesini veya yok edilmesini isteme</li>
-          </ul>
-
-          <h2 className="text-2xl font-bold text-primary mt-8">9. İletişim</h2>
-          <p>Gizlilik politikamızla ilgili sorularınız için benimle iletişime geçebilirsiniz:</p>
-          <p>E-posta: <a href="mailto:info@mazzgord.com" className="text-primary hover:underline">info@mazzgord.com</a></p>
-          <p>Telefon: +90 538 629 50 40</p>
-          <p>Veri Sorumlusu: Mehmet Akoğlu (Mazzgord)</p>
+          <h2 className="mt-8 text-2xl font-bold text-primary">8. Değişiklikler</h2>
+          <p>Bu metin, kullanılan hizmetler veya veri işleme akışları değiştiğinde güncellenebilir. Güncel sürüm bu sayfada yayımlanır.</p>
         </div>
       </div>
     </div>

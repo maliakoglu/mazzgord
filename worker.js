@@ -18,6 +18,7 @@ import { processResponse, blogDates } from "./lib/seoProcessor.js";
 import { escapeHtml } from "./lib/escapeHtml.js";
 import { buildSystemPrompt } from "./lib/chatSystemPrompt.js";
 import { handlePaymentRoute } from "./routes/payment.js";
+import { purgeExpiredFiles } from "./lib/fileRetention.js";
 
 
 // --- WebMCP bridge -> Cloudflare AI Search public endpoint ---
@@ -684,23 +685,7 @@ export default {
   async scheduled(event, env) {
     try {
       const now = new Date();
-      let deleted = 0;
-      let cursor;
-      do {
-        const list = await env.DOCS.list({ prefix: "uploads/", cursor, limit: 1000 });
-        for (const item of list.objects) {
-          const meta = await env.DOCS.head(item.key);
-          if (!meta || !meta.customMetadata || !meta.customMetadata.retention_until) continue;
-
-          const retentionUntil = new Date(meta.customMetadata.retention_until);
-          if (now > retentionUntil) {
-            await env.DOCS.delete(item.key);
-            deleted++;
-            console.log("Deleted expired file (retention policy)");
-          }
-        }
-        cursor = list.truncated ? list.cursor : undefined;
-      } while (cursor);
+      const deleted = await purgeExpiredFiles(env.DOCS, ["uploads/", "delivered/"], now);
 
       console.log(`R2 cleanup complete: ${deleted} files deleted`);
 
@@ -784,4 +769,3 @@ export default {
     }
   }
 };
-

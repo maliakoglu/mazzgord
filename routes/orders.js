@@ -2,6 +2,7 @@
 import { corsHeaders, checkAdminAuth, unauthorizedResponse } from "../lib/cors.js";
 import { escapeHtml } from "../lib/escapeHtml.js";
 import { orderSchema, validateBody } from "../lib/validation.js";
+import { getRetentionUntil } from "../lib/fileRetention.js";
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -163,11 +164,14 @@ export async function handleOrdersRoute(path, request, env) {
             .replace(/[^a-zA-Z0-9._-]/g, "_");
           const dateStr = new Date().toISOString().split("T")[0];
           deliveredFileKey = `delivered/${linkId}_${dateStr}_${safeFileName}`;
+          const deliveredAt = new Date();
           await env.DOCS.put(deliveredFileKey, file.stream(), {
             httpMetadata: { contentType: file.type || "application/octet-stream" },
             customMetadata: {
               payment_link_id: linkId,
-              uploaded_at: new Date().toISOString(),
+              uploaded_at: deliveredAt.toISOString(),
+              delivered_at: deliveredAt.toISOString(),
+              retention_until: getRetentionUntil(deliveredAt),
               original_filename: file.name,
               type: "delivered",
             },

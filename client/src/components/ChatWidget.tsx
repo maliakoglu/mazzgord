@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Loader2, Paperclip, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
 import ChatMarkdown from "@/lib/chatMarkdown";
+import { CONSENT_CHANGED_EVENT, hasCookieConsent } from "@/lib/cookieConsent";
 function renderContent(text: string, useMarkdown: boolean = true) {
   if (!useMarkdown) return <span>{text}</span>;
   return <ChatMarkdown text={text} />;
@@ -18,6 +19,9 @@ interface QuoteData {
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(() => {
+    if (!hasCookieConsent("functional")) {
+      return [{ role: "assistant", content: "Merhaba! Ben Mazzgord AI çeviri asistanıyım. Çeviri hizmetleri hakkında sorularınızı yanıtlayabilirim. Size nasıl yardımcı olabilirim?" }];
+    }
     try {
       const saved = localStorage.getItem("mazzgord_chat_messages");
       if (saved) return JSON.parse(saved);
@@ -27,12 +31,13 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [sessionId] = useState(() => {
-    try {
-      const saved = localStorage.getItem("mazzgord_chat_session");
-      if (saved) return saved;
-    } catch(e) { }
+    if (hasCookieConsent("functional")) {
+      try {
+        const saved = localStorage.getItem("mazzgord_chat_session");
+        if (saved) return saved;
+      } catch(e) { }
+    }
     const id = Date.now().toString();
-    try { localStorage.setItem("mazzgord_chat_session", id); } catch(e) { }
     return id;
   });
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -49,12 +54,19 @@ export default function ChatWidget() {
 
   // Mesajlari localStorage'a kaydet
   useEffect(() => {
-    try {
-      if (messages.length > 1) {
-        localStorage.setItem("mazzgord_chat_messages", JSON.stringify(messages.slice(-20)));
-      }
-    } catch(e) { }
-  }, [messages]);
+    const persistIfAllowed = () => {
+      if (!hasCookieConsent("functional")) return;
+      try {
+        if (messages.length > 1) {
+          localStorage.setItem("mazzgord_chat_messages", JSON.stringify(messages.slice(-20)));
+        }
+        localStorage.setItem("mazzgord_chat_session", sessionId);
+      } catch(e) { }
+    };
+    persistIfAllowed();
+    window.addEventListener(CONSENT_CHANGED_EVENT, persistIfAllowed);
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, persistIfAllowed);
+  }, [messages, sessionId]);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
